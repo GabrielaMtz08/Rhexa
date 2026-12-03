@@ -37,3 +37,19 @@
 @media(max-width:1100px) { .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.infra-summary { min-height: 210px; }.summary-visual { height: 200px; } }
 @media(max-width:760px) { .infrastructure-page { padding-top: 29px; }.infra-summary { grid-template-columns: 1fr; }.summary-copy { padding: 24px 23px 10px; }.summary-visual { height: 180px; }.infra-section-title { align-items: flex-start; flex-direction: column; }.spec-panel { grid-template-columns: 1fr; }.heading-status { margin-top: -7px; } }
 @media(max-width:500px) { .capability-grid { grid-template-columns: 1fr 1fr; gap: 7px; }.capability-card { min-height: 176px; padding: 11px; }.capability-card h3 { font-size: 11px; }.capability-card p { font-size: 8px; }.card-tag { top: 20px; right: 8px; font-size: 6px; }.segmented-control { width: 100%; justify-content: space-between; }.segment { padding: 7px 8px; }.spec-grid { gap: 13px; }.spec-panel { padding: 16px; } }
+
+:root[data-theme="light"] .infra-summary { border-color: var(--border-bright); background: radial-gradient(ellipse at 75% 40%,color-mix(in srgb,var(--violet) 12%,#fff),transparent 55%),linear-gradient(115deg,#fff,var(--surface-soft)); }
+:root[data-theme="light"] .summary-copy h2 span,
+:root[data-theme="light"] .infra-section-title h2 span,
+:root[data-theme="light"] .spec-panel h2 span { color: #63309f; }
+:root[data-theme="light"] .orbit-tag { border-color: var(--border-bright); background: rgba(255,255,255,.94); color: #087c98; box-shadow: 0 5px 15px rgba(15,18,35,.08); }
+:root[data-theme="light"] .orbit-tag span { color: #394257; }
+:root[data-theme="light"] .segmented-control { border-color: var(--border); background: #fff; }
+:root[data-theme="light"] .segment { color: #50596d; }
+:root[data-theme="light"] .segment:hover { color: var(--fg); }
+:root[data-theme="light"] .segment.is-active { background: color-mix(in srgb,var(--violet) 10%,#fff); color: #4c2678; }
+:root[data-theme="light"] .capability-card,
+:root[data-theme="light"] .spec-panel { border-color: var(--border); background: linear-gradient(145deg,#fff,var(--surface-soft)); }
+:root[data-theme="light"] .capability-card p,
+:root[data-theme="light"] .spec-grid span { color: #50596d; }
+:root[data-theme="light"] .spec-grid strong { color: #263047; }

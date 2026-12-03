@@ -1,5 +1,68 @@
 (() => {
   const root = document.documentElement;
+  const modeToggle = document.querySelector("#mode");
+  const modeLabel = document.querySelector("#modeText");
+  let savedMode;
+  try {
+    savedMode = localStorage.getItem("rhexa-mode");
+  } catch {
+    savedMode = null;
+  }
+
+  const setMode = (mode, persist = false) => {
+    const theme = mode === "light" ? "light" : "dark";
+    root.dataset.theme = theme;
+    if (modeLabel) modeLabel.textContent = theme === "light" ? "Modo día" : "Modo noche";
+    if (modeToggle) modeToggle.setAttribute("aria-pressed", String(theme === "light"));
+    if (persist) {
+      try {
+        localStorage.setItem("rhexa-mode", theme);
+      } catch {
+        // El tema sigue activo durante esta visita aunque el almacenamiento no esté disponible.
+      }
+    }
+    window.dispatchEvent(new CustomEvent("rhexa-theme-change", { detail: { theme } }));
+  };
+
+  setMode(savedMode === "light" ? "light" : "dark");
+  modeToggle?.addEventListener("click", () => {
+    setMode(root.dataset.theme === "light" ? "dark" : "light", true);
+  });
+
+  const progress = document.querySelector("#progress");
+  const updateProgress = () => {
+    if (!progress) return;
+    const scrollable = root.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  const sidebar = document.querySelector("#sidebar");
+  if (sidebar) {
+    const collapseButton = document.createElement("button");
+    collapseButton.className = "sidebar-collapse icon-button";
+    collapseButton.type = "button";
+    collapseButton.setAttribute("aria-controls", "sidebar");
+    collapseButton.setAttribute("aria-expanded", "true");
+    collapseButton.setAttribute("aria-label", "Colapsar navegación");
+    collapseButton.title = "Colapsar navegación";
+    collapseButton.innerHTML = '<span class="collapse-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg></span>';
+    sidebar.insertBefore(collapseButton, sidebar.children[1] || null);
+    sidebar.querySelectorAll(".nav-link").forEach((link) => {
+      const label = link.querySelector(".nav-label")?.textContent.trim();
+      if (label && !link.dataset.tooltip) link.dataset.tooltip = label;
+      link.removeAttribute("title");
+    });
+    collapseButton.addEventListener("click", () => {
+      const collapsed = root.classList.toggle("sidebar-collapsed");
+      collapseButton.setAttribute("aria-expanded", String(!collapsed));
+      collapseButton.setAttribute("aria-label", collapsed ? "Expandir navegación" : "Colapsar navegación");
+      collapseButton.title = collapsed ? "Expandir navegación" : "Colapsar navegación";
+    });
+  }
+
   let pointerFrame = 0;
   let pointerX = 0;
   let pointerY = 0;
@@ -65,6 +128,9 @@
       if (event.key !== "Escape" || !document.body.classList.contains("menu-open")) return;
       closeMenu();
       menuToggle.focus();
+    });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+      if (event.matches) closeMenu();
     });
   }
 
@@ -143,10 +209,18 @@
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      dialog.close();
+    });
     document.addEventListener("keydown", (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === "k") {
         event.preventDefault();
         showSearch();
+      }
+      if (event.key === "Escape" && dialog.open) {
+        event.preventDefault();
+        dialog.close();
       }
       if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
         document.body.classList.remove("menu-open");

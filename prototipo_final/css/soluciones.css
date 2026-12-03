@@ -31,3 +31,12 @@
 @media(max-width:1050px) { .solution-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.solution-art { height: 120px; } }
 @media(max-width:760px) { .solutions-page { padding-top: 29px; }.solutions-toolbar { align-items: flex-start; flex-direction: column; }.solution-tabs { flex-wrap: wrap; }.solutions-page .page-heading { gap: 13px; } }
 @media(max-width:500px) { .solution-grid { grid-template-columns: 1fr; gap: 9px; }.solution-art { height: 130px; }.solution-info p { min-height: 0; }.partner-banner { flex-wrap: wrap; gap: 10px; padding: 13px; }.partner-banner .button { width: 100%; }.results-count { align-self: flex-end; } }
+
+:root[data-theme="light"] .solution-tab { color: #50596d; }
+:root[data-theme="light"] .solution-tab.is-active { border-color: var(--border-bright); background: color-mix(in srgb,var(--violet) 9%,#fff); color: #4c2678; }
+:root[data-theme="light"] .solution-card { border-color: var(--border); background: linear-gradient(145deg,#fff,var(--surface-soft)); }
+:root[data-theme="light"] .solution-info p { color: #50596d; }
+:root[data-theme="light"] .solution-index,
+:root[data-theme="light"] .results-count { color: #50596d; }
+:root[data-theme="light"] .partner-banner { border-color: var(--border-bright); background: linear-gradient(100deg,color-mix(in srgb,var(--cyan) 7%,#fff),color-mix(in srgb,var(--violet) 7%,#fff)); }
+:root[data-theme="light"] .partner-banner p { color: #50596d; }
