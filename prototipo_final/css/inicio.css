@@ -78,6 +78,20 @@
 @media(max-width:390px) { .scene-heading > span:first-child { letter-spacing: .08em; }.scene-telemetry { right: 4%; }.telemetry-chip { min-width: 73px; }.scene-caption { font-size: 5.5px; } }
 @media(prefers-reduced-motion:reduce) { .network-line,.network-packet,.scene-live i,.telemetry-chip > i { animation: none !important; } }
 
+.service-ticker { width: 100%; padding: 13px 0; overflow: hidden; border-block: 1px solid color-mix(in srgb,var(--violet) 28%,var(--border)); background: color-mix(in srgb,var(--surface) 76%,transparent); }
+.service-track { display: flex; width: max-content; animation: service-marquee 30s linear infinite; }
+.service-track-group { display: flex; flex: 0 0 auto; align-items: center; }
+.service-track-group span { padding: 0 24px; color: var(--fg); font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.service-track-group span::after { margin-left: 48px; color: #963bd8; font-size: .7em; content: "●"; }
+.service-ticker:hover .service-track { animation-play-state: paused; }
+@keyframes service-marquee { to { transform: translateX(-50%); } }
+.home-hero-actions .button-primary { border-color: #963bd8; background: #963bd8; box-shadow: 0 7px 20px rgba(150,59,216,.22); }
+.home-hero-actions .button-primary:hover { border-color: #7d2dbb; background: #7d2dbb; box-shadow: 0 9px 24px rgba(150,59,216,.3); }
+.home-hero-actions .button-quiet { border-color: color-mix(in srgb,#963bd8 48%,var(--border-bright)); background: transparent; color: var(--text); }
+.home-hero-actions .button-quiet:hover { border-color: #963bd8; background: color-mix(in srgb,#963bd8 8%,transparent); }
+@media(prefers-reduced-motion:reduce) { .service-track { width: 100%; animation: none; }.service-track-group { width: 100%; justify-content: space-around; flex-wrap: wrap; gap: 8px 0; }.service-track-group span { padding-inline: 12px; } }
+@media(max-width:600px) { .service-ticker { padding: 11px 0; }.service-track-group span { padding-inline: 15px; font-size: 8px; letter-spacing: .14em; }.service-track-group span::after { margin-left: 28px; }.home-hero-actions .button { min-height: 40px; padding-inline: 14px; font-size: 10px; } }
+
 .home-story { display: block; padding-top: 10px; padding-bottom: 65px; }
 .story-section { position: relative; padding: 68px 8px; border-top: 1px solid var(--border); scroll-margin-top: 90px; }
 .story-heading { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(230px,.7fr); align-items: end; gap: 44px; margin-bottom: 25px; }

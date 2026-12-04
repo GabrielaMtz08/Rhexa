@@ -1,9 +1,41 @@
 (() => {
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroWord = document.querySelector("#hero-word");
+  const words = ["una nube mejor.", "infraestructura confiable.", "un futuro conectado.", "crecer sin límites."];
+  let wordIndex = 0;
+  let charLength = words[0].length;
+  let isDeleting = true;
+
+  const typeEffect = () => {
+    charLength += isDeleting ? -1 : 1;
+    heroWord.textContent = words[wordIndex].slice(0, charLength) || "\u00a0";
+    let delay = isDeleting ? 45 : 90;
+
+    if (isDeleting && charLength === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    } else if (!isDeleting && charLength === words[wordIndex].length) {
+      isDeleting = true;
+      delay = 2200;
+    }
+
+    window.setTimeout(typeEffect, delay);
+  };
+
+  if (heroWord && !motionPreference.matches) window.setTimeout(typeEffect, 2500);
+
+  const serviceTrack = document.querySelector("#service-track");
+  const serviceGroup = serviceTrack?.querySelector(".service-track-group");
+  if (serviceTrack && serviceGroup && !motionPreference.matches) {
+    const duplicate = serviceGroup.cloneNode(true);
+    duplicate.setAttribute("aria-hidden", "true");
+    serviceTrack.append(duplicate);
+  }
+
   const scene = document.querySelector(".infra-scene");
   const diagram = document.querySelector(".infra-diagram");
   const objects = [...document.querySelectorAll("[data-infra-node]")];
   const status = document.querySelector("[data-scene-status]");
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const descriptions = {
     compute: "Servidores de cómputo listos para escalar.",
     storage: "Almacenamiento redundante conectado.",
