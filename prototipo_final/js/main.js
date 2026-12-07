@@ -140,7 +140,14 @@
     { title: "Infraestructura", detail: "Cómputo, red y datos", href: "infraestructura.html" },
     { title: "Soluciones Cloud", detail: "Servicios para tu operación", href: "soluciones.html" },
     { title: "Configurador de servidores", detail: "Diseña tu servidor cloud", href: "configurador.html" },
-    { title: "Partners TI", detail: "Ecosistema Rhexa", href: "soluciones.html#partners" }
+    { title: "Servidores Cloud", detail: "Windows y Linux", href: "soluciones.html#servidores-cloud" },
+    { title: "Escritorio Remoto", detail: "VDI / DaaS", href: "soluciones.html#escritorio-remoto" },
+    { title: "Almacenamiento S3", detail: "Archivos, objetos y reemplazo NAS", href: "soluciones.html#almacenamiento-s3" },
+    { title: "Disaster Recovery", detail: "Continuidad y recuperación", href: "soluciones.html#disaster-recovery" },
+    { title: "Ciberseguridad", detail: "Protección y respaldo", href: "soluciones.html#ciberseguridad" },
+    { title: "Migraciones", detail: "Migraciones guiadas a Plenit", href: "soluciones.html#migraciones" },
+    { title: "Microsoft 365", detail: "Productividad en la nube", href: "soluciones.html#microsoft-365" },
+    { title: "Contacto / Demo", detail: "Habla con un especialista Rhexa", href: "soluciones.html#contacto" }
   ];
 
   if (openSearch) {

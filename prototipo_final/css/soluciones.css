@@ -40,3 +40,29 @@
 :root[data-theme="light"] .results-count { color: #50596d; }
 :root[data-theme="light"] .partner-banner { border-color: var(--border-bright); background: linear-gradient(100deg,color-mix(in srgb,var(--cyan) 7%,#fff),color-mix(in srgb,var(--violet) 7%,#fff)); }
 :root[data-theme="light"] .partner-banner p { color: #50596d; }
+
+.solution-card { display: flex; flex-direction: column; }
+.solution-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.solution-info h2 { min-height: 2.5em; }
+.solution-info p { min-height: 3.2em; }
+.solution-details { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: #c4b2ff; font-family: var(--font-body); font-weight: 700; cursor: pointer; transition: gap .2s,color .2s; }
+.solution-details:hover { gap: 13px; color: var(--cyan-bright); }
+.solution-details span { color: var(--cyan-bright); }
+.solution-contact { display: flex; align-items: center; gap: 16px; margin-top: 21px; padding: 22px; border: 1px solid var(--border-bright); border-radius: 14px; background: radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 40%),linear-gradient(100deg,var(--surface),color-mix(in srgb,var(--violet) 11%,var(--surface))); }
+.solution-contact > div:nth-child(2) { flex: 1; }.solution-contact h2 { margin: 5px 0; font-size: 19px; }.solution-contact p { max-width: 650px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.solution-dialog { position: fixed; width: min(590px,calc(100% - 32px)); max-width: none; max-height: min(90vh,760px); padding: clamp(20px,4vw,34px); overflow-y: auto; border: 1px solid var(--border-bright); border-radius: 18px; background: linear-gradient(145deg,var(--surface-raised),var(--surface)); color: var(--fg); box-shadow: 0 30px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06); }
+.solution-dialog::backdrop { background: rgba(5,8,15,.72); backdrop-filter: blur(7px); }
+.solution-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }.solution-dialog-head .eyebrow { color: var(--cyan-bright); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.solution-dialog-close { display: grid; width: 35px; height: 35px; flex: 0 0 35px; place-items: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 22px; cursor: pointer; }
+.solution-dialog > h2 { margin: 17px 0 22px; font-family: var(--font-display); font-size: clamp(23px,4vw,32px); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; }
+.solution-dialog-body { display: grid; gap: 19px; }.solution-dialog-body h3 { margin: 0 0 10px; font-size: 13px; }.solution-dialog-body ul { display: grid; gap: 9px; padding: 0; margin: 0; list-style: none; }.solution-dialog-body li { display: flex; gap: 9px; color: var(--muted); font-size: 12px; line-height: 1.55; }.solution-dialog-body li::before { color: var(--cyan-bright); content: "✓"; font-weight: 800; }
+.solution-usecase { padding: 15px; border: 1px solid var(--border); border-radius: 11px; background: color-mix(in srgb,var(--violet) 6%,var(--surface)); }.solution-usecase .eyebrow { color: var(--cyan-bright); font-size: 8px; font-weight: 800; letter-spacing: .13em; }.solution-usecase p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.solution-dialog-cta { width: 100%; margin-top: 22px; min-height: 46px; }
+:root[data-theme="light"] .solution-details { color: #63309f; }
+:root[data-theme="light"] .solution-contact { border-color: var(--border-bright); background: linear-gradient(100deg,#fff,color-mix(in srgb,var(--violet) 7%,#fff)); }
+:root[data-theme="light"] .solution-dialog { background: linear-gradient(145deg,#fff,var(--surface-soft)); box-shadow: 0 30px 90px rgba(14,24,44,.22); }
+:root[data-theme="light"] .solution-dialog-body li { color: #43506a; }
+:root[data-theme="light"] .solution-usecase { background: color-mix(in srgb,var(--violet) 5%,#fff); }
+
+@media(max-width:760px) { .solution-contact { align-items: flex-start; flex-wrap: wrap; }.solution-contact > div:nth-child(2) { flex-basis: calc(100% - 56px); }.solution-contact > .button { width: 100%; }.solution-info h2 { min-height: 0; } }
+@media(max-width:500px) { .solution-dialog { border-radius: 15px; }.solution-dialog-cta { font-size: 11px; }.solution-contact { padding: 15px; } }

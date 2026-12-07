@@ -1,7 +1,7 @@
 (() => {
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroWord = document.querySelector("#hero-word");
-  const words = ["una nube mejor.", "infraestructura confiable.", "un futuro conectado.", "crecer sin límites."];
+  const words = ["una base sólida.", "un futuro.", "espacio para crecer.", "una nube mejor."];
   let wordIndex = 0;
   let charLength = words[0].length;
   let isDeleting = true;
@@ -36,11 +36,45 @@
   const diagram = document.querySelector(".infra-diagram");
   const objects = [...document.querySelectorAll("[data-infra-node]")];
   const status = document.querySelector("[data-scene-status]");
-  const descriptions = {
-    compute: "Servidores de cómputo listos para escalar.",
-    storage: "Almacenamiento redundante conectado.",
-    network: "Switch central y rutas de red redundantes.",
-    cloud: "Rhexa Cloud: plataforma conectada y operativa."
+  const infraHud = document.querySelector("#infra-hud");
+  const infraHudTitle = document.querySelector("#infra-hud-title");
+  const infraHudSpecs = document.querySelector(".infra-hud-specs");
+  const infraHudCta = document.querySelector(".infra-hud-cta");
+  const infraServices = {
+    compute: {
+      title: "Servidores Cloud",
+      description: "Servidores de cómputo listos para escalar.",
+      specs: ["vCPU y memoria RAM configurables", "Linux o Windows Server", "Almacenamiento SSD de alto rendimiento"],
+      href: "configurador.html?tipo=servidores-cloud"
+    },
+    storage: {
+      title: "Almacenamiento S3 y Archivos",
+      description: "Almacenamiento redundante conectado.",
+      specs: ["Almacenamiento de objetos compatible con S3", "Acceso a archivos para reemplazo NAS", "Opciones de respaldo y retención"],
+      href: "soluciones.html#almacenamiento-s3"
+    },
+    network: {
+      title: "Red, VPN y Perímetro",
+      description: "Switch central y rutas de red redundantes.",
+      specs: ["Red privada y conectividad VPN", "Firewall por máquina virtual", "Enrutamiento BGP según arquitectura"],
+      href: "soluciones.html#ciberseguridad"
+    },
+    cloud: {
+      title: "Plenit Cloud",
+      description: "Plenit Cloud: plataforma conectada y operativa.",
+      specs: ["Cómputo, red y almacenamiento integrados", "Recursos administrables desde la plataforma", "Acompañamiento local de Rhexa Technology"],
+      href: "soluciones.html"
+    }
+  };
+
+  const closeInfraHud = () => {
+    if (infraHud) infraHud.hidden = true;
+    objects.forEach((item) => {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+    if (scene) delete scene.dataset.activeNode;
+    if (status) status.textContent = "Todos los nodos operativos";
   };
 
   const toggleObject = (object) => {
@@ -48,23 +82,32 @@
     const wasSelected = object.classList.contains("is-selected");
     const relatedObjects = objects.filter((item) => item.dataset.infraNode === nodeType);
 
+    if (wasSelected) {
+      closeInfraHud();
+      return;
+    }
+
     objects.forEach((item) => {
       item.classList.remove("is-selected");
       item.setAttribute("aria-pressed", "false");
     });
-
-    if (wasSelected) {
-      delete scene.dataset.activeNode;
-      status.textContent = "Todos los nodos operativos";
-      return;
-    }
-
     relatedObjects.forEach((item) => {
       item.classList.add("is-selected");
       item.setAttribute("aria-pressed", "true");
     });
-    scene.dataset.activeNode = nodeType;
-    status.textContent = descriptions[nodeType];
+    if (scene) scene.dataset.activeNode = nodeType;
+    const service = infraServices[nodeType];
+    if (status) status.textContent = service.description;
+    if (infraHud && infraHudTitle && infraHudSpecs && infraHudCta) {
+      infraHudTitle.textContent = service.title;
+      infraHudSpecs.replaceChildren(...service.specs.map((spec) => {
+        const item = document.createElement("li");
+        item.textContent = spec;
+        return item;
+      }));
+      infraHudCta.href = service.href;
+      infraHud.hidden = false;
+    }
   };
 
   objects.forEach((object) => {
@@ -73,6 +116,10 @@
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
       toggleObject(object);
+    });
+    document.querySelector(".infra-hud-close")?.addEventListener("click", closeInfraHud);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && infraHud && !infraHud.hidden) closeInfraHud();
     });
   });
 

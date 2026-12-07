@@ -58,8 +58,8 @@
   --sidebar-tooltip-border: color-mix(in srgb, var(--cyan) 42%, var(--line));
   --sidebar-tooltip-fg: var(--fg);
   --sidebar-tooltip-shadow: 0 12px 30px rgba(0, 0, 0, .48);
-  --font-body: "DM Sans", sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-display: "Nunito", sans-serif;
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
@@ -143,7 +143,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .brand { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 5px; margin: 0 0 22px; background: transparent; border: 0; border-radius: 10px; transition: gap var(--sidebar-duration) var(--sidebar-ease), padding var(--sidebar-duration) var(--sidebar-ease); }
 .brand img { display: block; flex: 0 0 38px; width: 38px; height: 38px; object-fit: contain; background: transparent; transition: transform .25s var(--sidebar-ease); }
 .brand:hover img { transform: scale(1.04); }
-.brand-text { display: flex; flex-direction: column; flex: 0 1 auto; width: 148px; overflow: hidden; white-space: nowrap; font-family: "Exo 2", var(--font-display), system-ui, sans-serif; font-size: 1.42rem; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: var(--sidebar-brand-fg); opacity: 1; transform: translateX(0); transition: width var(--sidebar-duration) var(--sidebar-ease), opacity 220ms var(--sidebar-ease), transform var(--sidebar-duration) var(--sidebar-ease), color .25s ease; }
+.brand-text { display: flex; flex-direction: column; flex: 0 1 auto; width: 148px; overflow: hidden; white-space: nowrap; font-family: var(--font-display), system-ui, sans-serif; font-size: 1.42rem; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: var(--sidebar-brand-fg); opacity: 1; transform: translateX(0); transition: width var(--sidebar-duration) var(--sidebar-ease), opacity 220ms var(--sidebar-ease), transform var(--sidebar-duration) var(--sidebar-ease), color .25s ease; }
 .brand-text small { display: block; margin-top: 2px; font-size: .52rem; letter-spacing: .4em; color: var(--sidebar-brand-sub); font-weight: 700; transition: color .25s ease; }
 .side-caption { position: relative; display: flex; align-items: center; height: 14px; padding: 0 13px; overflow: hidden; color: var(--sidebar-caption); font-size: 9px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; transition: color .25s ease; }
 .side-caption > span { display: inline-block; opacity: 1; transform: translateX(0); transition: opacity 220ms var(--sidebar-ease), transform var(--sidebar-duration) var(--sidebar-ease); }
@@ -258,8 +258,7 @@ kbd { padding: 3px 6px; border: 1px solid var(--border-bright); border-radius: 4
   .main-area { margin-left: 0; }
   .topbar { height: 62px; gap: 12px; padding: 0 16px; }
   .mobile-menu { display: grid; width: 30px; height: 34px; flex: 0 0 30px; place-items: center; color: #c4c9d8; font-size: 17px; }
-  .search-trigger { width: auto; max-width: 420px; flex: 1; }
-  .search-trigger kbd, .client-link { display: none; }
+  .client-link { display: none; }
   .topbar-actions { gap: 0; }
   .button-support { padding: 0 9px; font-size: 9px; }
   .page-content { padding: 33px 18px 36px; }
@@ -269,8 +268,6 @@ kbd { padding: 3px 6px; border: 1px solid var(--border-bright); border-radius: 4
 }
 @media (max-width: 430px) {
   .topbar { gap: 5px; padding: 0 9px; }
-  .search-trigger { gap: 7px; padding: 0 7px; }
-  .search-trigger > span:nth-child(2) { font-size: 9px; }
   .button-support { gap: 6px; min-height: 31px; padding: 0 7px; }
   .page-content { padding-right: 14px; padding-left: 14px; }
   .guarantee-bar { padding-right: 14px; padding-left: 14px; }
@@ -354,4 +351,207 @@ kbd { padding: 3px 6px; border: 1px solid var(--border-bright); border-radius: 4
 :root select { transition-property: background-color, border-color, color, transform, box-shadow; transition-duration: .28s; transition-timing-function: ease; }
 @media (max-width: 760px) {
   :root.sidebar-collapsed { --sidebar-width: 248px; }
+}
+
+/* Shared editorial scale: page sections carry the same confident rhythm as
+   the Inicio hero while keeping that hero's headline intentionally intact. */
+body[data-page] {
+  --font-body: "Nunito", sans-serif;
+  --font-display: "Nunito", sans-serif;
+}
+body[data-page] .page-content {
+  width: 100%;
+  max-width: 1680px;
+  padding-right: clamp(24px, 5vw, 88px);
+  padding-left: clamp(24px, 5vw, 88px);
+}
+body[data-page] .page-heading h1 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+body[data-page] .page-content h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(25px, 2.5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.16;
+}
+body[data-page] .page-content p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.75;
+}
+body[data-page] .page-heading p,
+body[data-page] .summary-copy p,
+body[data-page] .capability-card p,
+body[data-page] .solution-info p,
+body[data-page] .config-section-head p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.75;
+}
+body[data-page] .infra-section-title h2,
+body[data-page] .spec-panel h2,
+body[data-page] .config-section-head h2,
+body[data-page] .solution-info h2,
+body[data-page] .partner-banner h2,
+body[data-page] .summary-copy h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+body[data-page] .capability-card h3 { font-size: clamp(16px, 1.35vw, 19px); }
+body[data-page] .config-step strong,
+body[data-page] .option-card strong,
+body[data-page] .size-option strong,
+body[data-page] .server-preview strong { font-size: 15px; }
+body[data-page] .option-card small,
+body[data-page] .size-option small,
+body[data-page] .spec-grid span,
+body[data-page] .spec-grid strong,
+body[data-page] .card-detail,
+body[data-page] .text-link,
+body[data-page] .solution-info .text-link,
+body[data-page] .segment,
+body[data-page] .solution-tab { font-size: 13px; }
+body[data-page] .eyebrow,
+body[data-page] .summary-overline,
+body[data-page] .card-tag,
+body[data-page] .solution-meta,
+body[data-page] .partner-banner .eyebrow { font-size: 10px; }
+body[data-page] .config-section,
+body[data-page] .capability-card,
+body[data-page] .solution-card,
+body[data-page] .spec-panel { border-radius: 14px; }
+
+/* Non-home page headers use the same atmospheric, high-contrast treatment as
+   the Inicio hero, with enough room for a clear title and supporting copy. */
+body:not([data-page="inicio"]) .page-heading {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(24px, 3.2vw, 46px);
+  margin-bottom: clamp(30px, 4vw, 52px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--violet) 28%, var(--border));
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 83% 25%, color-mix(in srgb, var(--violet) 20%, transparent), transparent 38%),
+    radial-gradient(ellipse at 6% 100%, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 42%),
+    linear-gradient(120deg, color-mix(in srgb, var(--surface) 94%, #111827), color-mix(in srgb, var(--panel) 75%, var(--bg)));
+  box-shadow: 0 18px 54px rgba(0, 0, 0, .16), inset 0 1px rgba(255, 255, 255, .025);
+}
+body:not([data-page="inicio"]) .page-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -76px;
+  width: clamp(250px, 34vw, 440px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--cyan) 16%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px color-mix(in srgb, var(--violet) 4%, transparent), 0 0 0 70px color-mix(in srgb, var(--cyan) 3%, transparent);
+  content: "";
+  pointer-events: none;
+}
+body:not([data-page="inicio"]) .page-heading > * { position: relative; z-index: 1; }
+body:not([data-page="inicio"]) .page-heading h1 { margin-top: 16px; }
+body:not([data-page="inicio"]) .page-heading p { max-width: 680px; }
+body:not([data-page="inicio"]) .heading-status,
+body:not([data-page="inicio"]) .config-step {
+  padding: 14px 18px;
+  border-color: color-mix(in srgb, var(--cyan) 22%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+}
+body:not([data-page="inicio"]) .guarantee-bar {
+  gap: 16px;
+  padding: 20px clamp(24px, 5vw, 88px);
+  border-top-color: color-mix(in srgb, var(--violet) 24%, var(--border));
+  background:
+    radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--violet) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--surface) 94%, var(--bg));
+}
+body:not([data-page="inicio"]) .guarantee-bar > div {
+  min-height: 76px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface-raised) 42%, transparent), color-mix(in srgb, var(--surface) 88%, transparent));
+}
+body:not([data-page="inicio"]) .guarantee-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 18px; }
+body:not([data-page="inicio"]) .guarantee-bar strong { font-size: 12px; }
+body:not([data-page="inicio"]) .guarantee-bar small { font-size: 11px; }
+body[data-page="configurador"] .config-note,
+body[data-page="soluciones"] .partner-banner {
+  padding: 20px 24px;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+}
+body[data-page="configurador"] .config-note { font-size: 15px; line-height: 1.7; }
+
+/* The Inicio metric cards are also enlarged to match the page-wide scale. */
+body[data-page="inicio"] .metric-card { min-height: 132px; padding: 18px; border-radius: 13px; }
+body[data-page="inicio"] .metric-value { font-size: clamp(28px, 2.6vw, 34px); }
+body[data-page="inicio"] .metric-label { font-size: 12px; }
+body[data-page="inicio"] .metric-foot { font-size: 10px; }
+
+/* Unified top banner
+   Every page uses the compact Inicio banner: navigation context stays visible
+   while the secondary search/support controls remain out of the visual field. */
+body[data-page] .topbar {
+  height: 70px;
+  justify-content: flex-start;
+  padding-inline: clamp(24px, 4.1vw, 72px);
+  border-bottom-color: color-mix(in srgb, var(--violet) 30%, var(--border));
+  background:
+    radial-gradient(ellipse at 76% 0, color-mix(in srgb, var(--violet) 9%, transparent), transparent 48%),
+    color-mix(in srgb, var(--bg) 94%, transparent);
+}
+body[data-page] .search-trigger,
+body[data-page] .button-support { display: none; }
+body[data-page] .topbar-actions {
+  margin-left: 0;
+  gap: clamp(20px, 2.1vw, 32px);
+}
+body[data-page] .mode-switch {
+  min-height: 42px;
+  padding-right: 14px;
+  font-size: 12px;
+}
+body[data-page] .client-link { font-size: 14px; }
+
+:root[data-theme="light"] body:not([data-page="inicio"]) .page-heading {
+  border-color: var(--border-bright);
+  background:
+    radial-gradient(ellipse at 83% 25%, color-mix(in srgb, var(--violet) 11%, transparent), transparent 38%),
+    radial-gradient(ellipse at 6% 100%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 42%),
+    linear-gradient(120deg, #fff, var(--surface-soft));
+  box-shadow: 0 18px 48px rgba(15, 18, 35, .07);
+}
+@media (max-width: 1000px) {
+  body[data-page] .topbar { padding-inline: 3%; }
+  body:not([data-page="inicio"]) .guarantee-bar { padding-inline: 3%; }
+}
+@media (max-width: 760px) {
+  body[data-page] .page-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  body[data-page] .page-heading h1 { font-size: clamp(36px, 8vw, 48px); }
+  body:not([data-page="inicio"]) .page-heading { padding: 25px 22px; }
+  body[data-page] .topbar { height: 66px; padding-inline: 16px; }
+  body:not([data-page="inicio"]) .guarantee-bar { gap: 10px; padding: 15px 18px; }
+  body:not([data-page="inicio"]) .guarantee-bar > div { min-height: 68px; padding: 10px; }
+}
+@media (max-width: 430px) {
+  body[data-page="inicio"] .metric-grid { grid-template-columns: 1fr; }
+  body[data-page="inicio"] .metric-card { min-height: 112px; }
+  body[data-page] .topbar { gap: 6px; padding-inline: 9px; }
+  body[data-page] .mode-switch { gap: 6px; padding-right: 7px; font-size: 10px; }
+  body:not([data-page="inicio"]) .guarantee-bar { padding-inline: 12px; }
+  body:not([data-page="inicio"]) .guarantee-bar > div { align-items: flex-start; flex-direction: column; }
 }

@@ -9,7 +9,7 @@
   const currentFile = currentPath.endsWith("/")
     ? "index.html"
     : (currentPath.split("/").filter(Boolean).pop()?.toLowerCase() || "index.html");
-  const currentSection = window.location.hash.toLowerCase() === "#partners" ? "partners" : ({
+  const currentSection = ({
     "index.html": "inicio",
     "infraestructura.html": "infraestructura",
     "soluciones.html": "soluciones",
@@ -33,7 +33,8 @@
         <a class="nav-link" href="${pageUrl("configurador.html")}" data-section="configurador" data-tooltip="Configurador de servidores"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-label">Configurador de servidores</span></a>
       </nav>
       <div class="side-caption side-caption-spaced"><span>ECOSISTEMA</span></div>
-      <a class="nav-link" href="${pageUrl("soluciones.html#partners")}" data-section="partners" data-tooltip="Partners TI"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Partners TI</span></a>
+      <a class="nav-link" href="${pageUrl("soluciones.html#migraciones")}" data-tooltip="Migraciones"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Migraciones</span></a>
+      <a class="nav-link" href="${pageUrl("soluciones.html#contacto")}" data-tooltip="Contacto / Demo"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Contacto / Demo</span></a>
       <div class="sidebar-bottom"><div class="sidebar-status"><span class="status-dot" aria-hidden="true"></span><span class="sidebar-status-text">Sistemas en línea<br><strong>Todos operativos</strong></span></div><div class="sidebar-foot">RHEXA TECHNOLOGY <span>© 2025</span></div></div>`;
     sidebarMount.replaceWith(sidebar);
     sidebar.querySelector(`[data-section="${currentSection}"]`)?.setAttribute("aria-current", "page");
