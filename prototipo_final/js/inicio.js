@@ -33,13 +33,42 @@
   }
 
   const scene = document.querySelector(".infra-scene");
-  const diagram = document.querySelector(".infra-diagram");
   const objects = [...document.querySelectorAll("[data-infra-node]")];
-  const status = document.querySelector("[data-scene-status]");
   const infraHud = document.querySelector("#infra-hud");
   const infraHudTitle = document.querySelector("#infra-hud-title");
   const infraHudSpecs = document.querySelector(".infra-hud-specs");
   const infraHudCta = document.querySelector(".infra-hud-cta");
+  const infraHudMini = document.querySelector(".infra-hud-mini");
+
+  /* Micro-esquemas SVG animados por nodo para la cabecera del panel */
+  const infraMiniSvgs = {
+    compute: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <rect x="7" y="10" width="34" height="11" rx="3.5" stroke="#4ccbee" stroke-width="1.6"/>
+      <rect x="7" y="27" width="34" height="11" rx="3.5" stroke="#4ccbee" stroke-opacity=".6" stroke-width="1.6"/>
+      <circle class="mini-pulse" cx="14" cy="15.5" r="2" fill="#4ccbee"/>
+      <circle class="mini-pulse delay" cx="14" cy="32.5" r="2" fill="#a282ff"/>
+      <path d="M22 15.5h13M22 32.5h13" stroke="#4ccbee" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`,
+    storage: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <ellipse cx="24" cy="14" rx="14" ry="5" stroke="#67b2ff" stroke-width="1.6"/>
+      <path d="M10 14v10c0 2.8 6.3 5 14 5s14-2.2 14-5V14" stroke="#67b2ff" stroke-opacity=".75" stroke-width="1.6"/>
+      <path d="M10 24v10c0 2.8 6.3 5 14 5s14-2.2 14-5V24" stroke="#4ccbee" stroke-opacity=".65" stroke-width="1.6"/>
+      <circle class="mini-pulse" cx="32" cy="24" r="2.2" fill="#4ccbee"/>
+    </svg>`,
+    network: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="4.5" stroke="#a282ff" stroke-width="1.7"/>
+      <circle cx="11" cy="13" r="3" stroke="#4ccbee" stroke-width="1.5"/>
+      <circle cx="37" cy="13" r="3" stroke="#a282ff" stroke-width="1.5"/>
+      <circle cx="24" cy="39" r="3" stroke="#4ccbee" stroke-width="1.5"/>
+      <path class="mini-flow" d="M13.5 15.5 20.5 21M34.5 15.5 27.5 21M24 28.5V36" stroke="#a282ff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>
+    </svg>`,
+    cloud: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle class="mini-orbit" cx="24" cy="24" r="17" stroke="#4ccbee" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <circle class="mini-orbit rev" cx="24" cy="24" r="11" stroke="#a282ff" stroke-opacity=".8" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <circle class="mini-pulse" cx="24" cy="24" r="4" fill="#4ccbee"/>
+    </svg>`
+  };
+
   const infraServices = {
     compute: {
       title: "Servidores Cloud",
@@ -60,23 +89,27 @@
       href: "soluciones.html#ciberseguridad"
     },
     cloud: {
-      title: "Plenit Cloud",
-      description: "Plenit Cloud: plataforma conectada y operativa.",
+      title: "Rhexa Cloud",
+      description: "Rhexa Cloud: plataforma conectada y operativa.",
       specs: ["Cómputo, red y almacenamiento integrados", "Recursos administrables desde la plataforma", "Acompañamiento local de Rhexa Technology"],
       href: "soluciones.html"
     }
   };
 
+  /* Cierra el panel de detalles y restaura el diagrama centrado */
   const closeInfraHud = () => {
     if (infraHud) infraHud.hidden = true;
     objects.forEach((item) => {
       item.classList.remove("is-selected");
       item.setAttribute("aria-pressed", "false");
     });
-    if (scene) delete scene.dataset.activeNode;
-    if (status) status.textContent = "Todos los nodos operativos";
+    if (scene) {
+      delete scene.dataset.activeNode;
+      scene.classList.remove("has-hud");
+    }
   };
 
+  /* Abre o alterna el nodo seleccionado y desplaza el diagrama en escritorio */
   const toggleObject = (object) => {
     const nodeType = object.dataset.infraNode;
     const wasSelected = object.classList.contains("is-selected");
@@ -95,11 +128,18 @@
       item.classList.add("is-selected");
       item.setAttribute("aria-pressed", "true");
     });
-    if (scene) scene.dataset.activeNode = nodeType;
+
+    if (scene) {
+      scene.dataset.activeNode = nodeType;
+      scene.classList.add("has-hud");
+    }
+
     const service = infraServices[nodeType];
-    if (status) status.textContent = service.description;
+
     if (infraHud && infraHudTitle && infraHudSpecs && infraHudCta) {
+      infraHud.dataset.node = nodeType;
       infraHudTitle.textContent = service.title;
+      if (infraHudMini) infraHudMini.innerHTML = infraMiniSvgs[nodeType] || "";
       infraHudSpecs.replaceChildren(...service.specs.map((spec) => {
         const item = document.createElement("li");
         item.textContent = spec;
@@ -110,18 +150,97 @@
     }
   };
 
+  /* Eventos de selección, Modo Enfoque (hover/focus) y cierre */
   objects.forEach((object) => {
+    const nodeType = object.dataset.infraNode;
     object.addEventListener("click", () => toggleObject(object));
     object.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
       toggleObject(object);
     });
-    document.querySelector(".infra-hud-close")?.addEventListener("click", closeInfraHud);
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && infraHud && !infraHud.hidden) closeInfraHud();
+    object.addEventListener("pointerenter", () => {
+      if (scene) scene.dataset.hoverNode = nodeType;
+    });
+    object.addEventListener("pointerleave", () => {
+      if (scene && scene.dataset.hoverNode === nodeType) delete scene.dataset.hoverNode;
+    });
+    object.addEventListener("focusin", () => {
+      if (scene) scene.dataset.hoverNode = nodeType;
+    });
+    object.addEventListener("focusout", () => {
+      if (scene && scene.dataset.hoverNode === nodeType) delete scene.dataset.hoverNode;
     });
   });
+
+  document.querySelector(".infra-hud-close")?.addEventListener("click", closeInfraHud);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && infraHud && !infraHud.hidden) closeInfraHud();
+  });
+
+  /* Borde Spotlight direccional: actualiza --mouse-x / --mouse-y en nodos y HUD */
+  const usecasePanelCard = document.querySelector(".usecase-panel");
+  const statementVisual = document.querySelector("[data-statement-tilt]");
+  const spotlightTargets = [...objects, infraHud, usecasePanelCard, statementVisual].filter(Boolean);
+  spotlightTargets.forEach((target) => {
+    target.addEventListener("pointermove", (event) => {
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+      target.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+
+
+  /* Inclinación 3D sutil en la tarjeta visual de Potencia tu operación */
+  if (statementVisual && !motionPreference.matches) {
+    statementVisual.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = statementVisual.getBoundingClientRect();
+      const rx = (0.5 - (event.clientY - rect.top) / rect.height) * 6;
+      const ry = ((event.clientX - rect.left) / rect.width - 0.5) * 6;
+      statementVisual.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }, { passive: true });
+    statementVisual.addEventListener("pointerleave", () => {
+      statementVisual.style.transform = "";
+    });
+  }
+
+  /* Parallax 3D por capas con interpolación suave via requestAnimationFrame */
+  if (scene && !motionPreference.matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let parallaxRaf = 0;
+
+    const tickParallax = () => {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      scene.style.setProperty("--px", `${currentX.toFixed(2)}px`);
+      scene.style.setProperty("--py", `${currentY.toFixed(2)}px`);
+
+      if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+        parallaxRaf = window.requestAnimationFrame(tickParallax);
+      } else {
+        parallaxRaf = 0;
+      }
+    };
+
+    scene.addEventListener("pointermove", (event) => {
+      const rect = scene.getBoundingClientRect();
+      const normX = (event.clientX - rect.left) / rect.width - 0.5;
+      const normY = (event.clientY - rect.top) / rect.height - 0.5;
+      targetX = normX * 22;
+      targetY = normY * 16;
+      if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(tickParallax);
+    }, { passive: true });
+
+    scene.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      if (!parallaxRaf) parallaxRaf = window.requestAnimationFrame(tickParallax);
+    });
+  }
 
   const caseTabs = [...document.querySelectorAll("[data-case]")];
   const usecasePanel = document.querySelector("#usecase-content");
@@ -130,6 +249,43 @@
   const usecaseDescription = document.querySelector("[data-usecase-description]");
   const usecasePoints = document.querySelector("[data-usecase-points]");
   const usecaseLink = document.querySelector("[data-usecase-link]");
+  const usecaseVisual = document.querySelector("#usecase-visual");
+  const usecaseStage = document.querySelector("[data-usecase-stage]");
+  const usecaseStageSvgs = {
+    apps: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="uc-grad-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4ccbee" stop-opacity="0.8"/><stop offset="100%" stop-color="#8b3fd6" stop-opacity="0.7"/></linearGradient></defs>
+      <circle cx="180" cy="140" r="96" class="uc-ring uc-ring-outer"/>
+      <circle cx="180" cy="140" r="64" class="uc-ring uc-ring-inner"/>
+      <path id="uc-arc-1" d="M 78 188 C 110 82, 245 78, 286 156" stroke="url(#uc-grad-a)" stroke-width="1.6" stroke-linecap="round"/>
+      <path id="uc-arc-2" d="M 96 96 C 148 198, 224 196, 272 98" stroke="#8b3fd6" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 6"/>
+      <circle r="3.5" fill="#4ccbee"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#uc-arc-1"/></animateMotion></circle>
+      <circle r="3" fill="#a282ff"><animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite"><mpath href="#uc-arc-2"/></animateMotion></circle>
+      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="url(#uc-grad-a)" stroke-width="1.6"/><path d="M172 135l-6 5 6 5M188 135l6 5-6 5M183 132l-6 16" stroke="#4ccbee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <circle cx="96" cy="96" r="5" fill="#4ccbee" class="uc-node-pulse"/>
+      <circle cx="272" cy="98" r="5" fill="#a282ff" class="uc-node-pulse delay"/>
+      <circle cx="286" cy="156" r="4.5" fill="#4ccbee" class="uc-node-pulse"/>
+    </svg>`,
+    data: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="uc-grad-d" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#67b2ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#4ccbee" stop-opacity="0.7"/></linearGradient></defs>
+      <circle cx="180" cy="140" r="98" class="uc-ring uc-ring-outer"/>
+      <path id="uc-data-1" d="M 66 196 C 125 190, 140 94, 210 112 C 250 122, 272 90, 298 76" stroke="url(#uc-grad-d)" stroke-width="1.8" stroke-linecap="round"/>
+      <path id="uc-data-2" d="M 66 160 C 128 164, 158 186, 215 152 C 252 130, 276 154, 298 140" stroke="#8b3fd6" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="4 6"/>
+      <circle r="3.6" fill="#67b2ff"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#uc-data-1"/></animateMotion></circle>
+      <circle r="3" fill="#4ccbee"><animateMotion dur="4.2s" begin="-1.2s" repeatCount="indefinite"><mpath href="#uc-data-2"/></animateMotion></circle>
+      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="#67b2ff" stroke-width="1.6"/><ellipse cx="180" cy="133" rx="11" ry="4" stroke="#67b2ff" stroke-width="1.5"/><path d="M169 133v13c0 2.2 4.9 4 11 4s11-1.8 11-4v-13" stroke="#4ccbee" stroke-width="1.5"/></g>
+      <circle cx="66" cy="196" r="4.5" fill="#67b2ff" class="uc-node-pulse"/>
+      <circle cx="298" cy="76" r="5" fill="#4ccbee" class="uc-node-pulse delay"/>
+    </svg>`,
+    continuity: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="uc-grad-c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a282ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#4ccbee" stop-opacity="0.75"/></linearGradient></defs>
+      <circle cx="180" cy="140" r="100" class="uc-ring uc-ring-outer"/>
+      <circle cx="180" cy="140" r="70" class="uc-ring uc-ring-inner"/>
+      <path id="uc-shield-arc" d="M 180 42 A 98 98 0 1 1 179.9 42" stroke="url(#uc-grad-c)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <circle r="3.5" fill="#a282ff"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#uc-shield-arc"/></animateMotion></circle>
+      <circle r="3" fill="#4ccbee"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#uc-shield-arc"/></animateMotion></circle>
+      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="#a282ff" stroke-width="1.6"/><path d="M180 127l10 4.5v6.5c0 6.2-4.2 11.4-10 13-5.8-1.6-10-6.8-10-13v-6.5l10-4.5Z" stroke="#a282ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M176 140l3 3 5.5-6" stroke="#4ccbee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>`
+  };
   const useCases = {
     apps: {
       icon: "⌘",
@@ -179,6 +335,8 @@
     arrow.textContent = "↗";
     usecaseLink.append(arrow);
     usecaseLink.href = selectedCase.href;
+    if (usecaseVisual) usecaseVisual.dataset.caseVisual = tab.dataset.case;
+    if (usecaseStage) usecaseStage.innerHTML = usecaseStageSvgs[tab.dataset.case] || usecaseStageSvgs.apps;
   };
 
   caseTabs.forEach((tab, index) => {
@@ -206,10 +364,24 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
+  const svgCurves = document.querySelector(".arch-curves");
   const syncMotionPreference = () => {
-    if (motionPreference.matches) diagram.pauseAnimations();
-    else diagram.unpauseAnimations();
+    if (!svgCurves) return;
+    if (motionPreference.matches) svgCurves.pauseAnimations?.();
+    else svgCurves.unpauseAnimations?.();
   };
   syncMotionPreference();
   motionPreference.addEventListener("change", syncMotionPreference);
+
+  /* Animación fluida al abrir y cerrar preguntas frecuentes */
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
 })();

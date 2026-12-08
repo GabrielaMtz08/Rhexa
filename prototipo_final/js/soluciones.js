@@ -21,7 +21,7 @@
     migraciones: {
       title: "Migraciones Guiadas",
       includes: ["Levantamiento de aplicaciones, datos y dependencias", "Planeación de etapas y ventanas de cambio", "Acompañamiento técnico durante el traslado"],
-      useCase: "Mover servidores, aplicaciones o datos existentes hacia Plenit Cloud con un plan revisado con el equipo Rhexa."
+      useCase: "Mover servidores, aplicaciones o datos existentes hacia Rhexa Cloud con un plan revisado con el equipo Rhexa."
     },
     "reemplazo-nas": {
       title: "Almacenamiento de Archivos (Reemplazo NAS)",

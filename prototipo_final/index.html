@@ -28,7 +28,6 @@
           <div class="eyebrow"><span class="eyebrow-line"></span> INFRAESTRUCTURA DIGITAL, SIN LÍMITES</div>
           <h1>Tu próxima gran idea<br>merece <span id="hero-word" aria-live="off">una nube mejor.</span></h1>
           <div class="mobile-hero-orbit" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><img src="assets/logo_n.png" alt=""></div></div>
-          <p class="hero-description">Potencia tu operación con infraestructura preparada para lo que viene. Más control, rendimiento confiable y un equipo experto a tu lado.</p>
           <div class="hero-actions home-hero-actions"><a class="button button-primary" href="configurador.html">Diseña tu infraestructura <span>↗</span></a><a class="button button-quiet" href="infraestructura.html">Explorar plataforma <span>→</span></a></div>
         </div>
 
@@ -41,127 +40,161 @@
         </div>
       </div>
 
-      <section class="infrastructure-showcase" aria-label="Infraestructura Rhexa Cloud">
-        <div class="infra-scene" role="group" aria-label="Escena isométrica: servidores y racks conectados a Rhexa Cloud">
-          <canvas id="net" aria-hidden="true"></canvas>
-          <div class="scene-heading"><span><i></i> RHEXA CLOUD INFRASTRUCTURE</span><span class="scene-live"><i></i> LIVE ARCHITECTURE</span></div>
-          <svg class="infra-diagram" viewBox="0 0 760 500" role="img" aria-labelledby="infra-title infra-description">
-            <title id="infra-title">Infraestructura conectada a Rhexa Cloud</title>
-            <desc id="infra-description">Racks de servidores, nodos de cómputo y un switch central conectados mediante enlaces luminosos a una nube Rhexa Cloud.</desc>
-            <defs>
-              <linearGradient id="rack-front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263245"/><stop offset="1" stop-color="#111824"/></linearGradient>
-              <linearGradient id="rack-side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#171f2d"/><stop offset="1" stop-color="#0d131e"/></linearGradient>
-              <linearGradient id="rack-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34445a"/><stop offset="1" stop-color="#1b2533"/></linearGradient>
-              <linearGradient id="switch-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183f50"/><stop offset=".55" stop-color="#263361"/><stop offset="1" stop-color="#122432"/></linearGradient>
-              <linearGradient id="cloud-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".68" stop-color="#eef3fa"/><stop offset="1" stop-color="#cfd9e7"/></linearGradient>
-              <radialGradient id="cloud-highlight" cx=".28" cy=".12" r=".92"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#d8e2ed" stop-opacity="0"/></radialGradient>
-              <linearGradient id="link-cyan"><stop stop-color="#08b8b7" stop-opacity=".05"/><stop offset=".5" stop-color="#43f2e7"/><stop offset="1" stop-color="#08b8b7" stop-opacity=".13"/></linearGradient>
-              <linearGradient id="link-purple"><stop stop-color="#7c3aed" stop-opacity=".05"/><stop offset=".5" stop-color="#a98aff"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".13"/></linearGradient>
-              <radialGradient id="switch-light"><stop stop-color="#94fff4" stop-opacity=".8"/><stop offset="1" stop-color="#08b8b7" stop-opacity="0"/></radialGradient>
-              <pattern id="floor-grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="skewY(-29) scale(1 .74)"><path d="M30 0H0V30" fill="none" stroke="#71819c" stroke-opacity=".14" stroke-width=".7"/></pattern>
-              <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="cloud-shadow" x="-35%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#000" flood-opacity=".44"/></filter>
-              <path id="cloud-silhouette" d="M551 184c-18 0-30-12-30-28 0-14 10-25 25-28 2-23 20-40 43-42 9-21 32-31 54-24 18 5 29 20 31 37 19-9 43 1 50 20 17 3 28 17 25 33-3 18-18 32-38 32H551Z"/>
-              <clipPath id="cloud-clip"><use href="#cloud-silhouette"/></clipPath>
-              <symbol id="server-rack" viewBox="0 0 96 190">
-                <path d="M4 28 44 5 91 31 49 57Z" fill="url(#rack-top)" stroke="#52647a" stroke-opacity=".72"/>
-                <path d="M4 28 49 57V181L4 153Z" fill="url(#rack-side)" stroke="#354254" stroke-opacity=".72"/>
-                <path d="M49 57 91 31V155L49 181Z" fill="url(#rack-front)" stroke="#536176" stroke-opacity=".76"/>
-                <path d="M8 34 44 55M8 42 44 64M8 51 44 73M8 60 44 82M8 69 44 91M8 78 44 100M8 87 44 109M8 96 44 118M8 105 44 127M8 114 44 136M8 123 44 145M8 132 44 154M8 141 44 163" fill="none" stroke="#536176" stroke-opacity=".27" stroke-width="1"/>
-                <path d="M53 65 86 45V63L53 83ZM53 89 86 69V87L53 107ZM53 113 86 93V111L53 131ZM53 137 86 117V135L53 155Z" fill="#121a27" stroke="#506179" stroke-opacity=".55" stroke-width=".8"/>
-                <path d="M56 70 80 55M56 94 80 79M56 118 80 103M56 142 80 127" fill="none" stroke="#8291a6" stroke-opacity=".24" stroke-width="1.1"/>
-                <path d="M81 57 84 55M81 81 84 79M81 105 84 103M81 129 84 127" fill="none" stroke="#08b8b7" stroke-width="2.2" filter="url(#soft-glow)"/>
-                <path d="M49 57V181M4 153 49 181 91 155" fill="none" stroke="#637189" stroke-opacity=".6"/>
-                <path d="M9 29 44 9M12 31 43 13" fill="none" stroke="#08b8b7" stroke-opacity=".5" stroke-width="1"/>
-              </symbol>
-              <symbol id="compute-node" viewBox="0 0 120 104">
-                <path d="M7 32 59 3 114 34 61 65Z" fill="url(#rack-top)" stroke="#65758d" stroke-opacity=".62"/>
-                <path d="M7 32 61 65V91L7 59Z" fill="url(#rack-side)" stroke="#445369" stroke-opacity=".55"/>
-                <path d="M61 65 114 34V61L61 91Z" fill="url(#rack-front)" stroke="#5b6b82" stroke-opacity=".63"/>
-                <path d="M29 32 60 14 92 32 61 50Z" fill="url(#switch-top)" stroke="#6b849a" stroke-opacity=".7"/>
-                <path d="M39 32 60 20 82 32 61 44Z" fill="#16bdc0" fill-opacity=".72" filter="url(#soft-glow)"/>
-                <path d="M20 53 53 72M20 59 53 78M70 74 105 54M70 81 105 61" stroke="#8491a4" stroke-opacity=".25" stroke-width="1"/>
-                <circle cx="103" cy="48" r="2" fill="#a88aff" filter="url(#soft-glow)"/>
-              </symbol>
-            </defs>
+      <div class="below-hero-flow">
+        <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
 
-            <ellipse cx="378" cy="298" rx="340" ry="145" fill="#101723" fill-opacity=".58"/>
-            <path d="m26 325 338-196 370 213-340 157Z" fill="url(#floor-grid)" stroke="#8491a5" stroke-opacity=".19"/>
-            <path d="m26 325 338-196 370 213-340 157Z" fill="none" stroke="#6f8097" stroke-opacity=".13" stroke-dasharray="4 8"/>
-            <path d="M45 346 365 160M89 371 408 187M138 397 454 215M191 423 502 246M247 448 550 276M303 469 602 303" stroke="#66758c" stroke-opacity=".1" stroke-width=".8"/>
-            <path d="m144 321 103 58 122-71 66 38 93-54 74-43" fill="none" stroke="#07aeb5" stroke-opacity=".2" stroke-width="12" filter="url(#soft-glow)"/>
-            <g class="network-paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path class="network-line network-line-cyan" d="m139 307 109 63 121-70 69 40 95-55 65-38"/>
-              <path class="network-line network-line-purple" d="m139 317 109 63 121-70 69 40 95-55 65-38"/>
-              <path class="network-line network-line-cyan secondary-link" d="m269 213 68 39 102 59 98-57 67-39"/>
-              <path class="network-line network-line-purple secondary-link" d="m277 205 68 39 102 59 98-57 67-39"/>
-              <path class="network-line network-line-cyan cloud-link" d="m449 299 84-49 57-33 42-24"/>
-              <path class="network-line network-line-purple cloud-link" d="m455 307 84-49 57-33 42-24"/>
-            </g>
-            <g fill="#eaffff" filter="url(#soft-glow)">
-              <circle cx="224" cy="357" r="2.6"/><circle cx="289" cy="351" r="2.2"/><circle cx="510" cy="268" r="2.5"/><circle cx="572" cy="224" r="2.1"/>
-            </g>
-            <circle class="network-packet packet-a" r="4"><animateMotion dur="4.8s" repeatCount="indefinite" path="M139 307 248 370 369 300 438 340 533 285 598 247"/></circle>
-            <circle class="network-packet packet-b" r="3.5"><animateMotion dur="5.6s" begin="-2.7s" repeatCount="indefinite" path="M269 213 337 252 439 311 537 254 604 215"/></circle>
-            <circle class="network-packet packet-c" r="3.5"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite" path="M449 299 533 250 590 217 632 193"/></circle>
-
-            <g class="infra-object rack-object" data-infra-node="compute" role="button" tabindex="0" aria-label="Servidores en rack: capacidad de cómputo" aria-pressed="false">
-              <ellipse cx="102" cy="387" rx="63" ry="22" fill="#000" fill-opacity=".34"/>
-              <use href="#server-rack" x="52" y="193" width="104" height="205"/>
-            </g>
-            <g class="infra-object rack-object" data-infra-node="storage" role="button" tabindex="0" aria-label="Rack de almacenamiento" aria-pressed="false">
-              <ellipse cx="194" cy="411" rx="56" ry="19" fill="#000" fill-opacity=".32"/>
-              <use href="#server-rack" x="154" y="252" width="90" height="179"/>
-            </g>
-            <g class="infra-object compute-object" data-infra-node="compute" role="button" tabindex="0" aria-label="Nodo de cómputo uno" aria-pressed="false">
-              <ellipse cx="300" cy="235" rx="55" ry="14" fill="#000" fill-opacity=".3"/>
-              <use href="#compute-node" x="241" y="112" width="118" height="103"/>
-              <use href="#compute-node" x="253" y="148" width="118" height="103"/>
-            </g>
-            <g class="infra-object compute-object" data-infra-node="compute" role="button" tabindex="0" aria-label="Nodo de cómputo dos" aria-pressed="false">
-              <ellipse cx="395" cy="206" rx="52" ry="13" fill="#000" fill-opacity=".26"/>
-              <use href="#compute-node" x="339" y="88" width="112" height="98"/>
-              <use href="#compute-node" x="349" y="121" width="112" height="98"/>
-            </g>
-
-            <g class="infra-object switch-object" data-infra-node="network" role="button" tabindex="0" aria-label="Switch central de red" aria-pressed="false">
-              <ellipse cx="444" cy="345" rx="76" ry="25" fill="#000" fill-opacity=".44"/>
-              <path d="m367 294 75-44 80 45-77 46Z" fill="#101a27" stroke="#71869d" stroke-opacity=".68"/>
-              <path d="m367 294 78 47v35l-78-47Z" fill="#111b27" stroke="#4f6075" stroke-opacity=".7"/>
-              <path d="m445 341 77-46v35l-77 46Z" fill="#172333" stroke="#677990" stroke-opacity=".72"/>
-              <path d="m384 291 59-34 61 34-60 35Z" fill="url(#switch-top)" stroke="#6e899f" stroke-opacity=".78"/>
-              <path d="m403 291 40-23 42 23-41 24Z" fill="#0ab9ba" fill-opacity=".76" stroke="#72fff3" stroke-opacity=".6"/>
-              <ellipse cx="444" cy="291" rx="44" ry="29" fill="url(#switch-light)" opacity=".55"/>
-              <g fill="#a7fff5" filter="url(#soft-glow)"><circle cx="395" cy="294" r="2"/><circle cx="405" cy="300" r="2"/><circle cx="415" cy="306" r="2"/><circle cx="480" cy="292" r="2"/><circle cx="490" cy="286" r="2"/></g>
-              <path d="m378 302 64 39m16-34 57-34" stroke="#9cb1c7" stroke-opacity=".24" stroke-width="1"/>
-            </g>
-
-            <g class="infra-object cloud-object" data-infra-node="cloud" role="button" tabindex="0" aria-label="Rhexa Cloud" aria-pressed="false" filter="url(#cloud-shadow)">
-              <use href="#cloud-silhouette" transform="translate(4 5)" fill="#8c9cae" opacity=".56"/>
-              <use href="#cloud-silhouette" fill="url(#cloud-face)" stroke="#fff" stroke-opacity=".92" stroke-width="1.3"/>
-              <use href="#cloud-silhouette" fill="url(#cloud-highlight)" opacity=".48"/>
-              <g clip-path="url(#cloud-clip)" fill="none" stroke-linecap="round">
-                <path d="M536 151c23 13 54 17 88 12 43-6 79-22 108-46" stroke="#b6c4d2" stroke-opacity=".48" stroke-width="1.1"/>
-                <path d="M594 92c7-12 20-20 35-20m61 38c10-4 22-1 29 6" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
-                <path d="M551 167c35 12 75 12 112 4" stroke="#a9b8c8" stroke-opacity=".25" stroke-width="1"/>
-              </g>
-              <text x="633" y="141" text-anchor="middle" fill="#293448" font-family="Nunito, sans-serif" font-size="13" font-weight="700" transform="rotate(8 633 141)">Rhexa Cloud</text>
-              <text x="635" y="157" text-anchor="middle" fill="#637086" font-family="Nunito, sans-serif" font-size="6.5" letter-spacing="1.6" transform="rotate(8 635 157)">CLOUD PLATFORM</text>
-            </g>
-
-            <g class="scene-callout callout-compute"><circle cx="75" cy="177" r="3" fill="#08b8b7"/><path d="M80 177h44" stroke="#08b8b7" stroke-opacity=".45"/><text x="130" y="180">COMPUTE</text><text x="130" y="191" class="callout-sub">BARE METAL + CLOUD</text></g>
-            <g class="scene-callout callout-network"><circle cx="477" cy="377" r="3" fill="#a78bfa"/><path d="M482 377h35" stroke="#a78bfa" stroke-opacity=".45"/><text x="522" y="380">NETWORK CORE</text><text x="522" y="391" class="callout-sub">ENLACES REDUNDANTES</text></g>
-            <circle cx="600" cy="225" r="24" fill="#08b8b7" opacity=".08" filter="url(#soft-glow)"/>
-          </svg>
-          <div class="scene-telemetry" aria-label="Estado de infraestructura">
-            <div class="telemetry-chip"><span class="telemetry-icon">◷</span><span><small>UPTIME</small><strong>99.99%</strong></span><i></i></div>
-            <div class="telemetry-chip"><span class="telemetry-icon">⌁</span><span><small>MONITOREO</small><strong>24/7</strong></span><i></i></div>
+      <section class="operation-statement" id="potencia-operacion" aria-label="Infraestructura preparada" data-reveal>
+        <div class="statement-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> INFRAESTRUCTURA PREPARADA</span>
+          <h2>Potencia tu operación con <span>infraestructura preparada</span> para lo que viene.</h2>
+          <p>Más control, rendimiento confiable y un equipo experto a tu lado.</p>
+          <div class="statement-pills" role="list">
+            <span class="statement-pill" role="listitem"><i></i> Control total</span>
+            <span class="statement-pill" role="listitem"><i></i> Rendimiento confiable</span>
+            <span class="statement-pill" role="listitem"><i></i> Equipo experto</span>
           </div>
-          <div class="scene-caption"><span class="caption-live"></span> INFRAESTRUCTURA CONECTADA <span class="caption-separator">/</span> <span data-scene-status aria-live="polite">Todos los nodos operativos</span></div>
+        </div>
+        <div class="statement-visual" data-statement-tilt>
+          <div class="statement-aura" aria-hidden="true"></div>
+          <div class="statement-frame">
+            <img src="assets/render-servidor.png" alt="Infraestructura preparada Rhexa Technology" class="statement-image">
+          </div>
+        </div>
+      </section>
+
+      <section class="infrastructure-showcase" aria-label="Infraestructura Rhexa Cloud">
+        <div class="infra-scene" role="group" aria-label="Arquitectura conectada de Rhexa Cloud">
+
+          <div class="scene-heading">
+            <span class="eyebrow"><span class="eyebrow-line"></span> ARQUITECTURA RHEXA CLOUD</span>
+          </div>
+
+          <div class="infra-diagram arch-constellation">
+            <svg class="arch-curves" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="curve-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4ccbee" stop-opacity="0.18"/>
+                  <stop offset="50%" stop-color="#4ccbee" stop-opacity="0.82"/>
+                  <stop offset="100%" stop-color="#8b3fd6" stop-opacity="0.38"/>
+                </linearGradient>
+                <linearGradient id="curve-blue" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#579cf6" stop-opacity="0.2"/>
+                  <stop offset="50%" stop-color="#67b2ff" stop-opacity="0.82"/>
+                  <stop offset="100%" stop-color="#8b3fd6" stop-opacity="0.35"/>
+                </linearGradient>
+                <linearGradient id="curve-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b3fd6" stop-opacity="0.22"/>
+                  <stop offset="50%" stop-color="#a282ff" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#4ccbee" stop-opacity="0.32"/>
+                </linearGradient>
+                <filter id="pulse-glow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Anillos orbitales de fondo alrededor del núcleo (500, 280) -->
+              <circle cx="500" cy="280" r="145" class="arch-orbit-ring"/>
+              <circle cx="500" cy="280" r="235" class="arch-orbit-ring arch-orbit-outer"/>
+              <path class="arch-curve curve-subtle" d="M 195 170 C 145 275, 160 355, 225 415"/>
+
+              <!-- Conector Compute <-> Núcleo (flujo bidireccional) -->
+              <g class="arch-link-group" data-link-node="compute">
+                <path id="path-compute" class="arch-curve curve-cyan" d="M 195 170 C 310 150, 380 230, 500 280"/>
+                <path class="arch-flow-trail flow-outbound" d="M 195 170 C 310 150, 380 230, 500 280" stroke="#4ccbee"/>
+                <path class="arch-flow-trail flow-inbound" d="M 195 170 C 310 150, 380 230, 500 280" stroke="#a282ff"/>
+                <circle class="arch-packet" r="3.4" fill="#4ccbee" filter="url(#pulse-glow)">
+                  <animateMotion dur="3.4s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-compute"/></animateMotion>
+                </circle>
+                <circle class="arch-packet" r="2.6" fill="#c4b5fd" filter="url(#pulse-glow)">
+                  <animateMotion dur="4.7s" begin="-1.6s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-compute"/></animateMotion>
+                </circle>
+              </g>
+
+              <!-- Conector Storage <-> Núcleo (flujo bidireccional) -->
+              <g class="arch-link-group" data-link-node="storage">
+                <path id="path-storage" class="arch-curve curve-blue" d="M 225 415 C 335 420, 405 340, 500 280"/>
+                <path class="arch-flow-trail flow-outbound" d="M 225 415 C 335 420, 405 340, 500 280" stroke="#67b2ff"/>
+                <path class="arch-flow-trail flow-inbound" d="M 225 415 C 335 420, 405 340, 500 280" stroke="#4ccbee"/>
+                <circle class="arch-packet" r="3.2" fill="#67b2ff" filter="url(#pulse-glow)">
+                  <animateMotion dur="4.1s" begin="-0.9s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-storage"/></animateMotion>
+                </circle>
+                <circle class="arch-packet" r="2.5" fill="#99f6e4" filter="url(#pulse-glow)">
+                  <animateMotion dur="5.4s" begin="-2.8s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-storage"/></animateMotion>
+                </circle>
+              </g>
+
+              <!-- Conector Network Core <-> Núcleo (flujo bidireccional) -->
+              <g class="arch-link-group" data-link-node="network">
+                <path id="path-network" class="arch-curve curve-violet" d="M 805 290 C 695 215, 610 245, 500 280"/>
+                <path class="arch-flow-trail flow-outbound" d="M 805 290 C 695 215, 610 245, 500 280" stroke="#a282ff"/>
+                <path class="arch-flow-trail flow-inbound" d="M 805 290 C 695 215, 610 245, 500 280" stroke="#4ccbee"/>
+                <circle class="arch-packet" r="3.4" fill="#a282ff" filter="url(#pulse-glow)">
+                  <animateMotion dur="3.7s" begin="-0.5s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-network"/></animateMotion>
+                </circle>
+                <circle class="arch-packet" r="2.6" fill="#4ccbee" filter="url(#pulse-glow)">
+                  <animateMotion dur="5.1s" begin="-2.2s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#path-network"/></animateMotion>
+                </circle>
+              </g>
+            </svg>
+
+            <!-- Núcleo Central Orgánico: Rhexa Cloud -->
+            <button type="button" class="infra-object arch-node arch-core" data-infra-node="cloud" aria-pressed="false" aria-label="Rhexa Cloud: plataforma conectada">
+              <span class="arch-core-halo" aria-hidden="true"></span>
+              <span class="arch-core-ring arch-core-ring-inner" aria-hidden="true"></span>
+              <span class="arch-core-ring arch-core-ring-outer" aria-hidden="true"></span>
+              <img src="assets/logo_n.png" alt="" class="arch-core-logo">
+              <span class="arch-node-label">
+                <strong>Rhexa Cloud</strong>
+                <small>CLOUD PLATFORM</small>
+              </span>
+            </button>
+
+            <!-- Nodo Compute -->
+            <button type="button" class="infra-object arch-node arch-compute" data-infra-node="compute" aria-pressed="false" aria-label="Servidores Cloud: capacidad de cómputo">
+              <span class="arch-node-dot cyan" aria-hidden="true"></span>
+              <span class="arch-node-text">
+                <small>COMPUTE</small>
+                <strong>Servidores Cloud</strong>
+                <span>Bare Metal &amp; vCPU</span>
+              </span>
+            </button>
+
+            <!-- Nodo Storage -->
+            <button type="button" class="infra-object arch-node arch-storage" data-infra-node="storage" aria-pressed="false" aria-label="Almacenamiento S3 y Archivos">
+              <span class="arch-node-dot blue" aria-hidden="true"></span>
+              <span class="arch-node-text">
+                <small>STORAGE</small>
+                <strong>Almacenamiento S3</strong>
+                <span>Objetos &amp; Reemplazo NAS</span>
+              </span>
+            </button>
+
+            <!-- Nodo Network Core -->
+            <button type="button" class="infra-object arch-node arch-network" data-infra-node="network" aria-pressed="false" aria-label="Red, VPN y Perímetro">
+              <span class="arch-node-dot violet" aria-hidden="true"></span>
+              <span class="arch-node-text">
+                <small>NETWORK CORE</small>
+                <strong>Red &amp; Perímetro</strong>
+                <span>VPN, BGP &amp; Firewall</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="scene-telemetry" aria-label="Estado de infraestructura">
+            <div class="telemetry-chip"><span><small>UPTIME</small><strong>99.99%</strong></span></div>
+            <div class="telemetry-chip"><span><small>MONITOREO</small><strong>24/7</strong></span></div>
+          </div>
+
           <aside class="infra-hud" id="infra-hud" aria-live="polite" aria-labelledby="infra-hud-title" hidden>
             <button class="infra-hud-close" type="button" aria-label="Cerrar detalles">×</button>
-            <span class="infra-hud-kicker">PLENIT CLOUD · DETALLES</span>
-            <h2 id="infra-hud-title"></h2>
+            <div class="infra-hud-header">
+              <div class="infra-hud-mini" aria-hidden="true"></div>
+              <div>
+                <span class="infra-hud-kicker">RHEXA CLOUD · DETALLES</span>
+                <h2 id="infra-hud-title"></h2>
+              </div>
+            </div>
             <ul class="infra-hud-specs"></ul>
             <a class="button button-primary infra-hud-cta" href="configurador.html">Explorar solución <span>↗</span></a>
           </aside>
@@ -181,7 +214,33 @@
             </div>
             <div class="usecase-content" id="usecase-content" role="tabpanel" aria-labelledby="tab-apps">
               <div class="usecase-main"><span class="usecase-symbol" data-usecase-icon>⌘</span><div><span class="eyebrow">ESCENARIO DESTACADO</span><h3 data-usecase-title>Aplicaciones y servicios web</h3><p data-usecase-description>Despliega sitios, plataformas internas o productos digitales con recursos que puedes dimensionar según el proyecto.</p><ul class="usecase-points" data-usecase-points><li>Recursos de cómputo configurables</li><li>Opciones de almacenamiento SSD</li><li>Un punto de partida escalable</li></ul><a class="button button-primary usecase-action" data-usecase-link href="configurador.html">Configurar servidor <span>↗</span></a></div></div>
-              <div class="usecase-visual" aria-hidden="true"><div class="usecase-visual-grid"></div><span class="visual-ring ring-one"></span><span class="visual-ring ring-two"></span><div class="visual-window"><div><i></i><i></i><i></i></div><span class="visual-window-code">&lt;/&gt;</span><span class="visual-window-line"></span><span class="visual-window-line short"></span></div><span class="visual-node node-one"></span><span class="visual-node node-two"></span><span class="visual-node node-three"></span><span class="visual-label">RHEXA / WORKLOAD</span></div>
+              <div class="usecase-visual" id="usecase-visual" data-case-visual="apps" aria-hidden="true">
+                <div class="usecase-stage-aura"></div>
+                <div class="usecase-stage-svg" data-usecase-stage>
+                  <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="uc-grad-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4ccbee" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#8b3fd6" stop-opacity="0.7"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="180" cy="140" r="96" class="uc-ring uc-ring-outer"/>
+                    <circle cx="180" cy="140" r="64" class="uc-ring uc-ring-inner"/>
+                    <path id="uc-arc-1" d="M 78 188 C 110 82, 245 78, 286 156" stroke="url(#uc-grad-a)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path id="uc-arc-2" d="M 96 96 C 148 198, 224 196, 272 98" stroke="#8b3fd6" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 6"/>
+                    <circle r="3.5" fill="#4ccbee"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#uc-arc-1"/></animateMotion></circle>
+                    <circle r="3" fill="#a282ff"><animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite"><mpath href="#uc-arc-2"/></animateMotion></circle>
+                    <g class="uc-core-badge">
+                      <circle cx="180" cy="140" r="28" fill="#0d101c" stroke="url(#uc-grad-a)" stroke-width="1.6"/>
+                      <path d="M172 135l-6 5 6 5M188 135l6 5-6 5M183 132l-6 16" stroke="#4ccbee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <circle cx="96" cy="96" r="5" fill="#4ccbee" class="uc-node-pulse"/>
+                    <circle cx="272" cy="98" r="5" fill="#a282ff" class="uc-node-pulse delay"/>
+                    <circle cx="286" cy="156" r="4.5" fill="#4ccbee" class="uc-node-pulse"/>
+                  </svg>
+                </div>
+                <span class="visual-label">RHEXA / WORKLOAD</span>
+              </div>
             </div>
           </div>
         </section>
@@ -189,10 +248,10 @@
         <section class="story-section faq-section" id="preguntas" data-reveal>
           <div class="faq-intro"><span class="eyebrow"><span class="eyebrow-line"></span> PREGUNTAS FRECUENTES</span><h2>Lo importante,<br><span>sin vueltas.</span></h2><p>¿Tienes otra pregunta? Nuestro equipo puede ayudarte a revisar tu caso.</p><a class="text-link" href="mailto:hola@rhexa.com?subject=Consulta%20sobre%20Rhexa">Contactar a Rhexa <span>→</span></a></div>
           <div class="faq-list">
-            <details class="faq-item"><summary><span>¿Qué puedo desplegar con Rhexa?</span><i></i></summary><p>Puedes explorar infraestructura para aplicaciones web, entornos de desarrollo, bases de datos y otras cargas de trabajo. La configuración depende de los requisitos de cada proyecto.</p></details>
-            <details class="faq-item"><summary><span>¿Puedo ajustar los recursos más adelante?</span><i></i></summary><p>La plataforma está pensada para crecer contigo. El dimensionamiento y las opciones disponibles se revisan de acuerdo con el servicio y las necesidades de tu operación.</p></details>
-            <details class="faq-item"><summary><span>¿El configurador muestra una cotización final?</span><i></i></summary><p>No. El configurador ofrece una estimación inicial para orientarte; el alcance y el precio final se confirman al revisar tu configuración.</p></details>
-            <details class="faq-item"><summary><span>¿Puedo hablar con alguien antes de elegir?</span><i></i></summary><p>Sí. Puedes contactar a nuestro equipo para conversar sobre tus objetivos y recibir orientación antes de definir una configuración.</p></details>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Qué puedo desplegar con Rhexa?</span><i></i></button><div class="faq-answer"><div><p>Puedes explorar infraestructura para aplicaciones web, entornos de desarrollo, bases de datos y otras cargas de trabajo. La configuración depende de los requisitos de cada proyecto.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Puedo ajustar los recursos más adelante?</span><i></i></button><div class="faq-answer"><div><p>La plataforma está pensada para crecer contigo. El dimensionamiento y las opciones disponibles se revisan de acuerdo con el servicio y las necesidades de tu operación.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿El configurador muestra una cotización final?</span><i></i></button><div class="faq-answer"><div><p>No. El configurador ofrece una estimación inicial para orientarte; el alcance y el precio final se confirman al revisar tu configuración.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Puedo hablar con alguien antes de elegir?</span><i></i></button><div class="faq-answer"><div><p>Sí. Puedes contactar a nuestro equipo para conversar sobre tus objetivos y recibir orientación antes de definir una configuración.</p></div></div></div>
           </div>
         </section>
 
@@ -202,7 +261,8 @@
           <div class="cta-actions"><a class="button button-primary" href="configurador.html">Empezar a configurar <span>↗</span></a><a class="button button-quiet" href="mailto:hola@rhexa.com?subject=Hablemos%20de%20mi%20proyecto">Hablar con Rhexa <span>→</span></a></div>
         </section>
       </div>
-      <footer class="guarantee-bar"><div><span class="guarantee-icon">◷</span><span><strong>99.99% Uptime Garantizado</strong><small>Infraestructura confiable</small></span></div><div><span class="guarantee-icon">⌁</span><span><strong>&lt; 10 ms Baja Latencia</strong><small>Rendimiento sin fronteras</small></span></div><div><span class="guarantee-icon">⬡</span><span><strong>Respaldo Inmutable 24/7</strong><small>Tus datos, siempre protegidos</small></span></div><div><span class="guarantee-icon">↗</span><span><strong>Soporte especializado</strong><small>Estamos aquí para ayudarte</small></span></div></footer>
+      <footer class="site-footer-space" aria-label="Pie de página"></footer>
+      </div>
     </main>
   </div>
 </body>

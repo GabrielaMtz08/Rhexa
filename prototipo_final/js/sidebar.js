@@ -44,8 +44,7 @@
   if (topbarMount) {
     const topbar = document.createElement("header");
     topbar.className = "topbar";
-    topbar.innerHTML = `<div id="progress" aria-hidden="true"></div>
-      <button class="mobile-menu icon-button" data-menu-toggle type="button" aria-label="Abrir navegación" aria-expanded="false">☰</button>
+    topbar.innerHTML = `      <button class="mobile-menu icon-button" data-menu-toggle type="button" aria-label="Abrir navegación" aria-expanded="false">☰</button>
       <button class="search-trigger" data-search-trigger type="button"><span class="search-glass">⌕</span><span>Ir a... ¿qué quieres desplegar?</span><kbd>Ctrl K</kbd></button>
       <div class="topbar-actions"><button id="mode" class="mode-switch" type="button" aria-pressed="false" aria-label="Cambiar entre modo día y modo noche"><span class="knob"></span><span id="modeText">Modo noche</span></button><a class="client-link" href="mailto:hola@rhexa.com?subject=Acceso%20de%20clientes">Acceso Clientes <span>↗</span></a><a class="button button-support" href="mailto:hola@rhexa.com?subject=Soporte%20Rhexa"><span class="support-pulse"></span>Soporte 24/7</a></div>`;
     topbarMount.replaceWith(topbar);

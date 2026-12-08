@@ -86,7 +86,7 @@
   };
 
   const getSummaryText = (configuration = getConfiguration()) => [
-    "Configuración Rhexa Technology · Plenit Cloud",
+    "Configuración Rhexa Technology · Rhexa Cloud",
     `Solución solicitada: ${configuration.solutionName}`,
     `Tipo de servicio: ${configuration.service}`,
     `Sistema operativo: ${configuration.os}`,

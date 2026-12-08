@@ -29,37 +29,60 @@
     setMode(root.dataset.theme === "light" ? "dark" : "light", true);
   });
 
-  const progress = document.querySelector("#progress");
-  const updateProgress = () => {
-    if (!progress) return;
-    const scrollable = root.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
-  updateProgress();
+
 
   const sidebar = document.querySelector("#sidebar");
   if (sidebar) {
+    let isPinned = false;
+    try {
+      isPinned = localStorage.getItem("rhexa-sidebar-pinned") === "true";
+    } catch {
+      isPinned = false;
+    }
+
+    const applySidebarState = () => {
+      root.classList.toggle("sidebar-collapsed", !isPinned);
+      root.classList.toggle("sidebar-pinned", isPinned);
+    };
+    applySidebarState();
+
     const collapseButton = document.createElement("button");
     collapseButton.className = "sidebar-collapse icon-button";
     collapseButton.type = "button";
     collapseButton.setAttribute("aria-controls", "sidebar");
-    collapseButton.setAttribute("aria-expanded", "true");
-    collapseButton.setAttribute("aria-label", "Colapsar navegación");
-    collapseButton.title = "Colapsar navegación";
+    collapseButton.setAttribute("aria-expanded", String(isPinned));
+    collapseButton.setAttribute("aria-label", isPinned ? "Desanclar navegación" : "Fijar navegación abierta");
+    collapseButton.title = isPinned ? "Desanclar navegación" : "Fijar navegación abierta";
     collapseButton.innerHTML = '<span class="collapse-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg></span>';
     sidebar.insertBefore(collapseButton, sidebar.children[1] || null);
+
     sidebar.querySelectorAll(".nav-link").forEach((link) => {
       const label = link.querySelector(".nav-label")?.textContent.trim();
       if (label && !link.dataset.tooltip) link.dataset.tooltip = label;
       link.removeAttribute("title");
     });
+
+    /* Abre temporalmente al pasar el cursor si no está fijado */
+    sidebar.addEventListener("pointerenter", () => {
+      if (!isPinned) sidebar.classList.add("is-hover-open");
+    });
+    sidebar.addEventListener("pointerleave", () => {
+      sidebar.classList.remove("is-hover-open");
+    });
+
+    /* Botón para fijar abierto o volver al modo automático */
     collapseButton.addEventListener("click", () => {
-      const collapsed = root.classList.toggle("sidebar-collapsed");
-      collapseButton.setAttribute("aria-expanded", String(!collapsed));
-      collapseButton.setAttribute("aria-label", collapsed ? "Expandir navegación" : "Colapsar navegación");
-      collapseButton.title = collapsed ? "Expandir navegación" : "Colapsar navegación";
+      isPinned = !isPinned;
+      sidebar.classList.remove("is-hover-open");
+      applySidebarState();
+      try {
+        localStorage.setItem("rhexa-sidebar-pinned", String(isPinned));
+      } catch {
+        // Sin almacenamiento persistente disponible
+      }
+      collapseButton.setAttribute("aria-expanded", String(isPinned));
+      collapseButton.setAttribute("aria-label", isPinned ? "Desanclar navegación" : "Fijar navegación abierta");
+      collapseButton.title = isPinned ? "Desanclar navegación" : "Fijar navegación abierta";
     });
   }
 
@@ -145,7 +168,7 @@
     { title: "Almacenamiento S3", detail: "Archivos, objetos y reemplazo NAS", href: "soluciones.html#almacenamiento-s3" },
     { title: "Disaster Recovery", detail: "Continuidad y recuperación", href: "soluciones.html#disaster-recovery" },
     { title: "Ciberseguridad", detail: "Protección y respaldo", href: "soluciones.html#ciberseguridad" },
-    { title: "Migraciones", detail: "Migraciones guiadas a Plenit", href: "soluciones.html#migraciones" },
+    { title: "Migraciones", detail: "Migraciones guiadas a la nube", href: "soluciones.html#migraciones" },
     { title: "Microsoft 365", detail: "Productividad en la nube", href: "soluciones.html#microsoft-365" },
     { title: "Contacto / Demo", detail: "Habla con un especialista Rhexa", href: "soluciones.html#contacto" }
   ];
