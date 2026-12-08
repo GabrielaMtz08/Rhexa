@@ -568,3 +568,57 @@ body[data-page] .client-link { font-size: 14px; }
   body:not([data-page="inicio"]) .guarantee-bar { padding-inline: 12px; }
   body:not([data-page="inicio"]) .guarantee-bar > div { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Botón Modo Día / Modo Noche integrado abajo a la izquierda en el sidebar */
+.sidebar-mode-switch {
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+  padding: 5px 10px 5px 6px;
+  gap: 10px;
+  font-size: 11px;
+  overflow: hidden;
+  transition: width var(--sidebar-duration) var(--sidebar-ease), padding var(--sidebar-duration) var(--sidebar-ease), background-color .25s, border-color .25s, color .25s;
+}
+.sidebar-mode-switch #modeText {
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 200ms var(--sidebar-ease), max-width var(--sidebar-duration) var(--sidebar-ease);
+}
+:root.sidebar-collapsed .sidebar-mode-switch {
+  width: 48px;
+  padding: 4px;
+  gap: 0;
+  justify-content: center;
+}
+:root.sidebar-collapsed .sidebar-mode-switch #modeText {
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+:root.sidebar-collapsed .sidebar.is-hover-open .sidebar-mode-switch {
+  width: 100%;
+  padding: 5px 10px 5px 6px;
+  gap: 10px;
+  justify-content: flex-start;
+}
+:root.sidebar-collapsed .sidebar.is-hover-open .sidebar-mode-switch #modeText {
+  max-width: 120px;
+  opacity: 1;
+}
+
+/* Botón flotante de menú solo en móvil (sin barra superior) */
+.floating-mobile-menu {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 25;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
