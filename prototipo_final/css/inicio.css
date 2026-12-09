@@ -1820,3 +1820,14 @@ body[data-page="inicio"] .service-track-group span::after {
 :root[data-theme="light"] .infra-scene[data-active-node="network"] .arch-core-halo {
   background: radial-gradient(ellipse 58% 54% at 50% 52%, rgba(139, 63, 214, .22), rgba(162, 130, 255, .07) 46%, transparent 72%);
 }
+
+/* Quitar caja/borde blanco exterior de los nodos en modo claro dentro de Arquitectura Rhexa Cloud */
+:root[data-theme="light"] .arch-cloud-tree .arch-node,
+:root[data-theme="light"] .arch-cloud-tree .arch-col-node,
+:root[data-theme="light"] .arch-cloud-tree .arch-cloud-hub {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
