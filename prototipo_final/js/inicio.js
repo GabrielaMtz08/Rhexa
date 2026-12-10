@@ -384,4 +384,58 @@
     });
   });
 
+  /* Mascota Rhexa Cloud: reproducción única por cada visita al Hero */
+  const heroSection = document.querySelector(".hero");
+  const mascotStage = document.querySelector(".hero-mascot-stage");
+  const mascotVideo = document.querySelector("#hero-mascot-video");
+
+  if (heroSection && mascotVideo) {
+    let hasPlayedInCurrentView = false;
+
+    const playHeroMascotOnce = () => {
+      if (motionPreference.matches || hasPlayedInCurrentView) return;
+      hasPlayedInCurrentView = true;
+      if (mascotStage) mascotStage.style.display = "";
+      mascotVideo.hidden = false;
+      mascotVideo.currentTime = 0;
+      const playPromise = mascotVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    };
+
+    const syncMascotMotion = () => {
+      if (motionPreference.matches) {
+        mascotVideo.pause();
+        mascotVideo.currentTime = 0;
+        mascotVideo.hidden = true;
+        if (mascotStage) mascotStage.style.display = "none";
+        hasPlayedInCurrentView = false;
+      } else {
+        if (mascotStage) mascotStage.style.display = "";
+        mascotVideo.hidden = false;
+      }
+    };
+
+    syncMascotMotion();
+    motionPreference.addEventListener("change", syncMascotMotion);
+
+    if ("IntersectionObserver" in window) {
+      const heroMascotObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playHeroMascotOnce();
+          } else {
+            hasPlayedInCurrentView = false;
+            mascotVideo.pause();
+            mascotVideo.currentTime = 0;
+          }
+        });
+      }, { threshold: 0.05 });
+
+      heroMascotObserver.observe(heroSection);
+    } else {
+      playHeroMascotOnce();
+    }
+  }
 })();
