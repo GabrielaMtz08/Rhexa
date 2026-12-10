@@ -39,6 +39,7 @@
   const infraHudSpecs = document.querySelector(".infra-hud-specs");
   const infraHudCta = document.querySelector(".infra-hud-cta");
   const infraHudMini = document.querySelector(".infra-hud-mini");
+  let infraHudLocked = false;
 
   /* Micro-esquemas SVG animados por nodo para la cabecera del panel */
   const infraMiniSvgs = {
@@ -98,6 +99,7 @@
 
   /* Cierra el panel de detalles y restaura el diagrama centrado */
   const closeInfraHud = () => {
+    infraHudLocked = false;
     if (infraHud) infraHud.hidden = true;
     objects.forEach((item) => {
       item.classList.remove("is-selected");
@@ -105,20 +107,34 @@
     });
     if (scene) {
       delete scene.dataset.activeNode;
+      delete scene.dataset.hoverNode;
       scene.classList.remove("has-hud");
     }
   };
 
-  /* Abre o alterna el nodo seleccionado y desplaza el diagrama en escritorio */
+  const renderInfraHud = (object) => {
+    const nodeType = object.dataset.infraNode;
+    const service = infraServices[nodeType];
+
+    if (!service || !infraHud || !infraHudTitle || !infraHudSpecs || !infraHudCta) return;
+
+    infraHud.dataset.node = nodeType;
+    infraHudTitle.textContent = service.title;
+    if (infraHudMini) infraHudMini.innerHTML = infraMiniSvgs[nodeType] || "";
+    infraHudSpecs.replaceChildren(...service.specs.map((spec) => {
+      const item = document.createElement("li");
+      item.textContent = spec;
+      return item;
+    }));
+    infraHudCta.href = service.href;
+    infraHud.hidden = false;
+  };
+
+  /* Abre y fija el nodo seleccionado hasta que se pulse fuera del panel */
   const toggleObject = (object) => {
     const nodeType = object.dataset.infraNode;
-    const wasSelected = object.classList.contains("is-selected");
     const relatedObjects = objects.filter((item) => item.dataset.infraNode === nodeType);
-
-    if (wasSelected) {
-      closeInfraHud();
-      return;
-    }
+    infraHudLocked = true;
 
     objects.forEach((item) => {
       item.classList.remove("is-selected");
@@ -134,20 +150,7 @@
       scene.classList.add("has-hud");
     }
 
-    const service = infraServices[nodeType];
-
-    if (infraHud && infraHudTitle && infraHudSpecs && infraHudCta) {
-      infraHud.dataset.node = nodeType;
-      infraHudTitle.textContent = service.title;
-      if (infraHudMini) infraHudMini.innerHTML = infraMiniSvgs[nodeType] || "";
-      infraHudSpecs.replaceChildren(...service.specs.map((spec) => {
-        const item = document.createElement("li");
-        item.textContent = spec;
-        return item;
-      }));
-      infraHudCta.href = service.href;
-      infraHud.hidden = false;
-    }
+    renderInfraHud(object);
   };
 
   /* Eventos de selección, Modo Enfoque (hover/focus) y cierre */
@@ -160,20 +163,31 @@
       toggleObject(object);
     });
     object.addEventListener("pointerenter", () => {
+      if (infraHudLocked) return;
       if (scene) scene.dataset.hoverNode = nodeType;
     });
     object.addEventListener("pointerleave", () => {
       if (scene && scene.dataset.hoverNode === nodeType) delete scene.dataset.hoverNode;
+      if (!infraHudLocked && infraHud) infraHud.hidden = true;
     });
     object.addEventListener("focusin", () => {
+      if (infraHudLocked) return;
       if (scene) scene.dataset.hoverNode = nodeType;
     });
     object.addEventListener("focusout", () => {
       if (scene && scene.dataset.hoverNode === nodeType) delete scene.dataset.hoverNode;
+      if (!infraHudLocked && infraHud) infraHud.hidden = true;
     });
   });
 
   document.querySelector(".infra-hud-close")?.addEventListener("click", closeInfraHud);
+  document.addEventListener("pointerdown", (event) => {
+    if (!infraHudLocked || !infraHud || infraHud.hidden) return;
+    const target = event.target;
+    const clickedNode = target instanceof Element && target.closest("[data-infra-node]");
+    if (infraHud.contains(target) || clickedNode) return;
+    closeInfraHud();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && infraHud && !infraHud.hidden) closeInfraHud();
   });

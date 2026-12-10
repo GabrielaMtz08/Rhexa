@@ -715,7 +715,7 @@ body[data-page="inicio"] .service-track-group span::after {
   transition: transform 460ms cubic-bezier(.22, 1, .36, 1);
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
   .infra-scene.has-hud .arch-constellation {
     transform: translateX(clamp(135px, 14vw, 205px)) scale(.92);
   }
@@ -1131,7 +1131,7 @@ body[data-page="inicio"] .service-track-group span::after {
 :root[data-theme="light"] .infra-hud-close { border-color: var(--border); background: #fff; }
 
 /* Tablet y Móvil: apila el panel debajo del diagrama sin recortes */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .infrastructure-showcase { min-height: auto; padding: 36px 0 44px; }
   .infrastructure-showcase .infra-scene { height: auto; min-height: 0; padding: 58px 5% 40px; }
   .arch-constellation {
@@ -1153,6 +1153,12 @@ body[data-page="inicio"] .service-track-group span::after {
     transform: none;
     width: 100%;
     max-width: 360px;
+  }
+  .arch-cloud-tree .arch-cloud-hub,
+  .arch-cloud-tree .arch-col-node {
+    position: relative;
+    inset: auto;
+    transform: none;
   }
   .arch-node:hover,
   .arch-node:focus-visible,
@@ -1543,7 +1549,7 @@ body[data-page="inicio"] .service-track-group span::after {
 }
 
 /* Zoom-In cinemático hacia el nodo seleccionado sin taparlo con el HUD */
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
   .infra-scene.has-hud .arch-constellation {
     transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
   }
@@ -1760,7 +1766,11 @@ body[data-page="inicio"] .service-track-group span::after {
 }
 
 /* Zoom-In cinemático calibrado para el layout Nube + 3 Columnas */
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
+  .infra-scene.has-hud .arch-cloud-tree {
+    transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
+  }
+
   .infra-scene.has-hud[data-active-node="cloud"] .arch-cloud-tree {
     transform: translate3d(clamp(120px, 12vw, 180px), 78px, 0) scale(1.22);
   }
@@ -1793,9 +1803,22 @@ body[data-page="inicio"] .service-track-group span::after {
 :root[data-theme="light"] .hw-face-left.violet,
 :root[data-theme="light"] .hw-face-right.violet { fill: #e7e0fa; }
 
-@media (max-width: 960px) {
-  .arch-cloud-tree .arch-cloud-hub { width: 260px; height: 140px; }
-  .arch-cloud-tree .arch-col-node { max-width: 280px; }
+@media (max-width: 1100px) {
+  .arch-cloud-tree .arch-cloud-hub {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 260px;
+    height: 140px;
+  }
+  .arch-cloud-tree .arch-col-node {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    max-width: 280px;
+  }
 }
 
 
@@ -1838,17 +1861,19 @@ body[data-page="inicio"] .service-track-group span::after {
 /* Mascota animada Rhexa Cloud en Hero (WebM VP9 con canal alfa transparente) */
 .hero-mascot-stage {
   position: absolute;
-  right: 0;
-  top: 50%;
+  right: 1%;
+  top: auto;
+  bottom: 0;
   z-index: 3;
-  height: min(92%, 620px);
+  height: min(70%, 500px);
   width: auto;
   max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   pointer-events: none;
-  transform: translateY(-50%);
+  transform: scale(.82);
+  transform-origin: right bottom;
 }
 
 #hero-mascot-video {
@@ -1863,17 +1888,19 @@ body[data-page="inicio"] .service-track-group span::after {
 
 @media (max-width: 1100px) {
   .hero-mascot-stage {
-    height: min(74%, 460px);
-    max-width: 68%;
+    right: 0;
+    height: min(58%, 360px);
+    max-width: 60%;
+    transform: scale(.8);
   }
 }
 
 @media (max-width: 600px) {
   .hero-mascot-stage {
-    height: min(56%, 320px);
-    max-width: 72%;
+    height: min(48%, 260px);
+    max-width: 62%;
     top: auto;
-    bottom: 0;
+    bottom: -2%;
     transform: none;
   }
 }
