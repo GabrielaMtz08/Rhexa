@@ -4,7 +4,7 @@
 
   const appRoot = new URL("../", scriptUrl);
   const pageUrl = (path) => new URL(path, appRoot).href;
-  const logoUrl = pageUrl("assets/logo_n.png");
+  const logoUrl = pageUrl("assets/rhexa-logo-solo.webp");
   const currentPath = window.location.pathname;
   const currentFile = currentPath.endsWith("/")
     ? "index.html"
