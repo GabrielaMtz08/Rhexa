@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="Casos de éxito en Salud y Hotelería y constructor de diagnóstico o prueba de concepto (PoC). Rhexa Technology.">
+  <link rel="icon" type="image/png" href="assets/logo_n.png">
+  <title>Casos de Éxito &amp; Diagnóstico — Rhexa Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/subpages.css">
+  <script src="js/sidebar.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/casos-y-diagnostico.js" defer></script>
+</head>
+<body data-page="casos">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-area subpage-flow">
+      <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
+      <div id="topbar-mount"></div>
+
+      <div class="page-content subpage-content">
+        <header class="sub-hero">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> CASOS DE ÉXITO &amp; PRUEBA DE CONCEPTO</span>
+            <h1>Resultados medibles en <span>industrias reales.</span></h1>
+            <p>Impacto comprobado en Salud y Hotelería combinando analítica avanzada, IA predictiva y gobierno de datos, más un constructor rápido para agendar tu diagnóstico.</p>
+          </div>
+          <div class="sub-hero-side">
+            <div class="heading-status"><span class="status-dot" aria-hidden="true"></span> Diagnóstico &amp; PoC · Net Alive / Rhexa</div>
+            <div class="sub-actions">
+              <a class="button button-primary" href="#diagnostico">Configurar PoC <span>↓</span></a>
+              <a class="button button-quiet" href="fabrica-ia-datos.html">Ver metodología DAMA <span>→</span></a>
+            </div>
+          </div>
+        </header>
+
+        <section class="sub-section" aria-label="Casos de éxito por sector">
+          <div class="sub-section-head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> IMPACTO REAL MULTINDUSTRIA</span>
+              <h2>Casos implementados: Reto → Solución IA → Impacto</h2>
+            </div>
+            <div class="pill-tabs" role="tablist" aria-label="Filtrar casos por sector">
+              <button class="pill-tab is-active" type="button" data-sector="todos" aria-selected="true">Todos</button>
+              <button class="pill-tab" type="button" data-sector="salud" aria-selected="false">Sector Salud</button>
+              <button class="pill-tab" type="button" data-sector="hoteleria" aria-selected="false">Sector Hotelero</button>
+            </div>
+          </div>
+
+          <div class="glass-grid-2" id="cases-grid"></div>
+        </section>
+
+        <section class="sub-section" id="diagnostico" aria-label="Constructor de diagnóstico y prueba de concepto">
+          <div class="sub-section-head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> SESIÓN DE DIAGNÓSTICO O POC</span>
+              <h2>Prepara tu Prueba de Concepto</h2>
+            </div>
+            <p>Elige tu línea de solución, sector y objetivo para generar un alcance base listo para revisar con nuestro equipo.</p>
+          </div>
+
+          <div class="poc-layout">
+            <div class="rx-card">
+              <div class="poc-group">
+                <span class="poc-group-label">1. Línea de solución</span>
+                <div class="poc-options" data-poc-group="linea">
+                  <button class="poc-opt is-active" type="button" data-value="fabrica">Fábrica SW &amp; IA</button>
+                  <button class="poc-opt" type="button" data-value="rpa">RPA + Gobierno DAMA</button>
+                  <button class="poc-opt" type="button" data-value="cloud">Rhexa Cloud</button>
+                  <button class="poc-opt" type="button" data-value="integral">Solución Integral</button>
+                </div>
+              </div>
+
+              <div class="poc-group">
+                <span class="poc-group-label">2. Sector principal</span>
+                <div class="poc-options" data-poc-group="sector">
+                  <button class="poc-opt is-active" type="button" data-value="Salud">Salud</button>
+                  <button class="poc-opt" type="button" data-value="Hotelería">Hotelería</button>
+                  <button class="poc-opt" type="button" data-value="Fintech">Fintech</button>
+                  <button class="poc-opt" type="button" data-value="Logística">Logística</button>
+                  <button class="poc-opt" type="button" data-value="Corporativo">Otro corporativo</button>
+                </div>
+              </div>
+
+              <div class="poc-group" style="margin-bottom: 0;">
+                <span class="poc-group-label">3. Prioridad inmediata</span>
+                <div class="poc-options" data-poc-group="prioridad">
+                  <button class="poc-opt is-active" type="button" data-value="Automatizar captura y flujos (RPA)">Automatizar captura (RPA)</button>
+                  <button class="poc-opt" type="button" data-value="Unificar y gobernar datos (DAMA)">Gobernar datos (DAMA)</button>
+                  <button class="poc-opt" type="button" data-value="Desplegar IA predictiva / ROI">IA predictiva &amp; ROI</button>
+                  <button class="poc-opt" type="button" data-value="Migrar a Nube privada / híbrida">Migrar a Cloud</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="rx-card poc-summary" aria-live="polite">
+              <div class="rx-card-top"><span class="rx-badge">RESUMEN DE DIAGNÓSTICO</span></div>
+              <h3 id="poc-title">PoC: Fábrica SW &amp; IA para Salud</h3>
+              <p id="poc-desc">Diseño modular con enfoque en retorno de inversión, integración de datos y prototipo funcional validado.</p>
+              <ul class="rx-list" id="poc-bullets"></ul>
+              <div class="sub-actions" style="margin-top: 8px;">
+                <a class="button button-primary" id="poc-mailto" href="mailto:francisco.lucio@netalive.net">Solicitar sesión de diagnóstico <span>↗</span></a>
+              </div>
+            </aside>
+          </div>
+
+          <div class="corp-box" id="contacto">
+            <div>
+              <strong>Oficinas Corporativas · Net Alive, S.A. de C.V.</strong>
+              <p>Alexander Von Humboldt #8 Int. 302, Col. Lomas Verdes 3era Secc., Naucalpan, Edo. Méx., C.P. 53125 · Tel: 55 8870 5875 · francisco.lucio@netalive.net</p>
+            </div>
+            <a class="button button-quiet" href="mailto:francisco.lucio@netalive.net?subject=Contacto%20Rhexa%20Technology">Escribir por correo <span>→</span></a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

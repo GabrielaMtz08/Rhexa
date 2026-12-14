@@ -75,25 +75,25 @@
       title: "Servidores Cloud",
       description: "Servidores de cómputo listos para escalar.",
       specs: ["vCPU y memoria RAM configurables", "Linux o Windows Server", "Almacenamiento SSD de alto rendimiento"],
-      href: "configurador.html?tipo=servidores-cloud"
+      href: "cloud-ecosistema.html#plataforma-cloud"
     },
     storage: {
       title: "Almacenamiento S3 y Archivos",
       description: "Almacenamiento redundante conectado.",
       specs: ["Almacenamiento de objetos compatible con S3", "Acceso a archivos para reemplazo NAS", "Opciones de respaldo y retención"],
-      href: "soluciones.html#almacenamiento-s3"
+      href: "cloud-ecosistema.html#plataforma-cloud"
     },
     network: {
       title: "Red, VPN y Perímetro",
       description: "Switch central y rutas de red redundantes.",
       specs: ["Red privada y conectividad VPN", "Firewall por máquina virtual", "Enrutamiento BGP según arquitectura"],
-      href: "soluciones.html#ciberseguridad"
+      href: "cloud-ecosistema.html#alianzas"
     },
     cloud: {
       title: "Rhexa Cloud",
       description: "Rhexa Cloud: plataforma conectada y operativa.",
       specs: ["Cómputo, red y almacenamiento integrados", "Recursos administrables desde la plataforma", "Acompañamiento local de Rhexa Technology"],
-      href: "soluciones.html"
+      href: "fabrica-ia-datos.html"
     }
   };
 
@@ -307,7 +307,7 @@
       description: "Despliega sitios, plataformas internas o productos digitales con recursos que puedes dimensionar según el proyecto.",
       points: ["Recursos de cómputo configurables", "Opciones de almacenamiento SSD", "Un punto de partida escalable"],
       action: "Configurar servidor",
-      href: "configurador.html"
+      href: "casos-y-diagnostico.html#diagnostico"
     },
     data: {
       icon: "▤",
@@ -315,7 +315,7 @@
       description: "Prepara una base de infraestructura para tus bases de datos, entornos de análisis y servicios con uso intensivo de información.",
       points: ["Opciones de memoria y procesamiento", "Almacenamiento según tu necesidad", "Acompañamiento para dimensionar"],
       action: "Ver infraestructura",
-      href: "infraestructura.html"
+      href: "cloud-ecosistema.html"
     },
     continuity: {
       icon: "⬡",
@@ -323,7 +323,7 @@
       description: "Explora alternativas para respaldar información y planificar cómo recuperar tus servicios ante interrupciones.",
       points: ["Opciones de respaldo inmutable", "Estrategias de recuperación", "Orientación según tu operación"],
       action: "Explorar soluciones",
-      href: "soluciones.html"
+      href: "fabrica-ia-datos.html"
     }
   };
 

@@ -159,18 +159,13 @@
 
   const openSearch = document.querySelector("[data-search-trigger]");
   const searchItems = [
-    { title: "Inicio", detail: "Plataforma Rhexa Cloud", href: "index.html" },
-    { title: "Infraestructura", detail: "Cómputo, red y datos", href: "infraestructura.html" },
-    { title: "Soluciones Cloud", detail: "Servicios para tu operación", href: "soluciones.html" },
-    { title: "Configurador de servidores", detail: "Diseña tu servidor cloud", href: "configurador.html" },
-    { title: "Servidores Cloud", detail: "Windows y Linux", href: "soluciones.html#servidores-cloud" },
-    { title: "Escritorio Remoto", detail: "VDI / DaaS", href: "soluciones.html#escritorio-remoto" },
-    { title: "Almacenamiento S3", detail: "Archivos, objetos y reemplazo NAS", href: "soluciones.html#almacenamiento-s3" },
-    { title: "Disaster Recovery", detail: "Continuidad y recuperación", href: "soluciones.html#disaster-recovery" },
-    { title: "Ciberseguridad", detail: "Protección y respaldo", href: "soluciones.html#ciberseguridad" },
-    { title: "Migraciones", detail: "Migraciones guiadas a la nube", href: "soluciones.html#migraciones" },
-    { title: "Microsoft 365", detail: "Productividad en la nube", href: "soluciones.html#microsoft-365" },
-    { title: "Contacto / Demo", detail: "Habla con un especialista Rhexa", href: "soluciones.html#contacto" }
+    { title: "Inicio", detail: "Plataforma Rhexa Technology", href: "index.html" },
+    { title: "Fábrica SW, IA & Datos", detail: "Software modular, RPA y Gobierno DAMA", href: "fabrica-ia-datos.html" },
+    { title: "Gobierno de Datos DAMA", detail: "11 áreas DAMA-DMBOK y roles clave", href: "fabrica-ia-datos.html#dama" },
+    { title: "Rhexa Cloud & Ecosistema", detail: "Infraestructura, alianzas y hoja de ruta", href: "cloud-ecosistema.html" },
+    { title: "Hoja de Ruta 2027–2029", detail: "Consolidación, escalamiento y liderazgo", href: "cloud-ecosistema.html#roadmap" },
+    { title: "Casos de Éxito", detail: "Resultados en Salud y Hotelería", href: "casos-y-diagnostico.html" },
+    { title: "Agendar Diagnóstico / PoC", detail: "Configura una prueba de concepto", href: "casos-y-diagnostico.html#diagnostico" }
   ];
 
   if (openSearch) {

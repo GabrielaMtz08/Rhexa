@@ -11,9 +11,9 @@
     : (currentPath.split("/").filter(Boolean).pop()?.toLowerCase() || "index.html");
   const currentSection = ({
     "index.html": "inicio",
-    "infraestructura.html": "infraestructura",
-    "soluciones.html": "soluciones",
-    "configurador.html": "configurador",
+    "fabrica-ia-datos.html": "fabrica",
+    "cloud-ecosistema.html": "cloud",
+    "casos-y-diagnostico.html": "casos",
   }[currentFile] || "");
 
   const sidebarMount = document.querySelector("#sidebar-mount");
@@ -28,20 +28,20 @@
       <div class="side-caption"><span>PLATAFORMA</span></div>
       <nav class="side-nav" aria-label="Navegación principal">
         <a class="nav-link" href="${pageUrl("index.html")}" data-section="inicio" data-tooltip="Inicio"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Inicio</span></a>
-        <a class="nav-link" href="${pageUrl("infraestructura.html")}" data-section="infraestructura" data-tooltip="Infraestructura"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Infraestructura</span></a>
-        <a class="nav-link" href="${pageUrl("soluciones.html")}" data-section="soluciones" data-tooltip="Soluciones Cloud"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Soluciones Cloud</span></a>
-        <a class="nav-link" href="${pageUrl("configurador.html")}" data-section="configurador" data-tooltip="Configurador de servidores"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-label">Configurador de servidores</span></a>
+        <a class="nav-link" href="${pageUrl("fabrica-ia-datos.html")}" data-section="fabrica" data-tooltip="Fábrica SW, IA & Datos"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Fábrica SW, IA &amp; Datos</span></a>
+        <a class="nav-link" href="${pageUrl("cloud-ecosistema.html")}" data-section="cloud" data-tooltip="Rhexa Cloud & Ecosistema"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Rhexa Cloud &amp; Ecosistema</span></a>
+        <a class="nav-link" href="${pageUrl("casos-y-diagnostico.html")}" data-section="casos" data-tooltip="Casos de Éxito & Diagnóstico"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-label">Casos &amp; Diagnóstico</span></a>
       </nav>
-      <div class="side-caption side-caption-spaced"><span>ECOSISTEMA</span></div>
-      <a class="nav-link" href="${pageUrl("soluciones.html#migraciones")}" data-tooltip="Migraciones"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Migraciones</span></a>
-      <a class="nav-link" href="${pageUrl("soluciones.html#contacto")}" data-tooltip="Contacto / Demo"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Contacto / Demo</span></a>
+      <div class="side-caption side-caption-spaced"><span>ACCESOS DIRECTOS</span></div>
+      <a class="nav-link" href="${pageUrl("fabrica-ia-datos.html#dama")}" data-tooltip="Gobierno DAMA"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Gobierno DAMA</span></a>
+      <a class="nav-link" href="${pageUrl("casos-y-diagnostico.html#diagnostico")}" data-tooltip="Agendar Diagnóstico"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Agendar Diagnóstico</span></a>
       <div class="sidebar-bottom">
         <button id="mode" class="mode-switch sidebar-mode-switch" type="button" aria-pressed="false" aria-label="Cambiar entre modo día y modo noche">
           <span class="knob"></span>
           <span id="modeText">Modo noche</span>
         </button>
-        <div class="sidebar-status"><span class="status-dot" aria-hidden="true"></span><span class="sidebar-status-text">Sistemas en línea<br><strong>Todos operativos</strong></span></div>
-        <div class="sidebar-foot">RHEXA TECHNOLOGY <span>© 2025</span></div>
+        <div class="sidebar-status"><span class="status-dot" aria-hidden="true"></span><span class="sidebar-status-text">Sistemas en línea<br><strong>Net Alive · Rhexa</strong></span></div>
+        <div class="sidebar-foot">RHEXA TECHNOLOGY <span>© 2027</span></div>
       </div>`;
     sidebarMount.replaceWith(sidebar);
     sidebar.querySelector(`[data-section="${currentSection}"]`)?.setAttribute("aria-current", "page");
