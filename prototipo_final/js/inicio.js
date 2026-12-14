@@ -1,7 +1,7 @@
 (() => {
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroWord = document.querySelector("#hero-word");
-  const words = ["una base sólida.", "un futuro.", "espacio para crecer.", "una nube mejor."];
+  const words = ["gobierno de datos.", "una nube escalable.", "impacto en tu ROI.", "software con IA."];
   let wordIndex = 0;
   let charLength = words[0].length;
   let isDeleting = true;
@@ -72,28 +72,44 @@
 
   const infraServices = {
     compute: {
-      title: "Servidores Cloud",
-      description: "Servidores de cómputo listos para escalar.",
-      specs: ["vCPU y memoria RAM configurables", "Linux o Windows Server", "Almacenamiento SSD de alto rendimiento"],
-      href: "cloud-ecosistema.html#plataforma-cloud"
+      title: "Fábrica de Software & IA",
+      description: "Innovación modular y automatización con impacto directo en ROI.",
+      specs: [
+        "Desarrollo modular a la medida y CRM propio",
+        "Automatización RPA + OCR sin intervención manual",
+        "Asistentes virtuales, pricing dinámico y visión IA"
+      ],
+      href: "fabrica-ia-datos.html"
     },
     storage: {
-      title: "Almacenamiento S3 y Archivos",
-      description: "Almacenamiento redundante conectado.",
-      specs: ["Almacenamiento de objetos compatible con S3", "Acceso a archivos para reemplazo NAS", "Opciones de respaldo y retención"],
-      href: "cloud-ecosistema.html#plataforma-cloud"
+      title: "Datos & Gobierno DAMA",
+      description: "De datos crudos a decisiones confiables bajo marco DAMA-DMBOK.",
+      specs: [
+        "11 áreas de conocimiento y roles CDO / Data Steward",
+        "Consolidación Data Lakehouse y analítica IBM SPSS",
+        "Caso EsSalud: +4M registros y S/ 400M ahorro estimado"
+      ],
+      href: "fabrica-ia-datos.html#dama"
     },
     network: {
-      title: "Red, VPN y Perímetro",
-      description: "Switch central y rutas de red redundantes.",
-      specs: ["Red privada y conectividad VPN", "Firewall por máquina virtual", "Enrutamiento BGP según arquitectura"],
-      href: "cloud-ecosistema.html#alianzas"
+      title: "Rhexa Cloud & Seguridad",
+      description: "Infraestructura flexible, redundante y lista para escalar.",
+      specs: [
+        "Servidores virtuales, escritorio remoto y S3",
+        "Disaster Recovery, migraciones y nube híbrida",
+        "Alianzas Microsoft, IBM, Sophos, Lenovo, Dell y HPE"
+      ],
+      href: "cloud-ecosistema.html"
     },
     cloud: {
-      title: "Rhexa Cloud",
-      description: "Rhexa Cloud: plataforma conectada y operativa.",
-      specs: ["Cómputo, red y almacenamiento integrados", "Recursos administrables desde la plataforma", "Acompañamiento local de Rhexa Technology"],
-      href: "fabrica-ia-datos.html"
+      title: "Ecosistema Rhexa • Net Alive",
+      description: "Fábrica de Software, IA, Gobierno de Datos y Cloud en un solo socio.",
+      specs: [
+        "Arquitectura modular con gobernanza transparente",
+        "Pruebas de Concepto (PoC) enfocadas en ROI real",
+        "Validado en México y LATAM con soporte local"
+      ],
+      href: "casos-y-diagnostico.html"
     }
   };
 
@@ -151,6 +167,16 @@
     }
 
     renderInfraHud(object);
+
+    const isTouchOrCompact = window.matchMedia("(max-width: 1100px)").matches || window.matchMedia("(pointer: coarse)").matches;
+    if (isTouchOrCompact && infraHud) {
+      window.requestAnimationFrame(() => {
+        infraHud.scrollIntoView({
+          behavior: motionPreference.matches ? "auto" : "smooth",
+          block: "nearest"
+        });
+      });
+    }
   };
 
   /* Eventos de selección, Modo Enfoque (hover/focus) y cierre */
@@ -259,75 +285,95 @@
   const caseTabs = [...document.querySelectorAll("[data-case]")];
   const usecasePanel = document.querySelector("#usecase-content");
   const usecaseIcon = document.querySelector("[data-usecase-icon]");
+  const usecaseKicker = document.querySelector("[data-usecase-kicker]");
   const usecaseTitle = document.querySelector("[data-usecase-title]");
   const usecaseDescription = document.querySelector("[data-usecase-description]");
   const usecasePoints = document.querySelector("[data-usecase-points]");
   const usecaseLink = document.querySelector("[data-usecase-link]");
   const usecaseVisual = document.querySelector("#usecase-visual");
-  const usecaseStage = document.querySelector("[data-usecase-stage]");
-  const usecaseStageSvgs = {
-    apps: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="uc-grad-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4ccbee" stop-opacity="0.8"/><stop offset="100%" stop-color="#8b3fd6" stop-opacity="0.7"/></linearGradient></defs>
-      <circle cx="180" cy="140" r="96" class="uc-ring uc-ring-outer"/>
-      <circle cx="180" cy="140" r="64" class="uc-ring uc-ring-inner"/>
-      <path id="uc-arc-1" d="M 78 188 C 110 82, 245 78, 286 156" stroke="url(#uc-grad-a)" stroke-width="1.6" stroke-linecap="round"/>
-      <path id="uc-arc-2" d="M 96 96 C 148 198, 224 196, 272 98" stroke="#8b3fd6" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 6"/>
-      <circle r="3.5" fill="#4ccbee"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#uc-arc-1"/></animateMotion></circle>
-      <circle r="3" fill="#a282ff"><animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite"><mpath href="#uc-arc-2"/></animateMotion></circle>
-      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="url(#uc-grad-a)" stroke-width="1.6"/><path d="M172 135l-6 5 6 5M188 135l6 5-6 5M183 132l-6 16" stroke="#4ccbee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <circle cx="96" cy="96" r="5" fill="#4ccbee" class="uc-node-pulse"/>
-      <circle cx="272" cy="98" r="5" fill="#a282ff" class="uc-node-pulse delay"/>
-      <circle cx="286" cy="156" r="4.5" fill="#4ccbee" class="uc-node-pulse"/>
-    </svg>`,
-    data: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="uc-grad-d" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#67b2ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#4ccbee" stop-opacity="0.7"/></linearGradient></defs>
-      <circle cx="180" cy="140" r="98" class="uc-ring uc-ring-outer"/>
-      <path id="uc-data-1" d="M 66 196 C 125 190, 140 94, 210 112 C 250 122, 272 90, 298 76" stroke="url(#uc-grad-d)" stroke-width="1.8" stroke-linecap="round"/>
-      <path id="uc-data-2" d="M 66 160 C 128 164, 158 186, 215 152 C 252 130, 276 154, 298 140" stroke="#8b3fd6" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="4 6"/>
-      <circle r="3.6" fill="#67b2ff"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#uc-data-1"/></animateMotion></circle>
-      <circle r="3" fill="#4ccbee"><animateMotion dur="4.2s" begin="-1.2s" repeatCount="indefinite"><mpath href="#uc-data-2"/></animateMotion></circle>
-      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="#67b2ff" stroke-width="1.6"/><ellipse cx="180" cy="133" rx="11" ry="4" stroke="#67b2ff" stroke-width="1.5"/><path d="M169 133v13c0 2.2 4.9 4 11 4s11-1.8 11-4v-13" stroke="#4ccbee" stroke-width="1.5"/></g>
-      <circle cx="66" cy="196" r="4.5" fill="#67b2ff" class="uc-node-pulse"/>
-      <circle cx="298" cy="76" r="5" fill="#4ccbee" class="uc-node-pulse delay"/>
-    </svg>`,
-    continuity: `<svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="uc-grad-c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a282ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#4ccbee" stop-opacity="0.75"/></linearGradient></defs>
-      <circle cx="180" cy="140" r="100" class="uc-ring uc-ring-outer"/>
-      <circle cx="180" cy="140" r="70" class="uc-ring uc-ring-inner"/>
-      <path id="uc-shield-arc" d="M 180 42 A 98 98 0 1 1 179.9 42" stroke="url(#uc-grad-c)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8"/>
-      <circle r="3.5" fill="#a282ff"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#uc-shield-arc"/></animateMotion></circle>
-      <circle r="3" fill="#4ccbee"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#uc-shield-arc"/></animateMotion></circle>
-      <g class="uc-core-badge"><circle cx="180" cy="140" r="28" fill="#0d101c" stroke="#a282ff" stroke-width="1.6"/><path d="M180 127l10 4.5v6.5c0 6.2-4.2 11.4-10 13-5.8-1.6-10-6.8-10-13v-6.5l10-4.5Z" stroke="#a282ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M176 140l3 3 5.5-6" stroke="#4ccbee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-    </svg>`
-  };
+  const usecaseImage = document.querySelector("#usecase-image");
+  const usecasePlaceholder = document.querySelector("#usecase-photo-placeholder");
+  const usecasePhTitle = document.querySelector("#usecase-ph-title");
+  const usecasePhFile = document.querySelector("#usecase-ph-file");
+  const usecaseVisualLabel = document.querySelector("#usecase-visual-label");
   const useCases = {
     apps: {
-      icon: "⌘",
-      title: "Aplicaciones y servicios web",
-      description: "Despliega sitios, plataformas internas o productos digitales con recursos que puedes dimensionar según el proyecto.",
-      points: ["Recursos de cómputo configurables", "Opciones de almacenamiento SSD", "Un punto de partida escalable"],
-      action: "Configurar servidor",
-      href: "casos-y-diagnostico.html#diagnostico"
+      icon: "✚",
+      kicker: "SECTOR SALUD",
+      title: "Analítica clínica y auditoría a escala",
+      description: "Modelos predictivos y segmentación con IBM SPSS para optimizar atención médica y control financiero.",
+      points: [
+        "Caso EsSalud: +4 millones de registros analizados",
+        "Reducción de análisis de 3 meses a 1 semana",
+        "Pronóstico de demanda y detección de anomalías"
+      ],
+      action: "Ver casos de Salud",
+      href: "casos-y-diagnostico.html?sector=salud#casos",
+      image: "assets/caso-salud.png",
+      alt: "Rhex en soluciones para el sector Salud",
+      label: "RHEXA / SALUD",
+      phTitle: "Rhex en Sector Salud",
+      phFile: "Archivo sugerido: assets/caso-salud.png"
     },
     data: {
-      icon: "▤",
-      title: "Datos y analítica",
-      description: "Prepara una base de infraestructura para tus bases de datos, entornos de análisis y servicios con uso intensivo de información.",
-      points: ["Opciones de memoria y procesamiento", "Almacenamiento según tu necesidad", "Acompañamiento para dimensionar"],
-      action: "Ver infraestructura",
-      href: "cloud-ecosistema.html"
+      icon: "✦",
+      kicker: "SECTOR HOTELERO",
+      title: "Operación inteligente y experiencia 24/7",
+      description: "Automatización con IA para atender huéspedes, ajustar tarifas en tiempo real y reducir cancelaciones.",
+      points: [
+        "Asistentes virtuales y check-in sin contacto",
+        "Optimización dinámica de precios y RevPAR",
+        "Mantenimiento predictivo y control de no-shows"
+      ],
+      action: "Ver casos de Hotelería",
+      href: "casos-y-diagnostico.html?sector=hoteleria#casos",
+      image: "assets/caso-hoteleria.png",
+      alt: "Rhex en soluciones de Hotelería con IA",
+      label: "RHEXA / HOTELERÍA IA",
+      phTitle: "Rhex en Hotelería IA",
+      phFile: "Archivo sugerido: assets/caso-hoteleria.png"
     },
     continuity: {
-      icon: "⬡",
-      title: "Respaldo y continuidad",
-      description: "Explora alternativas para respaldar información y planificar cómo recuperar tus servicios ante interrupciones.",
-      points: ["Opciones de respaldo inmutable", "Estrategias de recuperación", "Orientación según tu operación"],
-      action: "Explorar soluciones",
-      href: "fabrica-ia-datos.html"
+      icon: "◈",
+      kicker: "FINTECH, LOGÍSTICA & CORPORATIVOS",
+      title: "Escalamiento con alianzas globales",
+      description: "Infraestructura híbrida y pruebas de concepto rápidas adaptadas al tamaño y etapa de tu empresa.",
+      points: [
+        "Servidores PyME (Lenovo/Dell) y críticos (HPE/Cisco)",
+        "Estrategia híbrida con AWS, Azure y Google Anthos",
+        "Ciberseguridad Sophos y respaldo Microsoft / IBM"
+      ],
+      action: "Ver ecosistema Cloud",
+      href: "cloud-ecosistema.html",
+      image: "assets/caso-empresas.png",
+      alt: "Rhex en infraestructura para Empresas y PyME",
+      label: "RHEXA / EMPRESAS & PYME",
+      phTitle: "Rhex en Empresas & PyME",
+      phFile: "Archivo sugerido: assets/caso-empresas.png"
     }
   };
 
-  const selectUseCase = (tab) => {
+  const syncUseCaseMedia = (selectedCase) => {
+    if (!usecaseImage) return;
+    usecaseImage.hidden = false;
+    if (usecasePlaceholder) usecasePlaceholder.hidden = true;
+    usecaseImage.onload = () => {
+      usecaseImage.hidden = false;
+      if (usecasePlaceholder) usecasePlaceholder.hidden = true;
+    };
+    usecaseImage.onerror = () => {
+      usecaseImage.hidden = true;
+      if (usecasePlaceholder) usecasePlaceholder.hidden = false;
+      if (usecasePhTitle) usecasePhTitle.textContent = selectedCase.phTitle;
+      if (usecasePhFile) usecasePhFile.textContent = selectedCase.phFile;
+    };
+    usecaseImage.src = selectedCase.image;
+    usecaseImage.alt = selectedCase.alt;
+  };
+
+  syncUseCaseMedia(useCases.apps);
+
+  const selectUseCase = (tab, fromUser = false) => {
     const selectedCase = useCases[tab.dataset.case];
     caseTabs.forEach((item) => {
       const isActive = item === tab;
@@ -336,7 +382,11 @@
       item.tabIndex = isActive ? 0 : -1;
     });
     usecasePanel.setAttribute("aria-labelledby", tab.id);
+    usecasePanel.classList.remove("is-switching");
+    void usecasePanel.offsetWidth;
+    usecasePanel.classList.add("is-switching");
     usecaseIcon.textContent = selectedCase.icon;
+    if (usecaseKicker && selectedCase.kicker) usecaseKicker.textContent = selectedCase.kicker;
     usecaseTitle.textContent = selectedCase.title;
     usecaseDescription.textContent = selectedCase.description;
     usecasePoints.replaceChildren(...selectedCase.points.map((point) => {
@@ -350,11 +400,24 @@
     usecaseLink.append(arrow);
     usecaseLink.href = selectedCase.href;
     if (usecaseVisual) usecaseVisual.dataset.caseVisual = tab.dataset.case;
-    if (usecaseStage) usecaseStage.innerHTML = usecaseStageSvgs[tab.dataset.case] || usecaseStageSvgs.apps;
+    if (usecaseVisualLabel) usecaseVisualLabel.textContent = selectedCase.label;
+    syncUseCaseMedia(selectedCase);
+
+    if (fromUser) {
+      const isTouchOrCompact = window.matchMedia("(max-width: 960px)").matches || window.matchMedia("(pointer: coarse)").matches;
+      if (isTouchOrCompact) {
+        window.requestAnimationFrame(() => {
+          usecasePanel.scrollIntoView({
+            behavior: motionPreference.matches ? "auto" : "smooth",
+            block: "nearest"
+          });
+        });
+      }
+    }
   };
 
   caseTabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectUseCase(tab));
+    tab.addEventListener("click", () => selectUseCase(tab, true));
     tab.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
@@ -452,4 +515,62 @@
       playHeroMascotOnce();
     }
   }
+
+  /* Interactividad de pilares en la primera sección (.operation-statement) */
+  const statementPillars = {
+    control: {
+      kicker: "CONTROL TOTAL",
+      title: "Arquitectura modular & gobierno DAMA",
+      detail: "<strong>Gobernanza &amp; visibilidad completa:</strong> administra software modular, flujos RPA y recursos cloud desde un solo ecosistema."
+    },
+    rendimiento: {
+      kicker: "RENDIMIENTO CONFIABLE",
+      title: "Alta disponibilidad 24/7 &amp; baja latencia",
+      detail: "<strong>Continuidad sin fricciones:</strong> infraestructura redundante, respaldos automáticos S3 y recuperación ante desastres lista para escalar."
+    },
+    equipo: {
+      kicker: "EQUIPO EXPERTO",
+      title: "Acompañamiento local Net Alive / Rhexa",
+      detail: "<strong>Respaldo especializado:</strong> consultoría directa, pruebas de concepto (PoC) y soporte cercano con alianzas Microsoft, IBM y Sophos."
+    }
+  };
+
+  const pillarButtons = [...document.querySelectorAll("[data-statement-pillar]")];
+  const pillarDetail = document.querySelector("#statement-pillar-detail");
+  const statementVisualBox = document.querySelector(".statement-visual");
+  const badgeKicker = document.querySelector("#statement-badge-kicker");
+  const badgeTitle = document.querySelector("#statement-badge-title");
+
+  if (pillarButtons.length && pillarDetail) {
+    pillarButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.statementPillar;
+        const info = statementPillars[key] || statementPillars.control;
+        pillarButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        const floatBadge = document.querySelector("#statement-float-badge");
+        pillarDetail.classList.remove("is-switching");
+        floatBadge?.classList.remove("is-switching");
+        void pillarDetail.offsetWidth;
+        pillarDetail.innerHTML = info.detail;
+        pillarDetail.classList.add("is-switching");
+        if (statementVisualBox) statementVisualBox.dataset.pillar = key;
+        if (badgeKicker) badgeKicker.textContent = info.kicker;
+        if (badgeTitle) badgeTitle.innerHTML = info.title;
+        floatBadge?.classList.add("is-switching");
+
+        const isTouchOrMobile = window.matchMedia("(max-width: 960px)").matches || window.matchMedia("(pointer: coarse)").matches;
+        if (isTouchOrMobile) {
+          pillarDetail.scrollIntoView({
+            behavior: motionPreference.matches ? "auto" : "smooth",
+            block: "nearest"
+          });
+        }
+      });
+    });
+  }
+
 })();

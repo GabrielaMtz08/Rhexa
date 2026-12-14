@@ -76,7 +76,14 @@
   };
 
   if (grid) {
-    renderCases("todos");
+    const urlSector = new URLSearchParams(window.location.search).get("sector");
+    const initialSector = ["salud", "hoteleria"].includes(urlSector) ? urlSector : "todos";
+    filterTabs.forEach((t) => {
+      const active = t.dataset.sector === initialSector;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    renderCases(initialSector);
     filterTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         filterTabs.forEach((t) => {
