@@ -263,3 +263,264 @@
     });
   }
 })();
+
+
+  /* ========================================================================
+     Motor de Scroll Bidireccional: Cascada 3D Arriba/Abajo + Parallax
+     ======================================================================== */
+  (() => {
+    const root = document.documentElement;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const backTopBtn = document.createElement("button");
+    backTopBtn.type = "button";
+    backTopBtn.className = "rx-back-top";
+    backTopBtn.setAttribute("aria-label", "Volver arriba");
+    backTopBtn.innerHTML = "<span>↑</span>";
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: motionPreference.matches ? "auto" : "smooth" });
+    });
+    document.body.appendChild(backTopBtn);
+
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let scrollDir = "down";
+
+    const updateBackTop = () => {
+      const scrolled = window.scrollY || window.pageYOffset || 0;
+      if (scrolled > lastScrollY + 2) scrollDir = "down";
+      else if (scrolled < lastScrollY - 2) scrollDir = "up";
+      lastScrollY = scrolled;
+      backTopBtn.classList.toggle("is-visible", scrolled > 420);
+    };
+
+    if (!motionPreference.matches && "IntersectionObserver" in window) {
+      root.classList.add("rx-anim-ready");
+
+      const sectionSelectors = [
+        ".operation-statement",
+        ".infrastructure-showcase",
+        ".usecase-section",
+        ".faq-section",
+        ".home-final-cta",
+        ".sub-hero",
+        ".sub-section",
+        ".corp-box"
+      ];
+
+      const sections = [...document.querySelectorAll(sectionSelectors.join(","))];
+      sections.forEach((sec) => sec.setAttribute("data-rx-section", ""));
+
+      // Nota: no aplicar transform a .arch-cloud-hub ni .arch-col-node porque usan translate(-50%, -50%)
+      const cascadeGroups = [
+        { parent: ".operation-statement", children: ".statement-copy > *, .statement-visual" },
+        { parent: ".infrastructure-showcase", children: ".scene-heading, .infra-diagram, .scene-telemetry" },
+        { parent: ".usecase-section", children: ".story-heading > *, .usecase-tabs, .usecase-main > *, .usecase-visual" },
+        { parent: ".faq-section", children: ".faq-intro > *, .faq-item" },
+        { parent: ".home-final-cta", children: ".cta-logo, .home-final-cta > div, .cta-actions" },
+        { parent: ".sub-hero", children: ".eyebrow, h1, p, .heading-status, .sub-actions" },
+        { parent: ".sub-section", children: ".sub-section-head, .pill-tabs, .rx-card, .pipe-step, .dama-area-btn, .dama-detail-box, .pillar-card, .tier-card, .alliance-chip, .kpi-chip, .poc-builder, .poc-preview, .roadmap-card, .corp-box" },
+        { parent: ".corp-box", children: "div, .sub-actions" }
+      ];
+
+      cascadeGroups.forEach(({ parent, children }) => {
+        document.querySelectorAll(parent).forEach((container) => {
+          const items = [...container.querySelectorAll(children)];
+          items.forEach((el, idx) => {
+            el.setAttribute("data-rx-item", "");
+            const isInstantVisual = el.classList.contains("statement-visual") || el.classList.contains("usecase-visual");
+            el.dataset.rxInstant = isInstantVisual ? "1" : "0";
+            el.dataset.rxIndex = isInstantVisual ? "0" : String(idx);
+            el.dataset.rxTotal = String(items.length);
+            el.style.setProperty("--rx-delay", isInstantVisual ? "0ms" : `${Math.min(idx * 70, 420)}ms`);
+          });
+        });
+      });
+
+      const handleIntersect = (entries) => {
+        entries.forEach((entry) => {
+          const sec = entry.target;
+          const items = [...sec.querySelectorAll("[data-rx-item]")];
+          if (entry.isIntersecting) {
+            const rect = entry.boundingClientRect;
+            const dir = rect.top < 0 ? "up" : scrollDir;
+            sec.dataset.rxDir = dir;
+            items.forEach((child) => {
+              if (child.dataset.rxInstant === "1") {
+                child.dataset.rxDir = dir;
+                child.style.setProperty("--rx-delay", "0ms");
+                return;
+              }
+              const idx = Number(child.dataset.rxIndex || 0);
+              const total = Number(child.dataset.rxTotal || 1);
+              const order = dir === "up" ? Math.max(0, total - 1 - idx) : idx;
+              child.dataset.rxDir = dir;
+              child.style.setProperty("--rx-delay", `${Math.min(order * 70, 420)}ms`);
+            });
+            window.requestAnimationFrame(() => {
+              sec.classList.add("is-inview");
+              items.forEach((child) => child.classList.add("is-inview"));
+            });
+          } else {
+            const rect = entry.boundingClientRect;
+            const nextDir = rect.top < 0 ? "up" : "down";
+            sec.classList.remove("is-inview");
+            sec.dataset.rxDir = nextDir;
+            items.forEach((child) => {
+              child.classList.remove("is-inview");
+              child.dataset.rxDir = nextDir;
+            });
+          }
+        });
+      };
+
+      const showSection = (sec, dir) => {
+        const items = [...sec.querySelectorAll("[data-rx-item]")];
+        sec.dataset.rxDir = dir;
+        items.forEach((child) => {
+          if (child.dataset.rxInstant === "1") {
+            child.dataset.rxDir = dir;
+            child.style.setProperty("--rx-delay", "0ms");
+            return;
+          }
+          const idx = Number(child.dataset.rxIndex || 0);
+          const total = Number(child.dataset.rxTotal || 1);
+          const order = dir === "up" ? Math.max(0, total - 1 - idx) : idx;
+          child.dataset.rxDir = dir;
+          child.style.setProperty("--rx-delay", `${Math.min(order * 70, 420)}ms`);
+        });
+        window.requestAnimationFrame(() => {
+          sec.classList.add("is-inview");
+          items.forEach((child) => child.classList.add("is-inview"));
+        });
+      };
+
+      const hideSection = (sec, nextDir) => {
+        const items = [...sec.querySelectorAll("[data-rx-item]")];
+        sec.classList.remove("is-inview");
+        sec.dataset.rxDir = nextDir;
+        items.forEach((child) => {
+          child.classList.remove("is-inview");
+          child.dataset.rxDir = nextDir;
+        });
+      };
+
+      const evaluateVisibleSections = () => {
+        const vh = window.innerHeight || 800;
+        const isMobile = window.innerWidth <= 1100;
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          // Consideramos que salió si queda menos del 8% de la pantalla o fuera del área activa
+          const activeZone = rect.bottom > vh * 0.08 && rect.top < vh * 0.92;
+          if (!activeZone) {
+            if (sec.classList.contains("is-inview") || !sec.dataset.rxDir) {
+              hideSection(sec, rect.top < 0 ? "up" : "down");
+            }
+            return;
+          }
+
+          const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+          const ratio = rect.height > 0 ? visiblePx / rect.height : 1;
+          let ready = false;
+
+          if (sec.classList.contains("infrastructure-showcase")) {
+            ready = isMobile
+              ? (ratio >= 0.08 || rect.top <= vh * 0.85)
+              : (ratio >= 0.34 || (rect.top <= vh * 0.58 && rect.bottom >= vh * 0.25));
+          } else if (sec.classList.contains("operation-statement")) {
+            ready = isMobile
+              ? (ratio >= 0.12 || rect.top <= vh * 0.86)
+              : (ratio >= 0.24 || (rect.top <= vh * 0.74 && rect.bottom >= vh * 0.22));
+          } else {
+            ready = isMobile
+              ? (ratio >= 0.08 || rect.top <= vh * 0.88)
+              : (ratio >= 0.14 || (rect.top <= vh * 0.84 && rect.bottom >= vh * 0.18));
+          }
+
+          if (ready) {
+            if (!sec.classList.contains("is-inview")) {
+              showSection(sec, rect.top < 0 ? "up" : scrollDir);
+            }
+          } else if (sec.classList.contains("is-inview")) {
+            hideSection(sec, rect.top < 0 ? "up" : "down");
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(() => {
+        evaluateVisibleSections();
+      }, { threshold: [0, 0.08, 0.2, 0.36, 0.5] });
+
+      sections.forEach((sec) => observer.observe(sec));
+
+      // Animación fluida al cambiar pestañas/filtros en todas las subpáginas
+      const replaySwap = (el, staggerChildren = false) => {
+        if (!el) return;
+        el.classList.remove("rx-swap-in", "rx-swap-stagger");
+        void el.offsetWidth;
+        if (staggerChildren) {
+          [...el.children].forEach((child, idx) => {
+            child.style.setProperty("--rx-swap-delay", `${Math.min(idx * 65, 320)}ms`);
+          });
+          el.classList.add("rx-swap-stagger");
+        } else {
+          el.classList.add("rx-swap-in");
+        }
+      };
+
+      const dynamicTargets = [
+        { sel: "#vertical-cards", stagger: true },
+        { sel: "#cases-grid", stagger: true },
+        { sel: "#infra-tier-card", stagger: false },
+        { sel: "#dama-detail", stagger: false, watchChild: "#dama-detail-title" },
+        { sel: "#poc-preview", stagger: false, watchChild: "#poc-bullets" }
+      ];
+
+      dynamicTargets.forEach(({ sel, stagger, watchChild }) => {
+        const container = document.querySelector(sel);
+        const observed = watchChild ? document.querySelector(watchChild) : container;
+        if (!container || !observed) return;
+        let initialized = false;
+        const mut = new MutationObserver(() => {
+          if (!initialized) {
+            initialized = true;
+            return;
+          }
+          replaySwap(container, stagger);
+        });
+        mut.observe(observed, { childList: true, characterData: true, subtree: Boolean(watchChild) });
+        window.setTimeout(() => { initialized = true; }, 250);
+      });
+
+      window.addEventListener("scroll", evaluateVisibleSections, { passive: true });
+      window.addEventListener("resize", evaluateVisibleSections, { passive: true });
+      evaluateVisibleSections();
+
+      const parallaxEls = [...document.querySelectorAll(".statement-frame, .usecase-media-frame")];
+      let scrollRaf = 0;
+
+      const tickScrollParallax = () => {
+        scrollRaf = 0;
+        updateBackTop();
+        const vh = window.innerHeight || 800;
+        parallaxEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -60 || rect.top > vh + 60) return;
+          const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const shift = Math.max(-22, Math.min(22, progress * -32));
+          el.style.setProperty("--rx-parallax-y", `${shift.toFixed(2)}px`);
+        });
+      };
+
+      const onScroll = () => {
+        updateBackTop();
+        if (!scrollRaf) scrollRaf = window.requestAnimationFrame(tickScrollParallax);
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      tickScrollParallax();
+    } else {
+      window.addEventListener("scroll", updateBackTop, { passive: true });
+      updateBackTop();
+    }
+  })();

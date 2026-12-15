@@ -2706,8 +2706,8 @@ body[data-page="inicio"] .service-track-group span::after {
 .usecase-media-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  min-height: 310px;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(162, 130, 255, 0.28);
@@ -2721,6 +2721,7 @@ body[data-page="inicio"] .service-track-group span::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   display: block;
 }
 
@@ -2794,6 +2795,193 @@ body[data-page="inicio"] .service-track-group span::after {
     border-top: 0;
   }
   .usecase-media-frame {
-    min-height: 230px;
+    min-height: 0;
+  }
+}
+
+
+/* ==========================================================================
+   MODO CLARO (DÍA): BOTONES DE INDUSTRIA Y COLORES INTENSOS EN NODOS
+   ========================================================================== */
+:root[data-theme="light"] .usecase-tabs {
+  background: rgba(241, 245, 249, 0.92);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .usecase-tab {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #334155;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme="light"] .usecase-tab:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .usecase-tab.is-active {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.14));
+  border-color: #059669;
+  color: #064e3b;
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.16);
+}
+:root[data-theme="light"] .usecase-tab.is-active .uc-tab-ico {
+  background: #059669;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .usecase-tab[data-case="data"] .uc-tab-ico {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+:root[data-theme="light"] .usecase-tab[data-case="data"].is-active {
+  background: linear-gradient(120deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
+  border-color: #d97706;
+  color: #78350f;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18);
+}
+:root[data-theme="light"] .usecase-tab[data-case="data"].is-active .uc-tab-ico {
+  background: #d97706;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .usecase-tab[data-case="continuity"] .uc-tab-ico {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+:root[data-theme="light"] .usecase-tab[data-case="continuity"].is-active {
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.12));
+  border-color: #0284c7;
+  color: #0c4a6e;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
+}
+:root[data-theme="light"] .usecase-tab[data-case="continuity"].is-active .uc-tab-ico {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .usecase-media-frame {
+  background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+:root[data-theme="light"] .usecase-photo-placeholder strong { color: #0f172a; }
+:root[data-theme="light"] .usecase-photo-placeholder small { color: #475569; }
+:root[data-theme="light"] .uc-ph-badge {
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+/* Colores intensos y contrastantes para nodos y auras en modo día */
+:root[data-theme="light"] .arch-cloud-tree .arch-compute,
+:root[data-theme="light"] .infra-hud[data-node="compute"] { --node-glow: #0284c7; }
+
+:root[data-theme="light"] .arch-cloud-tree .arch-storage,
+:root[data-theme="light"] .infra-hud[data-node="storage"] { --node-glow: #059669; }
+
+:root[data-theme="light"] .arch-cloud-tree .arch-network,
+:root[data-theme="light"] .infra-hud[data-node="network"] { --node-glow: #7c3aed; }
+
+:root[data-theme="light"] .arch-cloud-tree .arch-cloud-hub,
+:root[data-theme="light"] .infra-hud[data-node="cloud"]   { --node-glow: #d97706; }
+
+:root[data-theme="light"] .infrastructure-showcase .infra-scene[data-active-node="compute"] { --scene-tint: #0284c7; }
+:root[data-theme="light"] .infrastructure-showcase .infra-scene[data-active-node="storage"] { --scene-tint: #059669; }
+:root[data-theme="light"] .infrastructure-showcase .infra-scene[data-active-node="network"] { --scene-tint: #7c3aed; }
+:root[data-theme="light"] .infrastructure-showcase .infra-scene[data-active-node="cloud"]   { --scene-tint: #d97706; }
+
+:root[data-theme="light"] .col-hw-stage::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--node-glow) 46%, transparent) 0%, transparent 72%);
+  opacity: 0.42;
+}
+:root[data-theme="light"] .arch-col-node:hover .col-hw-stage::before,
+:root[data-theme="light"] .arch-col-node:focus-visible .col-hw-stage::before,
+:root[data-theme="light"] .arch-col-node.is-selected .col-hw-stage::before {
+  opacity: 0.95;
+  transform: scale(1.25);
+}
+
+:root[data-theme="light"] .col-card {
+  border-color: color-mix(in srgb, var(--node-glow) 42%, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--node-glow) 18%, rgba(15, 23, 42, 0.08));
+}
+:root[data-theme="light"] .arch-col-node:hover .col-card,
+:root[data-theme="light"] .arch-col-node.is-selected .col-card {
+  border-color: var(--node-glow);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--node-glow) 34%, transparent);
+}
+
+:root[data-theme="light"] .cloud-hub-text small {
+  color: #0284c7;
+}
+:root[data-theme="light"] .arch-cloud-hub:hover .cloud-hub-text small,
+:root[data-theme="light"] .arch-cloud-hub.is-selected .cloud-hub-text small {
+  color: #b45309;
+}
+:root[data-theme="light"] .arch-cloud-hub:hover .cloud-hub-shape,
+:root[data-theme="light"] .arch-cloud-hub.is-selected .cloud-hub-shape {
+  stroke: #d97706;
+  filter: drop-shadow(0 0 18px rgba(217, 119, 6, 0.45));
+}
+:root[data-theme="light"] .arch-cloud-hub:hover .arch-core-halo,
+:root[data-theme="light"] .arch-cloud-hub.is-selected .arch-core-halo {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.36) 0%, rgba(245, 158, 11, 0.14) 54%, transparent 76%);
+}
+
+:root[data-theme="light"] .infrastructure-showcase .infra-scene.has-hud {
+  border-color: color-mix(in srgb, var(--scene-tint) 75%, transparent);
+  background: radial-gradient(
+    ellipse at 55% 42%,
+    color-mix(in srgb, var(--scene-tint) 20%, #ffffff),
+    color-mix(in srgb, var(--scene-tint) 7%, #f1f5f9) 72%
+  );
+  box-shadow:
+    inset 0 0 85px color-mix(in srgb, var(--scene-tint) 16%, transparent),
+    0 20px 56px color-mix(in srgb, var(--scene-tint) 18%, rgba(15, 23, 42, 0.1));
+}
+
+.usecase-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==========================================================================
+   ESPACIADO EXTRA EN SECCIÓN ECOSISTEMA (DESKTOP Y MÓVIL SIN AMONTONAR)
+   ========================================================================== */
+.infrastructure-showcase {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.infrastructure-showcase .infra-scene {
+  min-height: 670px;
+  padding-bottom: 36px;
+}
+
+@media (max-width: 1100px) {
+  .infrastructure-showcase {
+    padding: 40px 0 52px;
+  }
+
+  .infrastructure-showcase .infra-scene {
+    padding: 30px 18px 42px !important;
+    gap: 28px !important;
+  }
+
+  .infrastructure-showcase .infra-diagram {
+    gap: 28px !important;
+  }
+
+  .arch-cloud-tree .arch-cloud-hub {
+    margin-bottom: 8px;
+  }
+
+  .arch-cloud-tree .arch-col-node {
+    gap: 10px !important;
+    padding: 8px 0 !important;
   }
 }
