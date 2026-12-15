@@ -488,3 +488,166 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   PORTADA COMPLETA PARA SUBPÁGINAS (ESTILO HERO DE INICIO)
+   ========================================================================== */
+.subpage-hero-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  min-height: calc(100vh - 88px);
+  padding: clamp(32px, 5vw, 68px) clamp(20px, 4vw, 56px);
+}
+
+.subpage-hero-cover #hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.subhero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.subhero-copy h1 {
+  margin: 14px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.subhero-copy h1 span {
+  background: linear-gradient(110deg, #b49aff 5%, #8b5cf6 48%, #55e3db 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .subhero-copy h1 span {
+  background: linear-gradient(110deg, #63309f 10%, #0284c7 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subhero-desc {
+  max-width: 540px;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.65;
+}
+
+.subhero-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(320px, 44vh, 480px);
+}
+
+.subhero-orbit {
+  position: absolute;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.subhero-orbit .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(76, 203, 238, 0.25);
+  animation: spin 46s linear infinite;
+}
+.subhero-orbit .ring.r2 {
+  inset: 14%;
+  border-color: rgba(162, 130, 255, 0.3);
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+.subhero-orbit .ring.r3 {
+  inset: 28%;
+  border-style: solid;
+  border-color: rgba(76, 203, 238, 0.16);
+  background: radial-gradient(circle, rgba(76, 203, 238, 0.14), rgba(139, 63, 214, 0.08) 55%, transparent 74%);
+  animation-duration: 24s;
+}
+
+.subhero-video-slot {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 400px);
+  display: grid;
+  place-items: center;
+}
+
+#subhero-mascot-video {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.subhero-video-placeholder {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px dashed rgba(76, 203, 238, 0.34);
+  background: rgba(13, 17, 32, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.subhero-video-placeholder img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(76, 203, 238, 0.4));
+}
+
+.subhero-video-placeholder span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #9be7f8;
+}
+
+:root[data-theme="light"] .subhero-video-placeholder {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+:root[data-theme="light"] .subhero-video-placeholder span {
+  color: #0369a1;
+}
+
+@media (max-width: 960px) {
+  .subpage-hero-cover {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 36px 18px 28px;
+    gap: 28px;
+  }
+  .subhero-stage {
+    min-height: 280px;
+  }
+  .subhero-orbit {
+    width: min(100%, 300px);
+  }
+}

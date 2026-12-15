@@ -14,19 +14,37 @@
       let height = 0;
       let particles = [];
       let pointer = { x: -1000, y: -1000 };
+      let smoothPointer = { x: -1000, y: -1000 };
       let animationFrame = 0;
+      let lastHeroTs = performance.now();
 
-      const drawHero = () => {
+      const drawHero = (stepDt = 0) => {
+        if (!width || !height) return;
         context.clearRect(0, 0, width, height);
         const styles = getComputedStyle(root);
         const colors = [styles.getPropertyValue("--violet").trim(), styles.getPropertyValue("--cyan").trim()];
+
+        if (pointer.x < -500) {
+          smoothPointer.x = -1000;
+          smoothPointer.y = -1000;
+        } else if (smoothPointer.x < -500) {
+          smoothPointer.x = pointer.x;
+          smoothPointer.y = pointer.y;
+        } else {
+          smoothPointer.x += (pointer.x - smoothPointer.x) * 0.16;
+          smoothPointer.y += (pointer.y - smoothPointer.y) * 0.16;
+        }
+
         particles.forEach((particle, index) => {
-          if (!motionPreference.matches) {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
+          if (!motionPreference.matches && stepDt > 0) {
+            particle.x += particle.vx * stepDt;
+            particle.y += particle.vy * stepDt;
           }
-          if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-          if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+          if (particle.x < 0) { particle.x = 0; particle.vx = Math.abs(particle.vx); }
+          else if (particle.x > width) { particle.x = width; particle.vx = -Math.abs(particle.vx); }
+          if (particle.y < 0) { particle.y = 0; particle.vy = Math.abs(particle.vy); }
+          else if (particle.y > height) { particle.y = height; particle.vy = -Math.abs(particle.vy); }
+
           for (let targetIndex = index + 1; targetIndex < particles.length; targetIndex += 1) {
             const target = particles[targetIndex];
             const distance = Math.hypot(particle.x - target.x, particle.y - target.y);
@@ -39,13 +57,13 @@
               context.stroke();
             }
           }
-          const pointerDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+          const pointerDistance = Math.hypot(particle.x - smoothPointer.x, particle.y - smoothPointer.y);
           if (pointerDistance < 170) {
             context.globalAlpha = (1 - pointerDistance / 170) * 0.4;
             context.strokeStyle = colors[particle.colorIndex];
             context.beginPath();
             context.moveTo(particle.x, particle.y);
-            context.lineTo(pointer.x, pointer.y);
+            context.lineTo(smoothPointer.x, smoothPointer.y);
             context.stroke();
           }
           context.globalAlpha = 0.62;
@@ -57,27 +75,42 @@
         context.globalAlpha = 1;
       };
 
+      const makeParticle = (index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.5) * 14,
+        colorIndex: index % 2
+      });
+
       const resizeHero = () => {
         const bounds = heroCanvas.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
         width = bounds.width;
         height = bounds.height;
         heroCanvas.width = Math.round(width * pixelRatio);
         heroCanvas.height = Math.round(height * pixelRatio);
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        const count = Math.min(88, Math.floor((width * height) / 14000));
-        particles = Array.from({ length: count }, (_, index) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.36,
-          vy: (Math.random() - 0.5) * 0.36,
-          colorIndex: index % 2
-        }));
-        drawHero();
+
+        const count = Math.min(82, Math.floor((width * height) / 14500));
+        if (particles.length === 0) {
+          particles = Array.from({ length: count }, (_, index) => makeParticle(index));
+        } else {
+          particles.forEach((p) => {
+            p.x = Math.min(Math.max(p.x, 0), width);
+            p.y = Math.min(Math.max(p.y, 0), height);
+          });
+          while (particles.length < count) particles.push(makeParticle(particles.length));
+          if (particles.length > count) particles.length = count;
+        }
+        drawHero(0);
       };
 
-      const animateHero = () => {
-        drawHero();
+      const animateHero = (ts) => {
+        const dt = Math.min((ts - lastHeroTs) / 1000, 0.05);
+        lastHeroTs = ts;
+        drawHero(dt);
         animationFrame = window.requestAnimationFrame(animateHero);
       };
 
@@ -90,25 +123,25 @@
           const orbit = scene.querySelector("#orbit");
           if (orbit) orbit.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
         }
-        if (motionPreference.matches) drawHero();
+        if (motionPreference.matches) drawHero(0);
       }, { passive: true });
 
       scene.addEventListener("pointerleave", () => {
         pointer = { x: -1000, y: -1000 };
         const orbit = scene.querySelector("#orbit");
         if (orbit) orbit.style.transform = "";
-        if (motionPreference.matches) drawHero();
+        if (motionPreference.matches) drawHero(0);
       });
 
-      window.addEventListener("rhexa-theme-change", drawHero);
+      window.addEventListener("rhexa-theme-change", () => drawHero(0));
       motionPreference.addEventListener("change", () => {
         window.cancelAnimationFrame(animationFrame);
-        if (motionPreference.matches) drawHero();
-        else animateHero();
+        if (motionPreference.matches) drawHero(0);
+        else { lastHeroTs = performance.now(); animationFrame = window.requestAnimationFrame(animateHero); }
       });
 
       new ResizeObserver(resizeHero).observe(heroCanvas);
-      if (!motionPreference.matches) animateHero();
+      if (!motionPreference.matches) { lastHeroTs = performance.now(); animationFrame = window.requestAnimationFrame(animateHero); }
     }
   }
 
@@ -297,6 +330,8 @@
       root.classList.add("rx-anim-ready");
 
       const sectionSelectors = [
+        ".home-content.hero",
+        ".subpage-hero-cover",
         ".operation-statement",
         ".infrastructure-showcase",
         ".usecase-section",
@@ -312,6 +347,8 @@
 
       // Nota: no aplicar transform a .arch-cloud-hub ni .arch-col-node porque usan translate(-50%, -50%)
       const cascadeGroups = [
+        { parent: ".home-content.hero", children: ".hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > .hero-actions, .orbit, .hero-mascot-stage" },
+        { parent: ".subpage-hero-cover", children: ".subhero-copy > .eyebrow, .subhero-copy > h1, .subhero-copy > .subhero-desc, .subhero-copy > .hero-actions, .subhero-stage" },
         { parent: ".operation-statement", children: ".statement-copy > *, .statement-visual" },
         { parent: ".infrastructure-showcase", children: ".scene-heading, .infra-diagram, .scene-telemetry" },
         { parent: ".usecase-section", children: ".story-heading > *, .usecase-tabs, .usecase-main > *, .usecase-visual" },
@@ -450,8 +487,6 @@
         evaluateVisibleSections();
       }, { threshold: [0, 0.08, 0.2, 0.36, 0.5] });
 
-      sections.forEach((sec) => observer.observe(sec));
-
       // Animación fluida al cambiar pestañas/filtros en todas las subpáginas
       const replaySwap = (el, staggerChildren = false) => {
         if (!el) return;
@@ -493,7 +528,28 @@
 
       window.addEventListener("scroll", evaluateVisibleSections, { passive: true });
       window.addEventListener("resize", evaluateVisibleSections, { passive: true });
-      evaluateVisibleSections();
+
+      const startEntrance = () => {
+        // Forzar layout del estado oculto antes de observar o revelar
+        void document.body.offsetHeight;
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            evaluateVisibleSections();
+            sections.forEach((sec) => observer.observe(sec));
+          });
+        });
+      };
+
+      startEntrance();
+
+      window.addEventListener("pageshow", (ev) => {
+        if (!ev.persisted) return;
+        sections.forEach((sec) => hideSection(sec, "down"));
+        void document.body.offsetHeight;
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(evaluateVisibleSections);
+        });
+      });
 
       const parallaxEls = [...document.querySelectorAll(".statement-frame, .usecase-media-frame")];
       let scrollRaf = 0;

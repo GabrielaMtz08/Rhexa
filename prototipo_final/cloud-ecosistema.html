@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/subpages.css">
+  <link rel="stylesheet" href="css/cloud-ecosistema.css">
   <script src="js/sidebar.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/visuals.js" defer></script>
@@ -25,21 +26,169 @@
       <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
       <div id="topbar-mount"></div>
 
-      <div class="page-content subpage-content">
-        <header class="sub-hero">
-          <div>
-            <span class="eyebrow"><span class="eyebrow-line"></span> PLATAFORMA CLOUD &amp; ECOSISTEMA TECNOLÓGICO</span>
-            <h1>Infraestructura flexible, <span>segura y escalable.</span></h1>
-            <p>Nube privada e híbrida diseñada para continuidad operativa total, respaldada por alianzas globales, ciberseguridad corporativa y hardware certificado.</p>
-          </div>
-          <div class="sub-hero-side">
-            <div class="heading-status"><span class="status-dot" aria-hidden="true"></span> Alta Disponibilidad 24/7 · Gestión Experta</div>
-            <div class="sub-actions">
-              <a class="button button-primary" href="casos-y-diagnostico.html#diagnostico">Diseñar arquitectura <span>↗</span></a>
-              <a class="button button-quiet" href="fabrica-ia-datos.html">Fábrica SW &amp; IA <span>→</span></a>
+      <section class="page-content subpage-hero-cover" aria-label="Portada Rhexa Cloud y Ecosistema">
+        <canvas id="hero-net" aria-hidden="true"></canvas>
+        <div class="subhero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> RHEXA CLOUD &amp; ECOSISTEMA</div>
+          <h1>Infraestructura flexible,<br><span>segura y escalable.</span></h1>
+          <p class="subhero-desc">Nube privada e híbrida diseñada para continuidad operativa total, respaldada por alianzas globales, ciberseguridad Sophos y hardware certificado.</p>
+        </div>
+        <div class="subhero-stage">
+          <div class="cloud-orbit-stage" id="cloud-orbit-stage" aria-label="Órbita 3D interactiva de los 6 pilares de Rhexa Cloud">
+            <div class="cloud-orbit-arena" id="cloud-orbit-arena">
+              <!-- Conexiones energéticas dinámicas centro -> 6 pilares -->
+              <svg class="co-connections" id="co-connections" aria-hidden="true"></svg>
+
+              <!-- Planos orbitales 3D con malla y nodos luminosos -->
+              <div class="cloud-orbit-rings" aria-hidden="true">
+                <div class="co-grid-disc"></div>
+                <div class="co-ring co-ring-outer"></div>
+                <div class="co-ring co-ring-mid"></div>
+                <div class="co-ring co-ring-inner"></div>
+              </div>
+
+              <div class="co-core">
+                  <svg class="co-core-svg" viewBox="0 0 220 220" fill="none">
+                    <defs>
+                      <linearGradient id="co-hex-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#172554" stop-opacity="0.92"/>
+                        <stop offset="55%" stop-color="#0f172a" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#3b0764" stop-opacity="0.92"/>
+                      </linearGradient>
+                      <linearGradient id="co-hex-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="50%" stop-color="#3b82f6"/>
+                        <stop offset="100%" stop-color="#a855f7"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Anillo exterior sutil -->
+                    <circle cx="110" cy="110" r="96" stroke="url(#co-hex-stroke)" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="8 8"/>
+                    <!-- Hexágono principal envolvente -->
+                    <polygon points="110,20 188,65 188,155 110,200 32,155 32,65" fill="url(#co-hex-fill)" stroke="url(#co-hex-stroke)" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Bisel interior limpio -->
+                    <polygon points="110,33 176,71 176,149 110,187 44,149 44,71" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.2" stroke-linejoin="round"/>
+                  </svg>
+                <div class="co-core-badge">
+                  <img src="assets/rhexa-logo-solo.webp" alt="">
+                  <small>RHEXA CLOUD</small>
+                </div>
+              </div>
+
+              <!-- Anillo giratorio 3D parabólico con los 6 pilares (sin cajas) -->
+              <div class="cloud-orbit-wheel" id="cloud-orbit-wheel">
+                <button type="button" class="co-pillar p1 is-active" data-co-pillar="vms" style="--p-angle: 0; --p-color: #3b82f6;" title="Ir a Servidores Virtuales">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M16 39l24-12 24 12-24 12-24-12Z" class="co-face-top"/>
+                      <path d="M16 39v9l24 12v-9L16 39Z" class="co-face-left"/>
+                      <path d="M40 51v9l24-12v-9L40 51Z" class="co-face-right"/>
+                      <path d="M16 25l24-12 24 12-24 12-24-12Z" class="co-face-top"/>
+                      <path d="M16 25v9l24 12v-9L16 25Z" class="co-face-left"/>
+                      <path d="M40 37v9l24-12v-9L40 37Z" class="co-face-right"/>
+                      <circle cx="22" cy="33" r="2" fill="#22e6ff" class="co-led"/>
+                      <circle cx="28" cy="36" r="2" fill="#a282ff" class="co-led delay"/>
+                      <circle cx="22" cy="47" r="2" fill="#2ee59d" class="co-led"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Servidores</span>
+                </button>
+
+                <button type="button" class="co-pillar p2" data-co-pillar="s3" style="--p-angle: 60; --p-color: #10b981;" title="Ir a Almacenamiento S3">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M20 23v22c0 4.8 9 8.5 20 8.5s20-3.7 20-8.5V23H20Z" class="co-face-left"/>
+                      <path d="M40 31.5v22c11 0 20-3.7 20-8.5V23c0 4.8-9 8.5-20 8.5Z" class="co-face-right"/>
+                      <ellipse cx="40" cy="23" rx="20" ry="8" class="co-face-top"/>
+                      <path d="M20 34c0 4.5 9 8 20 8s20-3.5 20-8" stroke="#6ee7b7" stroke-opacity="0.75" stroke-width="1.3"/>
+                      <circle cx="29" cy="44" r="2" fill="#2ee59d" class="co-led"/>
+                      <circle cx="35" cy="45.5" r="2" fill="#8bffcf" class="co-led delay"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Almacenamiento S3</span>
+                </button>
+
+                <button type="button" class="co-pillar p3" data-co-pillar="migraciones" style="--p-angle: 120; --p-color: #f59e0b;" title="Ir a Migraciones Guiadas">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M18 42l22-11 22 11-22 11-22-11Z" class="co-face-top"/>
+                      <path d="M18 42v7l22 11v-7L18 42Z" class="co-face-left"/>
+                      <path d="M40 53v7l22-11v-7L40 53Z" class="co-face-right"/>
+                      <path d="M26 30h28a7.5 7.5 0 0 0 1-15 9.5 9.5 0 0 0-18-2 6.5 6.5 0 0 0-11 17Z" class="co-face-top"/>
+                      <path d="M40 36V20m0 0-5.5 5.5M40 20l5.5 5.5" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="27" cy="49" r="1.9" fill="#67b2ff" class="co-led"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Migraciones</span>
+                </button>
+
+                <button type="button" class="co-pillar p4" data-co-pillar="archivos" style="--p-angle: 180; --p-color: #06b6d4;" title="Ir a Archivos Empresariales">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M20 24l15-7.5L59 28v21l-15 7.5L20 45V24Z" class="co-face-left"/>
+                      <path d="M44 36l15-8v21l-15 7.5V36Z" class="co-face-right"/>
+                      <path d="M20 24l15-7.5L59 28l-15 8-24-12Z" class="co-face-top"/>
+                      <path d="M26 34l13 6.5M26 40l13 6.5" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+                      <circle cx="50" cy="42" r="2.2" fill="#38bdf8" class="co-led"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Archivos</span>
+                </button>
+
+                <button type="button" class="co-pillar p5" data-co-pillar="dr" style="--p-angle: 240; --p-color: #ef4444;" title="Ir a Disaster Recovery">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M18 43l22-11 22 11-22 11-22-11Z" class="co-face-top"/>
+                      <path d="M18 43v7l22 11v-7L18 43Z" class="co-face-left"/>
+                      <path d="M40 54v7l22-11v-7L40 54Z" class="co-face-right"/>
+                      <path d="M40 10l16 7v10c0 9.6-6.6 17.6-16 20.2-9.4-2.6-16-10.6-16-20.2V17l16-7Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.8"/>
+                      <path d="M33.5 29l4.6 4.6 9-9.4" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Disaster Recovery</span>
+                </button>
+
+                <button type="button" class="co-pillar p6" data-co-pillar="escritorio" style="--p-angle: 300; --p-color: #a855f7;" title="Ir a Escritorio Remoto">
+                  <span class="co-icon-3d" aria-hidden="true">
+                    <svg viewBox="10 6 60 56" fill="none">
+                      <path d="M22 44l18-9 18 9-18 9-18-9Z" class="co-face-top"/>
+                      <path d="M22 44v5l18 9v-5L22 44Z" class="co-face-left"/>
+                      <path d="M40 53v5l18-9v-5L40 53Z" class="co-face-right"/>
+                      <rect x="20" y="13" width="40" height="26" rx="4.5" class="co-face-left" stroke-width="1.6"/>
+                      <path d="M20 21h40" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.3"/>
+                      <circle cx="26" cy="17" r="1.5" fill="#22e6ff" class="co-led"/>
+                      <circle cx="31.5" cy="17" r="1.5" fill="#c06cff" class="co-led delay"/>
+                      <path d="M28 28h24M28 33h15" stroke="#c7d2fe" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="co-label">Escritorio Remoto</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="co-caption" id="co-caption" aria-live="polite" style="--hud-color: #3b82f6;">
+              <span class="co-hud-fill" id="co-hud-fill" aria-hidden="true"></span>
+              <div class="co-hud-head">
+                <span class="co-hud-kicker" id="co-cap-kicker">CÓMPUTO • RHEXA CLOUD</span>
+                <a class="co-hud-jump" id="co-cap-jump" href="#pilar-vms">Clic en ícono para ir al pilar ↓</a>
+              </div>
+              <strong id="co-cap-title">Servidores Virtuales</strong>
+              <p id="co-cap-desc">VMs Windows y Linux desplegadas bajo demanda con alta disponibilidad y escalamiento flexible.</p>
+              <div class="co-hud-tags" id="co-cap-tags">
+                <span>Windows &amp; Linux</span>
+                <span>Alta disponibilidad</span>
+              </div>
             </div>
           </div>
-        </header>
+        </div>
+      </section>
+
+      <div class="service-ticker" role="region" aria-label="Ecosistema Rhexa Cloud">
+        <div class="service-track" id="service-track">
+          <div class="service-track-group"><span>Servidores Virtuales</span><span>Escritorio Remoto</span><span>Almacenamiento S3</span><span>Disaster Recovery</span><span>Migraciones Guiadas</span><span>Microsoft &amp; IBM</span><span>Ciberseguridad Sophos</span><span>Nube Híbrida</span></div>
+        </div>
+      </div>
+
+      <div class="page-content subpage-content">
 
         <section class="sub-section" id="plataforma-cloud" aria-label="Servicios Rhexa Cloud">
           <div class="sub-section-head">
@@ -51,32 +200,32 @@
           </div>
 
           <div class="glass-grid-3">
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-vms">
               <div class="rx-card-top"><span class="rx-badge">CÓMPUTO</span></div>
               <h3>Servidores Virtuales</h3>
               <p>Máquinas virtuales Windows y Linux desplegadas, escaladas y gestionadas bajo demanda sobre nuestra infraestructura.</p>
             </article>
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-escritorio">
               <div class="rx-card-top"><span class="rx-badge">VDI / DAAS</span></div>
               <h3>Escritorio Remoto</h3>
               <p>Tu escritorio y aplicaciones corporativas accesibles desde cualquier lugar con gestión centralizada.</p>
             </article>
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-dr">
               <div class="rx-card-top"><span class="rx-badge violet">CONTINUIDAD</span></div>
               <h3>Disaster Recovery</h3>
               <p>Replicación de entornos críticos y activación inmediata para proteger la operación ante incidentes.</p>
             </article>
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-migraciones">
               <div class="rx-card-top"><span class="rx-badge">ONBOARDING</span></div>
               <h3>Migraciones Guiadas</h3>
               <p>Conversión y despliegue asistido de máquinas virtuales y entornos actuales hacia Nube Net Alive / Rhexa.</p>
             </article>
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-archivos">
               <div class="rx-card-top"><span class="rx-badge">NAS CLOUD</span></div>
               <h3>Archivos Empresariales</h3>
               <p>Servidor de archivos empresarial con permisos granulares por usuario, respaldos incluidos y cumplimiento normativo.</p>
             </article>
-            <article class="rx-card">
+            <article class="rx-card" id="pilar-s3">
               <div class="rx-card-top"><span class="rx-badge violet">OBJETOS S3</span></div>
               <h3>Almacenamiento S3</h3>
               <p>Repositorio compatible con S3 de alta capacidad para copias de seguridad, datos de aplicaciones y grandes volúmenes.</p>
