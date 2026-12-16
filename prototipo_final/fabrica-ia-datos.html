@@ -9,9 +9,10 @@
   <title>Fábrica SW, IA &amp; Datos — Rhexa Technology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/subpages.css">
+  <link rel="stylesheet" href="css/fabrica.css">
   <script src="js/sidebar.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/visuals.js" defer></script>
@@ -20,140 +21,160 @@
 <body data-page="fabrica">
   <div class="app-shell">
     <div id="sidebar-mount"></div>
-
     <main class="main-area subpage-flow">
       <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
       <div id="topbar-mount"></div>
 
-      <div class="page-content subpage-content">
+      <div class="page-content subpage-content" id="fx-root">
         <header class="sub-hero">
           <div>
             <span class="eyebrow"><span class="eyebrow-line"></span> FÁBRICA DE SOFTWARE, IA &amp; DATA GOVERNANCE</span>
             <h1>Innovación modular con <span>gobernanza transparente.</span></h1>
-            <p>Más que una fábrica de software: combinamos desarrollo a la medida, automatización RPA + IA y gobierno de datos bajo metodología DAMA para convertir datos crudos en decisiones con impacto directo en el ROI.</p>
+            <p>Creamos software a la medida, automatizamos tareas repetitivas con <b>robots (RPA) e inteligencia artificial</b> y ordenamos tus datos con la metodología <b>DAMA-DMBOK</b>, para que decidas con confianza y mejores tu retorno de inversión.</p>
           </div>
           <div class="sub-hero-side">
             <div class="sub-actions">
-              <a class="button button-primary" href="casos-y-diagnostico.html#diagnostico">Solicitar PoC <span>↗</span></a>
-              <a class="button button-quiet" href="casos-y-diagnostico.html">Ver casos de éxito <span>→</span></a>
+              <a class="button button-primary" href="casos-y-diagnostico.html#diagnostico">Solicitar PoC </a>
+              <a class="button button-quiet" href="casos-y-diagnostico.html">Ver casos de éxito </a>
             </div>
           </div>
         </header>
 
-        <div class="rx-section-divider" aria-hidden="true"><span></span></div>
+        <!-- MAPA VIVO -->
+        <figure class="fx-map fx-reveal">
+          <div id="fx-map"></div>
+          <figcaption id="fx-map-note" aria-live="polite">Toca un punto del mapa para saber qué hace.</figcaption>
+        </figure>
 
-        <section class="sub-section" aria-label="Capacidades de Fábrica SW e IA">
+        <!-- 1. CAPACIDADES -->
+        <section class="sub-section" aria-labelledby="h-cap">
           <div class="sub-section-head">
             <div>
               <span class="eyebrow"><span class="eyebrow-line"></span> PROPUESTA DE VALOR</span>
-              <h2>De datos crudos a decisiones estratégicas</h2>
+              <h2 id="h-cap">De datos crudos a decisiones estratégicas</h2>
             </div>
-            <p>Soluciones SaaS y desarrollos modulares diseñados con agilidad de startup y respaldo tecnológico global.</p>
+            <p>Tres servicios que funcionan por separado o conectados entre sí.</p>
           </div>
-
           <div class="glass-grid-3">
-            <article class="rx-card">
-              <div class="rx-card-top"><span class="rx-badge">01 · SOFTWARE MODULAR</span></div>
+            <article class="rx-card fx-card fx-reveal">
+              <div class="fx-art fx-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="rx-badge">01 · SOFTWARE MODULAR</span>
               <h3>Fábrica SW &amp; Propiedad Intelectual</h3>
-              <p>Desarrollo de software a la medida, integraciones empresariales y CRM propio con propiedad de código fuente para reventa o escalamiento interno.</p>
-              <ul class="rx-list">
-                <li>Arquitectura modular adaptable por industria</li>
-                <li>Contratos recurrentes y soporte local</li>
-                <li>Listo para PoCs en fintech, hotelería y logística</li>
-              </ul>
+              <p>Construimos tu sistema como bloques: <b>arquitectura modular</b> que crece contigo, se integra con lo que ya usas e incluye tu CRM con <b>código fuente propio</b>.</p>
+              <ul class="rx-list"><li>Arquitectura adaptable por industria</li><li>Contratos recurrentes y soporte local</li><li>PoCs para fintech, hotelería y logística</li></ul>
             </article>
-
-            <article class="rx-card">
-              <div class="rx-card-top"><span class="rx-badge violet">02 · AUTOMATIZACIÓN RPA</span></div>
+            <article class="rx-card fx-card fx-reveal">
+              <div class="fx-art fx-scan" aria-hidden="true"><div class="fx-doc"><i></i><i></i><i></i><i></i><b></b></div></div>
+              <span class="rx-badge violet">02 · AUTOMATIZACIÓN RPA</span>
               <h3>Ingesta &amp; Extracción IA</h3>
-              <p>Robots RPA que extraen y descargan facturas, recibos y estados de cuenta desde portales externos para centralizar pagos y operación sin captura manual.</p>
-              <ul class="rx-list">
-                <li>Lectura inteligente con OCR + IA</li>
-                <li>Validación automática de reglas de negocio</li>
-                <li>Integración directa hacia ERP o Cloud</li>
-              </ul>
+              <p>Un <b>robot RPA</b> entra a los portales y descarga facturas y recibos; <b>OCR + IA</b> los lee, los valida y los envía a tu ERP o nube. Sin teclear nada.</p>
+              <ul class="rx-list"><li>Lectura inteligente de documentos</li><li>Validación automática de reglas</li><li>Integración directa a tu ERP o nube</li></ul>
             </article>
-
-            <article class="rx-card">
-              <div class="rx-card-top"><span class="rx-badge">03 · BI &amp; ANALÍTICA</span></div>
+            <article class="rx-card fx-card fx-reveal">
+              <div class="fx-art fx-bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:46%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i></div>
+              <span class="rx-badge">03 · BI &amp; ANALÍTICA</span>
               <h3>Dashboards &amp; IA Predictiva</h3>
-              <p>Consolidación en Data Lakehouse / Data Warehouse con linaje y calidad para habilitar tableros ejecutivos en tiempo real y modelos predictivos.</p>
-              <ul class="rx-list">
-                <li>Visibilidad financiera y operativa en vivo</li>
-                <li>Forecast de demanda y detección de anomalías</li>
-                <li>Una sola versión oficial de la verdad</li>
-              </ul>
+              <p>Reunimos tu información en un <b>Data Lakehouse</b> y la mostramos en tableros en vivo, con <b>modelos predictivos</b> que avisan lo que podría pasar.</p>
+              <ul class="rx-list"><li>Finanzas y operación en vivo</li><li>Pronóstico de demanda y anomalías</li><li>Una sola versión oficial de la verdad</li></ul>
             </article>
-          </div>
-
-          <div class="pipeline-strip" aria-label="Flujo RPA e IA">
-            <div class="pipeline-step"><span>PASO 01</span><strong>Recepción</strong><small>Captura automática de portales, correos y documentos.</small></div>
-            <div class="pipeline-step"><span>PASO 02</span><strong>OCR + IA</strong><small>Extracción estructurada de campos y montos.</small></div>
-            <div class="pipeline-step"><span>PASO 03</span><strong>Validación</strong><small>Reglas de calidad, integridad y cumplimiento.</small></div>
-            <div class="pipeline-step"><span>PASO 04</span><strong>ERP / Cloud</strong><small>Carga directa en Data Lakehouse y sistemas clave.</small></div>
-            <div class="pipeline-step"><span>PASO 05</span><strong>Real-Time BI</strong><small>Dashboards ejecutivos y alertas predictivas.</small></div>
           </div>
         </section>
 
-        <section class="sub-section" id="dama" aria-label="Gobierno de Datos bajo Metodología DAMA">
+        <!-- 2. SIMULADOR -->
+        <section class="sub-section" aria-labelledby="h-flow">
+          <div class="sub-section-head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> MÍRALO FUNCIONAR</span>
+              <h2 id="h-flow">El viaje de una factura</h2>
+            </div>
+            <p>Toca un paso o deja que avance solo. Los datos son de ejemplo.</p>
+          </div>
+          <div class="rx-card fx-flow fx-reveal" id="fx-flow">
+            <div class="fx-track"><div class="fx-line"><span id="fx-fill"></span></div><div class="fx-steps" id="fx-steps"></div></div>
+            <div class="fx-stage">
+              <div>
+                <span class="rx-badge" id="fx-step-tag"></span>
+                <h3 id="fx-step-title"></h3>
+                <p id="fx-step-text"></p>
+              </div>
+              <div class="fx-scene" id="fx-scene"></div>
+            </div>
+            <button type="button" class="pill-tab" id="fx-play">❚❚ Pausar</button>
+          </div>
+        </section>
+
+        <!-- 3. ANTES / DESPUÉS -->
+        <section class="sub-section" aria-labelledby="h-truth">
+          <div class="sub-section-head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> ¿POR QUÉ IMPORTA?</span>
+              <h2 id="h-truth">Un mismo cliente, tres versiones</h2>
+            </div>
+            <p>Presiona el botón y mira qué hace el gobierno de datos.</p>
+          </div>
+          <div class="rx-card fx-truth fx-reveal" id="fx-truth">
+            <div class="fx-records">
+              <div class="fx-record"><small>Ventas</small><strong>Juan Pérez G.</strong><span>juan.perez@correo.com</span></div>
+              <div class="fx-record"><small>Facturación</small><strong>J. Perez Garcia</strong><span>RFC sin capturar</span></div>
+              <div class="fx-record"><small>Soporte</small><strong>PEREZ, JUAN</strong><span>Teléfono anterior</span></div>
+            </div>
+            <div class="fx-golden" aria-live="polite">
+              <small>REGISTRO OFICIAL</small><strong>Juan Pérez García</strong>
+              <span>Un correo, un teléfono y un RFC validados, con responsable asignado.</span>
+            </div>
+            <button type="button" class="button button-primary" id="fx-unify" aria-pressed="false">Unificar datos</button>
+            <p>A esto se le llama <b>gestión de datos maestros (MDM)</b>: se detectan los duplicados, se crea un “registro dorado” y se conserva el rastro de dónde vino cada dato.</p>
+          </div>
+        </section>
+
+        <!-- 4. DAMA -->
+        <section class="sub-section" id="dama" aria-labelledby="h-dama">
           <div class="sub-section-head">
             <div>
               <span class="eyebrow"><span class="eyebrow-line"></span> CONTROL Y CALIDAD</span>
-              <h2>Gobierno de Datos bajo Metodología DAMA-DMBOK</h2>
+              <h2 id="h-dama">Gobierno de Datos con DAMA-DMBOK</h2>
             </div>
-            <p>Establecemos autoridad, procesos y estándares sobre los datos para que toda la organización hable el mismo idioma.</p>
+            <p>11 áreas para que toda la organización hable el mismo idioma. El gobierno está al centro y coordina las otras 10.</p>
+          </div>
+          <div class="dama-layout">
+            <div class="rx-card fx-reveal fx-wheel-card"><div class="fx-wheel" id="fx-wheel" role="group" aria-label="Áreas de gestión DAMA"></div></div>
+            <div class="rx-card fx-reveal fx-dama-info" aria-live="polite">
+              <div class="fx-dama-head"><svg class="fx-dama-icon" viewBox="-4 -4 72 72" aria-hidden="true"><path id="dama-icon"/></svg><div><span class="rx-badge" id="dama-tag"></span><small id="dama-en"></small></div></div>
+              <h3 id="dama-title"></h3>
+              <p id="dama-desc"></p>
+              <div class="fx-example"><small>EJEMPLO COTIDIANO</small><p id="dama-example"></p></div>
+              <div class="fx-extra"><small>QUÉ INCLUYE</small><ul class="rx-list" id="dama-points"></ul></div>
+              <div class="fx-extra fx-alert"><small>TE HACE FALTA SI…</small><p id="dama-sign"></p></div>
+              <div class="fx-nav"><button type="button" class="pill-tab" id="dama-prev">← Anterior</button><button type="button" class="pill-tab" id="dama-next">Siguiente →</button></div>
+            </div>
           </div>
 
-          <div class="dama-layout">
-            <div class="rx-card">
-              <div class="rx-card-top"><span class="rx-badge">11 ÁREAS DE GESTIÓN DAMA</span></div>
-              <p>Selecciona un área de conocimiento para revisar cómo la integramos en tu estrategia:</p>
-              <div class="dama-areas" id="dama-areas" role="tablist" aria-label="Áreas de gestión DAMA"></div>
-              <div class="dama-detail-box" id="dama-detail" aria-live="polite">
-                <span class="rx-badge" id="dama-detail-tag">ÁREA 01</span>
-                <h4 id="dama-detail-title">Gobierno de Datos</h4>
-                <p id="dama-detail-desc">Define políticas, comités y reglas claras sobre quién puede hacer qué, con qué dato, cuándo y cómo.</p>
-              </div>
-            </div>
-
-            <div class="glass-grid-2" style="grid-template-columns: 1fr;">
-              <article class="rx-card">
-                <div class="rx-card-top"><span class="rx-badge violet">3 PILARES + ROLES CLAVE</span></div>
-                <h3>Personas, Procesos y Tecnología</h3>
-                <ul class="rx-list">
-                  <li><strong>CDO (Chief Data Officer) y Comité:</strong> dirección y lineamientos estratégicos.</li>
-                  <li><strong>Data Owner:</strong> dueño funcional responsable del dato en cada área.</li>
-                  <li><strong>Data Steward:</strong> custodio operativo de calidad, linaje y estándares.</li>
-                </ul>
-              </article>
-
-              <article class="rx-card">
-                <div class="rx-card-top"><span class="rx-badge">IMPACTO DEL GOBIERNO</span></div>
-                <h3>Beneficios Directos</h3>
-                <ul class="rx-list">
-                  <li><strong>Una sola verdad:</strong> fuente oficial única para análisis y reportes.</li>
-                  <li><strong>Continuidad y riesgo:</strong> protección, integridad y cumplimiento normativo.</li>
-                  <li><strong>Eficiencia operativa:</strong> menos costos de búsqueda y mejor alineación Negocio-TI.</li>
-                </ul>
-              </article>
-            </div>
+          <div class="glass-grid-3 fx-roles">
+            <button type="button" class="rx-card fx-role fx-reveal" aria-expanded="false"><span class="rx-badge violet">DIRIGE</span><strong>CDO y Comité</strong><span class="fx-more">Deciden las reglas y prioridades. Como el consejo que marca el rumbo.</span><em>Ver función +</em></button>
+            <button type="button" class="rx-card fx-role fx-reveal" aria-expanded="false"><span class="rx-badge violet">RESPONDE</span><strong>Data Owner</strong><span class="fx-more">Dueño del dato en su área: autoriza quién lo usa y para qué.</span><em>Ver función +</em></button>
+            <button type="button" class="rx-card fx-role fx-reveal" aria-expanded="false"><span class="rx-badge violet">CUIDA</span><strong>Data Steward</strong><span class="fx-more">Revisa día a día que el dato esté completo, correcto y con su origen claro.</span><em>Ver función +</em></button>
           </div>
         </section>
 
-        <section class="sub-section" aria-label="Tendencias e IA Vertical">
+        <!-- 5. INDUSTRIAS -->
+        <section class="sub-section" aria-labelledby="h-ind">
           <div class="sub-section-head">
             <div>
               <span class="eyebrow"><span class="eyebrow-line"></span> INNOVACIÓN VERTICAL</span>
-              <h2>IA aplicada por industria</h2>
+              <h2 id="h-ind">IA aplicada por industria</h2>
             </div>
-            <div class="pill-tabs" role="tablist" aria-label="Industrias">
-              <button class="pill-tab is-active" type="button" data-vertical="hoteleria" aria-selected="true">Sector Hotelero</button>
-              <button class="pill-tab" type="button" data-vertical="salud" aria-selected="false">Sector Salud</button>
+            <div class="pill-tabs" role="group" aria-label="Industrias">
+              <button class="pill-tab is-active" type="button" data-vertical="hoteleria" aria-pressed="true">Sector Hotelero</button>
+              <button class="pill-tab" type="button" data-vertical="salud" aria-pressed="false">Sector Salud</button>
             </div>
           </div>
-
-          <div class="glass-grid-3" id="vertical-cards"></div>
+          <div class="glass-grid-3" id="vertical-cards" aria-live="polite"></div>
         </section>
+
+        <div class="corp-box fx-reveal">
+          <div><h3>¿Por dónde empezar?</h3><p>Con una prueba de concepto (PoC): un problema concreto, a pequeña escala, antes de invertir en grande.</p></div>
+          <a class="button button-primary" href="casos-y-diagnostico.html#diagnostico">Solicitar PoC </a>
+        </div>
       </div>
     </main>
   </div>
