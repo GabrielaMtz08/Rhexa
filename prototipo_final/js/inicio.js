@@ -373,8 +373,62 @@
 
   syncUseCaseMedia(useCases.apps);
 
+  const spawnThanosTransfer = (container, fromBtn, toBtn, customColors) => {
+    if (!container || !fromBtn || !toBtn || motionPreference.matches) return;
+    const wRect = container.getBoundingClientRect();
+    const fRect = fromBtn.getBoundingClientRect();
+    const tRect = toBtn.getBoundingClientRect();
+    const colors = customColors || ["#4ccbee", "#8b3fd6", "#67b2ff", "#a78bfa", "#38bdf8"];
+    const count = 30;
+
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement("span");
+      spark.className = "thanos-spark";
+      const edge = i % 4;
+      let sx = (fRect.left - wRect.left) + Math.random() * fRect.width;
+      let sy = (fRect.top - wRect.top) + Math.random() * fRect.height;
+      if (edge === 0) sy = (fRect.top - wRect.top) + 2;
+      else if (edge === 1) sy = (fRect.top - wRect.top) + fRect.height - 2;
+      else if (edge === 2) sx = (fRect.left - wRect.left) + 6;
+      else sx = (fRect.left - wRect.left) + fRect.width - 6;
+
+      const tx = (tRect.left - wRect.left) + Math.random() * tRect.width;
+      const ty = (tRect.top - wRect.top) + Math.random() * tRect.height;
+      const dx = tx - sx;
+      const dy = ty - sy;
+      const arc = (i % 2 === 0 ? 1 : -1) * (10 + Math.random() * 26);
+
+      spark.style.left = `${sx.toFixed(1)}px`;
+      spark.style.top = `${sy.toFixed(1)}px`;
+      spark.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+      spark.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+      spark.style.setProperty("--arc", `${arc.toFixed(1)}px`);
+      spark.style.setProperty("--sz", `${(3.5 + Math.random() * 3).toFixed(1)}px`);
+      spark.style.setProperty("--dur", `${680 + Math.round(Math.random() * 260)}ms`);
+      spark.style.setProperty("--delay", `${Math.round((i / count) * 180)}ms`);
+      spark.style.setProperty("--spark-color", colors[i % colors.length]);
+      container.appendChild(spark);
+      window.setTimeout(() => spark.remove(), 1150);
+    }
+  };
+
   const selectUseCase = (tab, fromUser = false) => {
     const selectedCase = useCases[tab.dataset.case];
+    const prevTab = caseTabs.find((item) => item.classList.contains("is-active"));
+    if (fromUser && prevTab && prevTab !== tab) {
+      prevTab.classList.remove("is-active", "is-materializing");
+      prevTab.classList.add("is-dissolving");
+      const caseColors = tab.dataset.case === "data"
+        ? ["#ffb347", "#ffd166", "#4ccbee", "#a78bfa", "#ff9f1c"]
+        : tab.dataset.case === "continuity"
+        ? ["#a282ff", "#8b3fd6", "#4ccbee", "#c4b5fd", "#67b2ff"]
+        : ["#2ee59d", "#4ccbee", "#67b2ff", "#a78bfa", "#38bdf8"];
+      spawnThanosTransfer(prevTab.parentElement, prevTab, tab, caseColors);
+      window.setTimeout(() => prevTab.classList.remove("is-dissolving"), 720);
+      tab.classList.remove("is-dissolving");
+      tab.classList.add("is-materializing");
+      window.setTimeout(() => tab.classList.remove("is-materializing"), 980);
+    }
     caseTabs.forEach((item) => {
       const isActive = item === tab;
       item.classList.toggle("is-active", isActive);
@@ -540,45 +594,6 @@
   if (pillarButtons.length && pillarDetail) {
     const pillsWrap = pillarButtons[0].parentElement;
 
-    const spawnThanosTransfer = (fromBtn, toBtn) => {
-      if (!pillsWrap || !fromBtn || !toBtn || motionPreference.matches) return;
-      const wRect = pillsWrap.getBoundingClientRect();
-      const fRect = fromBtn.getBoundingClientRect();
-      const tRect = toBtn.getBoundingClientRect();
-      const colors = ["#4ccbee", "#8b3fd6", "#67b2ff", "#a78bfa", "#38bdf8"];
-      const count = 30;
-
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("span");
-        spark.className = "thanos-spark";
-        const edge = i % 4;
-        let sx = (fRect.left - wRect.left) + Math.random() * fRect.width;
-        let sy = (fRect.top - wRect.top) + Math.random() * fRect.height;
-        if (edge === 0) sy = (fRect.top - wRect.top) + 2;
-        else if (edge === 1) sy = (fRect.top - wRect.top) + fRect.height - 2;
-        else if (edge === 2) sx = (fRect.left - wRect.left) + 6;
-        else sx = (fRect.left - wRect.left) + fRect.width - 6;
-
-        const tx = (tRect.left - wRect.left) + Math.random() * tRect.width;
-        const ty = (tRect.top - wRect.top) + Math.random() * tRect.height;
-        const dx = tx - sx;
-        const dy = ty - sy;
-        const arc = (i % 2 === 0 ? 1 : -1) * (10 + Math.random() * 26);
-
-        spark.style.left = `${sx.toFixed(1)}px`;
-        spark.style.top = `${sy.toFixed(1)}px`;
-        spark.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-        spark.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-        spark.style.setProperty("--arc", `${arc.toFixed(1)}px`);
-        spark.style.setProperty("--sz", `${(3.5 + Math.random() * 3).toFixed(1)}px`);
-        spark.style.setProperty("--dur", `${680 + Math.round(Math.random() * 260)}ms`);
-        spark.style.setProperty("--delay", `${Math.round((i / count) * 180)}ms`);
-        spark.style.setProperty("--spark-color", colors[i % colors.length]);
-        pillsWrap.appendChild(spark);
-        window.setTimeout(() => spark.remove(), 1150);
-      }
-    };
-
     pillarButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const prevBtn = pillarButtons.find((b) => b.classList.contains("is-active"));
@@ -591,7 +606,7 @@
           prevBtn.classList.remove("is-active", "is-materializing");
           prevBtn.classList.add("is-dissolving");
           prevBtn.setAttribute("aria-selected", "false");
-          spawnThanosTransfer(prevBtn, btn);
+          spawnThanosTransfer(pillsWrap, prevBtn, btn);
           window.setTimeout(() => prevBtn.classList.remove("is-dissolving"), 720);
         }
 

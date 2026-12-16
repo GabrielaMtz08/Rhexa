@@ -1,0 +1,719 @@
+/* ==========================================================================
+   PORTADA CASOS Y DIAGNÓSTICO — DIAGRAMA ISOMÉTRICO (HOTEL ↔ SERVIDOR ↔ HOSPITAL)
+   Sin etiquetas de texto, elementos grandes y animación de flujo de datos.
+   ========================================================================== */
+
+.casos-hero-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.casos-hero-glow {
+  position: absolute;
+  inset: 6% 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 50%, rgba(139, 63, 214, .28), transparent 72%),
+    radial-gradient(ellipse 30% 28% at 18% 54%, rgba(76, 203, 238, .2), transparent 70%),
+    radial-gradient(ellipse 30% 28% at 82% 54%, rgba(162, 130, 255, .22), transparent 70%);
+  filter: blur(22px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.casos-iso-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.casos-ring-spin {
+  transform-origin: 450px 280px;
+  animation: casos-ring-pulse 7s ease-in-out infinite;
+}
+
+.casos-ring-dash {
+  stroke-dasharray: 8 10;
+  animation: casos-dash-flow 18s linear infinite;
+}
+
+.casos-link-flow {
+  stroke-dasharray: 10 9;
+  animation: casos-link-move 1.8s linear infinite;
+}
+
+.casos-link-flow-rev {
+  stroke-dasharray: 10 9;
+  animation: casos-link-move-rev 1.8s linear infinite;
+}
+
+.casos-float-left {
+  animation: casos-float-a 5.6s ease-in-out infinite;
+}
+
+.casos-float-center {
+  animation: casos-float-b 4.8s ease-in-out infinite;
+}
+
+.casos-float-right {
+  animation: casos-float-a 6.1s ease-in-out infinite reverse;
+}
+
+.casos-satellite {
+  transform-origin: 422px 132px;
+  animation: casos-sat-bob 4.4s ease-in-out infinite;
+}
+
+.casos-wifi arc,
+.casos-wifi-wave {
+  animation: casos-wifi-pulse 2.2s ease-in-out infinite;
+}
+
+.casos-wifi-wave.w2 {
+  animation-delay: .3s;
+}
+
+.casos-wifi-wave.w3 {
+  animation-delay: .6s;
+}
+
+.casos-orbit-dot {
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: casos-dot-glow 2.4s ease-in-out infinite;
+}
+
+.casos-node-group {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .35s ease;
+  cursor: default;
+}
+
+.casos-node-group:hover {
+  filter: drop-shadow(0 18px 34px rgba(76, 203, 238, .28)) brightness(1.06);
+}
+
+@keyframes casos-float-a {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes casos-float-b {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes casos-sat-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-14deg); }
+  50% { transform: translate(-4px, -7px) rotate(-8deg); }
+}
+
+@keyframes casos-wifi-pulse {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
+}
+
+@keyframes casos-link-move {
+  to { stroke-dashoffset: -38; }
+}
+
+@keyframes casos-link-move-rev {
+  to { stroke-dashoffset: 38; }
+}
+
+@keyframes casos-dash-flow {
+  to { stroke-dashoffset: -180; }
+}
+
+@keyframes casos-ring-pulse {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+
+@keyframes casos-dot-glow {
+  0%, 100% { opacity: .72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+/* Ajustes para asegurar portada amplia en escritorio y limpia en móvil */
+body[data-page="casos"] .subpage-hero-cover {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+}
+
+body[data-page="casos"] .subhero-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  body[data-page="casos"] .subpage-hero-cover {
+    grid-template-columns: 1fr;
+  }
+  .casos-hero-diagram {
+    max-width: 640px;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .casos-hero-diagram {
+    aspect-ratio: 1.45 / 1;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casos-float-left,
+  .casos-float-center,
+  .casos-float-right,
+  .casos-satellite,
+  .casos-link-flow,
+  .casos-link-flow-rev,
+  .casos-ring-dash,
+  .casos-ring-spin,
+  .casos-wifi-wave,
+  .casos-orbit-dot {
+    animation: none !important;
+  }
+}
+
+/* Modo claro */
+:root[data-theme="light"] .casos-hero-glow {
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 50%, rgba(124, 58, 237, .18), transparent 72%),
+    radial-gradient(ellipse 30% 28% at 18% 54%, rgba(2, 132, 199, .15), transparent 70%),
+    radial-gradient(ellipse 30% 28% at 82% 54%, rgba(124, 58, 237, .16), transparent 70%);
+}
+:root[data-theme="light"] .casos-ring-base {
+  stroke-opacity: .38;
+}
+
+
+/* ==========================================================================
+   CONSOLA / MÁQUINA DE CASOS CON PALANCA (NARANJA HOTELERÍA ↔ VERDE SALUD)
+   ========================================================================== */
+.cases-machine {
+  --m-accent: #ff9f1c;
+  --m-accent-2: #f97316;
+  --m-accent-soft: rgba(255, 159, 28, .16);
+  --m-border: rgba(255, 159, 28, .42);
+  --m-glow: rgba(255, 159, 28, .26);
+  --m-surface: linear-gradient(145deg, rgba(44, 22, 8, .78), rgba(18, 12, 10, .92) 55%, rgba(36, 17, 6, .84));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 22px;
+  padding: 24px;
+  border: 1.5px solid var(--m-border);
+  border-radius: 24px;
+  background: var(--m-surface);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, .45),
+    0 0 42px var(--m-glow),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    border-color .55s ease,
+    box-shadow .55s ease,
+    background .55s ease;
+}
+
+.cases-machine[data-sector-mode="salud"] {
+  --m-accent: #2ee59d;
+  --m-accent-2: #10b981;
+  --m-accent-soft: rgba(46, 229, 157, .16);
+  --m-border: rgba(46, 229, 157, .42);
+  --m-glow: rgba(46, 229, 157, .24);
+  --m-surface: linear-gradient(145deg, rgba(7, 38, 28, .82), rgba(9, 18, 16, .93) 55%, rgba(8, 34, 24, .86));
+}
+
+.machine-bg-aura {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle at 12% 35%, var(--m-glow), transparent 46%),
+    radial-gradient(circle at 86% 78%, var(--m-accent-soft), transparent 52%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background .55s ease;
+}
+
+.cases-machine::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Panel izquierdo de la palanca */
+.machine-lever-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 12px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  background: rgba(8, 10, 16, .58);
+  box-shadow: inset 0 4px 18px rgba(0, 0, 0, .45);
+}
+
+.machine-mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .03);
+  color: #94a3b8;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .25s ease, border-color .35s ease, background .35s ease, color .35s ease, box-shadow .35s ease;
+}
+
+.machine-mode-btn:hover {
+  transform: translateY(-1px);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, .2);
+}
+
+.machine-mode-btn .mode-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .06);
+  color: currentColor;
+  transition: background .35s ease, color .35s ease, box-shadow .35s ease;
+}
+
+.machine-mode-btn .mode-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.machine-mode-btn .mode-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.machine-mode-btn small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  opacity: .72;
+}
+
+.machine-mode-btn strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.machine-mode-btn[data-lever-target="hoteleria"].is-active {
+  border-color: rgba(255, 159, 28, .7);
+  background: linear-gradient(135deg, rgba(255, 159, 28, .22), rgba(249, 115, 22, .12));
+  color: #fff7ed;
+  box-shadow: 0 8px 20px rgba(255, 159, 28, .22);
+}
+
+.machine-mode-btn[data-lever-target="hoteleria"].is-active .mode-ico {
+  background: #ff9f1c;
+  color: #1c0f02;
+  box-shadow: 0 0 14px rgba(255, 159, 28, .55);
+}
+
+.machine-mode-btn[data-lever-target="salud"].is-active {
+  border-color: rgba(46, 229, 157, .7);
+  background: linear-gradient(135deg, rgba(46, 229, 157, .22), rgba(16, 185, 129, .12));
+  color: #ecfdf5;
+  box-shadow: 0 8px 20px rgba(46, 229, 157, .22);
+}
+
+.machine-mode-btn[data-lever-target="salud"].is-active .mode-ico {
+  background: #2ee59d;
+  color: #032216;
+  box-shadow: 0 0 14px rgba(46, 229, 157, .55);
+}
+
+/* Palanca mecánica interactiva */
+.machine-lever-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--m-accent);
+  cursor: pointer;
+}
+
+.lever-housing {
+  position: relative;
+  width: 66px;
+  height: 156px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .35));
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, .55);
+}
+
+.lever-slot {
+  position: relative;
+  width: 14px;
+  height: 112px;
+  border-radius: 999px;
+  background: #07090f;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, .85);
+  overflow: hidden;
+}
+
+.lever-slot-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ff9f1c 0%, rgba(255, 159, 28, .12) 55%, transparent 100%);
+  transition: background .5s ease, transform .5s ease;
+}
+
+.cases-machine[data-sector-mode="salud"] .lever-slot-fill {
+  background: linear-gradient(0deg, #2ee59d 0%, rgba(46, 229, 157, .12) 55%, transparent 100%);
+}
+
+.lever-arm {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, 0);
+  transition: transform .58s cubic-bezier(.34, 1.56, .64, 1);
+  pointer-events: none;
+}
+
+.cases-machine[data-sector-mode="salud"] .lever-arm {
+  transform: translate(-50%, 64px);
+}
+
+.lever-shaft {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #64748b, #e2e8f0);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .55);
+}
+
+.lever-knob {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffe7ba, var(--m-accent) 45%, var(--m-accent-2) 100%);
+  border: 2px solid rgba(255, 255, 255, .45);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, .5),
+    0 0 22px var(--m-glow);
+  display: grid;
+  place-items: center;
+  transition: background .45s ease, box-shadow .45s ease, transform .25s ease;
+}
+
+.cases-machine[data-sector-mode="salud"] .lever-knob {
+  background: radial-gradient(circle at 32% 28%, #d1fae5, var(--m-accent) 45%, var(--m-accent-2) 100%);
+}
+
+.machine-lever-btn:hover .lever-knob {
+  transform: scale(1.07);
+}
+
+.lever-knob-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .75);
+  box-shadow: 0 0 8px #fff;
+}
+
+.lever-hint {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--m-accent);
+  opacity: .9;
+  transition: color .45s ease;
+}
+
+/* Pantalla principal de la máquina */
+.machine-screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 18px;
+  background: rgba(7, 9, 15, .52);
+  backdrop-filter: blur(8px);
+}
+
+.machine-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+
+.machine-hud-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.machine-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  box-shadow: 0 0 12px var(--m-accent), 0 0 4px #fff;
+  transition: background .45s ease, box-shadow .45s ease;
+}
+
+.machine-hud-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--m-accent);
+  transition: color .45s ease;
+}
+
+.machine-hud-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--m-accent-soft);
+  border: 1px solid var(--m-border);
+  transition: background .45s ease, border-color .45s ease;
+}
+
+/* Tarjetas dentro de la máquina */
+.machine-cards-grid .rx-card {
+  border-color: var(--m-border);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .04), rgba(8, 10, 18, .72));
+  animation: machine-card-in .52s cubic-bezier(.22, 1, .36, 1) calc(var(--card-i, 0) * 80ms) both;
+  transition: transform .3s ease, border-color .45s ease, box-shadow .35s ease;
+}
+
+.machine-cards-grid .rx-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px var(--m-glow);
+}
+
+.machine-cards-grid .rx-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.case-card-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--m-accent-soft);
+  border: 1px solid var(--m-border);
+  color: var(--m-accent);
+  transition: background .45s ease, border-color .45s ease, color .45s ease;
+}
+
+.case-card-ico svg {
+  width: 18px;
+  height: 18px;
+}
+
+.machine-cards-grid .rx-badge {
+  background: var(--m-accent-soft);
+  border-color: var(--m-border);
+  color: var(--m-accent);
+}
+
+.machine-cards-grid .kpi-chip {
+  border-color: var(--m-border);
+  background: rgba(255, 255, 255, .03);
+}
+
+.machine-cards-grid .kpi-chip strong {
+  color: var(--m-accent);
+}
+
+.machine-cards-grid .rx-list li::before {
+  background: var(--m-accent);
+  box-shadow: 0 0 8px var(--m-glow);
+}
+
+@keyframes machine-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive: en móvil la palanca pasa arriba como barra de control horizontal */
+@media (max-width: 860px) {
+  .cases-machine {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .machine-lever-panel {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    gap: 10px;
+  }
+  .machine-mode-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .lever-housing {
+    width: 110px;
+    height: 52px;
+  }
+  .lever-slot {
+    width: 78px;
+    height: 12px;
+  }
+  .lever-slot-fill {
+    background: linear-gradient(90deg, #ff9f1c 0%, rgba(255, 159, 28, .12) 55%, transparent 100%);
+  }
+  .cases-machine[data-sector-mode="salud"] .lever-slot-fill {
+    background: linear-gradient(270deg, #2ee59d 0%, rgba(46, 229, 157, .12) 55%, transparent 100%);
+  }
+  .lever-arm {
+    top: 50%;
+    left: 16px;
+    width: 34px;
+    height: 34px;
+    transform: translate(0, -50%);
+  }
+  .cases-machine[data-sector-mode="salud"] .lever-arm {
+    transform: translate(44px, -50%);
+  }
+  .lever-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .machine-lever-panel {
+    flex-wrap: wrap;
+  }
+  .machine-lever-btn {
+    order: -1;
+    width: 100%;
+    padding: 6px;
+  }
+  .machine-hud {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Modo claro */
+:root[data-theme="light"] .cases-machine {
+  --m-accent: #d97706;
+  --m-accent-2: #ea580c;
+  --m-accent-soft: rgba(249, 115, 22, .12);
+  --m-border: rgba(234, 88, 12, .35);
+  --m-glow: rgba(249, 115, 22, .18);
+  --m-surface: linear-gradient(145deg, #fff7ed, #ffffff 55%, #ffedd5);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, .08), 0 0 32px var(--m-glow);
+}
+
+:root[data-theme="light"] .cases-machine[data-sector-mode="salud"] {
+  --m-accent: #059669;
+  --m-accent-2: #047857;
+  --m-accent-soft: rgba(16, 185, 129, .12);
+  --m-border: rgba(5, 150, 105, .35);
+  --m-glow: rgba(16, 185, 129, .18);
+  --m-surface: linear-gradient(145deg, #ecfdf5, #ffffff 55%, #d1fae5);
+}
+
+:root[data-theme="light"] .machine-lever-panel,
+:root[data-theme="light"] .machine-screen {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .1);
+  box-shadow: inset 0 2px 10px rgba(15, 23, 42, .04);
+}
+
+:root[data-theme="light"] .machine-mode-btn {
+  background: rgba(248, 250, 252, .9);
+  border-color: rgba(15, 23, 42, .1);
+  color: #475569;
+}
+
+:root[data-theme="light"] .machine-mode-btn[data-lever-target="hoteleria"].is-active {
+  color: #9a3412;
+  background: linear-gradient(135deg, rgba(255, 159, 28, .22), rgba(255, 237, 213, .85));
+}
+
+:root[data-theme="light"] .machine-mode-btn[data-lever-target="salud"].is-active {
+  color: #065f46;
+  background: linear-gradient(135deg, rgba(16, 185, 129, .2), rgba(209, 250, 229, .85));
+}
+
+:root[data-theme="light"] .machine-hud-count {
+  color: #334155;
+}
+
+:root[data-theme="light"] .machine-cards-grid .rx-card {
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .lever-housing {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, .14);
+}
+
+:root[data-theme="light"] .lever-slot {
+  background: #cbd5e1;
+}
