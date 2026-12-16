@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/inicio.css?v=3">
   <script src="js/sidebar.js" defer></script><script src="js/main.js" defer></script>
   <script src="js/inicio.js" defer></script>
   <script src="js/visuals.js" defer></script>
@@ -41,24 +41,25 @@
 
       <div class="service-ticker" role="region" aria-label="Servicios de Rhexa Technology">
         <div class="service-track" id="service-track">
-          <div class="service-track-group"><span>Fábrica de Software &amp; IA</span><span>Automatización RPA</span><span>Gobierno DAMA-DMBOK</span><span>Rhexa Cloud</span><span>Servidores Virtuales</span><span>Almacenamiento S3</span><span>Disaster Recovery</span><span>Analítica Predictiva</span><span>Ciberseguridad Sophos</span></div>
+          <div class="service-track-group"><span>Fábrica de Software &amp; IA</span><span>Automatización RPA</span><span>Gobierno DAMA-DMBOK</span><span>Rhexa Cloud</span><span>Servidores Virtuales</span><span>Almacenamiento S3</span><span>Disaster Recovery</span><span>Analítica Predictiva</span><span>Ciberseguridad Avanzada</span></div>
         </div>
       </div>
 
       <div class="below-hero-flow">
+        <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
 
       <section class="operation-statement" id="potencia-operacion" aria-label="Construyamos una infraestructura que avance contigo" data-reveal>
         <div class="statement-copy">
           <span class="eyebrow"><span class="eyebrow-line"></span> VISIÓN RHEXA • MÉXICO &amp; LATAM</span>
-          <h2>Innovación modular <span>con impacto en tu ROI.</span></h2>
-          <p>Combinamos fábrica de software con IA, gobernanza transparente e infraestructura cloud para escalar tu operación.</p>
+          <h2>Tecnología clara <span>con resultados reales.</span></h2>
+          <p>Unimos desarrollo a la medida, orden en tus datos y nube segura para que tu empresa trabaje mejor y crezca sin complicaciones.</p>
           <div class="statement-pills" role="tablist" aria-label="Pilares de operación">
             <button type="button" class="statement-pill is-active" data-statement-pillar="control" role="tab" aria-selected="true"><span class="pill-ico" aria-hidden="true">◈</span><span>Control total</span></button>
             <button type="button" class="statement-pill" data-statement-pillar="rendimiento" role="tab" aria-selected="false"><span class="pill-ico" aria-hidden="true">⚡</span><span>Rendimiento confiable</span></button>
             <button type="button" class="statement-pill" data-statement-pillar="equipo" role="tab" aria-selected="false"><span class="pill-ico" aria-hidden="true">✦</span><span>Equipo experto</span></button>
           </div>
           <div class="statement-pillar-detail" id="statement-pillar-detail" aria-live="polite">
-            <strong>Gobernanza &amp; visibilidad completa:</strong> administra software modular, flujos RPA y recursos cloud desde un solo ecosistema.
+            <strong>Visibilidad y orden completo:</strong> administra tus aplicaciones, automatizaciones y nube desde un mismo panel, sin perder el control.
           </div>
           <div class="hero-actions home-hero-actions statement-actions">
             <a class="button button-primary" href="casos-y-diagnostico.html#diagnostico">Empezar a configurar <span>↗</span></a>
@@ -68,13 +69,13 @@
         <div class="statement-visual" data-statement-tilt data-pillar="control">
           <div class="statement-aura" aria-hidden="true"></div>
           <div class="statement-frame">
-            <img src="assets/rhexa-operacion.png" alt="Infraestructura preparada Rhexa Technology" class="statement-image">
+            <img src="assets/pilar-control-total.png" alt="Panel central de control y seguridad para software y datos" class="statement-image">
           </div>
           <div class="statement-float-badge" id="statement-float-badge">
             <span class="float-dot" aria-hidden="true"></span>
             <div>
               <small id="statement-badge-kicker">CONTROL TOTAL</small>
-              <strong id="statement-badge-title">Arquitectura modular &amp; gobierno DAMA</strong>
+              <strong id="statement-badge-title">Todo tu sistema ordenado en un solo lugar</strong>
             </div>
           </div>
         </div>
@@ -235,7 +236,7 @@
                 <i class="col-card-bar" aria-hidden="true"></i>
                 <small>DATA GOVERNANCE</small>
                 <strong>Datos &amp; DAMA-DMBOK</strong>
-                <span>Lakehouse, BI &amp; IBM SPSS</span>
+                <span>Lakehouse, BI &amp; Analítica</span>
                 <em class="col-card-cta">Explorar pilar ↗</em>
               </span>
             </button>
@@ -264,7 +265,7 @@
                 <i class="col-card-bar" aria-hidden="true"></i>
                 <small>INFRAESTRUCTURA</small>
                 <strong>Rhexa Cloud &amp; Seguridad</strong>
-                <span>VMs, S3, DR &amp; Sophos</span>
+                <span>VMs, S3, DR &amp; Seguridad</span>
                 <em class="col-card-cta">Explorar pilar ↗</em>
               </span>
             </button>
@@ -297,7 +298,7 @@
               <button class="usecase-tab" id="tab-continuity" type="button" role="tab" aria-selected="false" aria-controls="usecase-content" data-case="continuity" tabindex="-1"><span class="uc-tab-ico" aria-hidden="true">◈</span><span>Empresas &amp; PyME</span></button>
             </div>
             <div class="usecase-content" id="usecase-content" role="tabpanel" aria-labelledby="tab-apps">
-              <div class="usecase-main"><span class="usecase-symbol" data-usecase-icon>✚</span><div><span class="eyebrow" data-usecase-kicker>SECTOR SALUD</span><h3 data-usecase-title>Analítica clínica y auditoría a escala</h3><p data-usecase-description>Modelos predictivos y segmentación con IBM SPSS para optimizar atención médica y control financiero.</p><ul class="usecase-points" data-usecase-points><li>Caso EsSalud: +4 millones de registros analizados</li><li>Reducción de análisis de 3 meses a 1 semana</li><li>Pronóstico de demanda y detección de anomalías</li></ul><a class="button button-primary usecase-action" data-usecase-link href="casos-y-diagnostico.html?sector=salud#casos">Ver casos de Salud <span>↗</span></a></div></div>
+              <div class="usecase-main"><span class="usecase-symbol" data-usecase-icon>✚</span><div><span class="eyebrow" data-usecase-kicker>SECTOR SALUD</span><h3 data-usecase-title>Analítica clínica y auditoría a escala</h3><p data-usecase-description>Modelos predictivos y segmentación avanzada para optimizar atención médica y control financiero.</p><ul class="usecase-points" data-usecase-points><li>Caso Salud: +4 millones de registros analizados</li><li>Reducción de análisis de 3 meses a 1 semana</li><li>Pronóstico de demanda y detección de anomalías</li></ul><a class="button button-primary usecase-action" data-usecase-link href="casos-y-diagnostico.html?sector=salud#casos">Ver casos de Salud <span>↗</span></a></div></div>
               <div class="usecase-visual" id="usecase-visual" data-case-visual="apps">
                 <div class="usecase-stage-aura" aria-hidden="true"></div>
                 <div class="usecase-media-frame">
@@ -318,8 +319,8 @@
           <div class="faq-list">
             <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Qué soluciones integra Rhexa Technology?</span><i></i></button><div class="faq-answer"><div><p>Integramos Fábrica de Software modular con IA, automatización RPA + OCR, Gobierno de Datos bajo el marco DAMA-DMBOK e infraestructura Rhexa Cloud con el respaldo corporativo de Net Alive.</p></div></div></div>
             <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Cómo funciona una Prueba de Concepto (PoC)?</span><i></i></button><div class="faq-answer"><div><p>Analizamos tu operación en una sesión de diagnóstico y definimos una PoC acotada para validar el impacto en ROI y eficiencia antes de pasar a producción.</p></div></div></div>
-            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿En qué sectores tienen experiencia comprobada?</span><i></i></button><div class="faq-answer"><div><p>Contamos con casos validados en Salud (como EsSalud con +4M de registros y S/ 400M en ahorro estimado), Hotelería, Fintech y Logística, respaldados por alianzas con Microsoft, IBM y Sophos.</p></div></div></div>
-            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Soportan nubes híbridas y crecimiento gradual?</span><i></i></button><div class="faq-answer"><div><p>Sí. Diseñamos arquitecturas flexibles en nube privada, híbrida (AWS Outposts, Azure Stack, Google Anthos) o servidores dedicados Lenovo, Dell, HPE y Cisco según tu etapa.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿En qué sectores tienen experiencia comprobada?</span><i></i></button><div class="faq-answer"><div><p>Contamos con casos validados en Salud (+4M de registros analizados y alto impacto en ahorro operativo), Hotelería, Fintech y Logística, respaldados por infraestructura empresarial certificada.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>¿Soportan nubes híbridas y crecimiento gradual?</span><i></i></button><div class="faq-answer"><div><p>Sí. Diseñamos arquitecturas flexibles en nube privada, nube híbrida o servidores dedicados de alto rendimiento y nivel empresarial según tu etapa.</p></div></div></div>
           </div>
         </section>
 

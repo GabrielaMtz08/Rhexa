@@ -8,68 +8,253 @@
   }
   const tiers = {
     pyme: {
-      badge: "BALANCE COSTO-RENDIMIENTO",
-      title: "Lenovo ThinkSystem o Dell PowerEdge",
-      desc: "Recomendado para PyMEs y fábricas de software pequeñas o medianas que buscan confiabilidad empresarial sin sobrecostos.",
+      accent: "#38bdf8",
+      badge: "EQUILIBRIO ENTRE COSTO Y RENDIMIENTO",
+      title: "Infraestructura Ágil para PyMEs",
+      desc: "Ideal para pequeñas y medianas empresas que necesitan operar con estabilidad, rapidez y seguridad sin hacer inversiones excesivas.",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>',
       points: [
-        "Despliegue ágil de VMs Windows y Linux",
-        "Respaldo perimetral con licenciamiento Sophos",
-        "Escalabilidad modular hacia Nube Net Alive / Rhexa"
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+          text: "Puesta en marcha rápida de servidores y aplicaciones de trabajo"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+          text: "Protección de seguridad en accesos, red y equipos del personal"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+          text: "Capacidad de crecer paso a paso junto con tu negocio"
+        }
       ]
     },
     corp: {
+      accent: "#a855f7",
       badge: "MÁXIMA CONFIABILIDAD",
-      title: "HPE ProLiant o Cisco UCS",
-      desc: "Diseñado para proyectos corporativos críticos con alta concurrencia, baja latencia y continuidad operativa 24/7.",
+      title: "Infraestructura de Alto Desempeño",
+      desc: "Pensada para empresas con operaciones que no pueden detenerse, alto volumen de usuarios y procesos clave las 24 horas.",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
       points: [
-        "Replicación Disaster Recovery de entornos críticos",
-        "Soporte para cargas pesadas de Data Warehouse e IA",
-        "Alta disponibilidad y gestión experta continua"
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+          text: "Recuperación rápida ante fallas o imprevistos para evitar pausas"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
+          text: "Potencia dedicada para grandes bases de datos y sistemas de análisis"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+          text: "Acompañamiento técnico y monitoreo continuo todo el año"
+        }
       ]
     },
     hibrida: {
-      badge: "ESTRATEGIA NUBE HÍBRIDA",
-      title: "AWS Outposts, Azure Stack o Google Anthos",
-      desc: "Arquitectura compatible para combinar operación local controlada con elasticidad en nubes públicas globales.",
+      accent: "#10b981",
+      badge: "ESTRATEGIA FLEXIBLE",
+      title: "Nube Híbrida a tu Medida",
+      desc: "Combina el control de tus sistemas internos con la flexibilidad de la nube para adaptarte rápido a cualquier demanda.",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
       points: [
-        "Integración nativa con Microsoft Azure e IBM",
-        "Almacenamiento S3 y permisos granulares de archivos",
-        "Cumplimiento normativo y soberanía de datos"
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+          text: "Conexión fluida entre tus oficinas, nube privada y servicios en línea"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+          text: "Almacenamiento seguro con control claro de quién accede a cada archivo"
+        },
+        {
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>',
+          text: "Resguardo ordenado de información y cumplimiento de políticas internas"
+        }
       ]
     }
   };
 
-  const card = document.querySelector("#infra-tier-card");
+  const tierKeys = ["pyme", "corp", "hibrida"];
+  const deck = document.querySelector("#infra-deck");
   const tabs = [...document.querySelectorAll("[data-infra-tier]")];
+  const dots = [...document.querySelectorAll("[data-infra-dot]")];
+  const prevBtn = document.querySelector("#infra-prev");
+  const nextBtn = document.querySelector("#infra-next");
 
-  const renderTier = (key) => {
-    if (!card) return;
-    const t = tiers[key] || tiers.pyme;
-    card.innerHTML = `
-      <div class="rx-card-top"><span class="rx-badge">${t.badge}</span></div>
-      <h3>${t.title}</h3>
-      <p>${t.desc}</p>
-      <ul class="rx-list">${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-    `;
-  };
+  if (deck) {
+    let activeIdx = 0;
 
-  if (card) {
-    renderTier("pyme");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        renderTier(tab.dataset.infraTier);
+    deck.innerHTML = tierKeys.map((key) => {
+      const t = tiers[key];
+      return `
+        <article class="rx-card infra-deck-card" data-tier-card="${key}" style="--tier-accent:${t.accent}" tabindex="0" aria-label="${t.title}">
+          <div class="infra-card-head">
+            <span class="infra-card-icon" aria-hidden="true">${t.icon}</span>
+            <span class="rx-badge">${t.badge}</span>
+          </div>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+          <ul class="infra-card-points">
+            ${t.points.map((p) => `
+              <li>
+                <span class="infra-pt-icon" aria-hidden="true">${p.icon}</span>
+                <span>${p.text}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </article>
+      `;
+    }).join("");
+
+    const cards = [...deck.querySelectorAll(".infra-deck-card")];
+
+    const syncDeck = () => {
+      const total = tierKeys.length;
+      const prevIdx = (activeIdx - 1 + total) % total;
+      const nextIdx = (activeIdx + 1) % total;
+      const activeKey = tierKeys[activeIdx];
+
+      cards.forEach((c, idx) => {
+        let pos = "right";
+        if (idx === activeIdx) pos = "center";
+        else if (idx === prevIdx) pos = "left";
+        else if (idx === nextIdx) pos = "right";
+        c.dataset.pos = pos;
+        c.setAttribute("aria-hidden", String(pos !== "center"));
       });
+
+      tabs.forEach((tab) => {
+        const active = tab.dataset.infraTier === activeKey;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      dots.forEach((dot) => {
+        dot.classList.toggle("is-active", dot.dataset.infraDot === activeKey);
+      });
+    };
+
+    const goToKey = (key) => {
+      const idx = tierKeys.indexOf(key);
+      if (idx === -1) return;
+      activeIdx = idx;
+      syncDeck();
+    };
+
+    const stepDeck = (dir) => {
+      activeIdx = (activeIdx + dir + tierKeys.length) % tierKeys.length;
+      syncDeck();
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => goToKey(tab.dataset.infraTier));
     });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => goToKey(dot.dataset.infraDot));
+    });
+
+    prevBtn?.addEventListener("click", () => stepDeck(-1));
+    nextBtn?.addEventListener("click", () => stepDeck(1));
+
+    // Drag / Swipe & Click anywhere to switch
+    let dragging = false;
+    let captured = false;
+    let startX = 0;
+    let startY = 0;
+    let dragX = 0;
+    let pointerId = null;
+    let downCard = null;
+
+    const resetDragVisual = () => {
+      const front = deck.querySelector('.infra-deck-card[data-pos="center"]');
+      if (front) {
+        front.classList.remove("is-dragging");
+        front.style.removeProperty("--drag-x");
+        front.style.removeProperty("--drag-rot");
+      }
+    };
+
+    deck.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      dragging = true;
+      captured = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragX = 0;
+      pointerId = e.pointerId;
+      downCard = e.target.closest?.(".infra-deck-card") || null;
+    });
+
+    deck.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 12) return;
+      dragX = dx;
+      const front = deck.querySelector('.infra-deck-card[data-pos="center"]');
+      if (Math.abs(dx) > 6 && !captured && pointerId !== null) {
+        captured = true;
+        deck.setPointerCapture?.(pointerId);
+        front?.classList.add("is-dragging");
+      }
+      if (captured && front) {
+        const clamped = Math.max(-140, Math.min(140, dx));
+        front.style.setProperty("--drag-x", `${clamped}px`);
+        front.style.setProperty("--drag-rot", `${(clamped * 0.035).toFixed(2)}deg`);
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (captured && pointerId !== null) {
+        deck.releasePointerCapture?.(pointerId);
+      }
+      captured = false;
+      pointerId = null;
+      resetDragVisual();
+
+      if (Math.abs(dragX) > 46) {
+        stepDeck(dragX < 0 ? 1 : -1);
+      } else if (Math.abs(dragX) < 10) {
+        const targetCard = downCard || e.target.closest?.(".infra-deck-card");
+        if (targetCard) {
+          if (targetCard.dataset.pos !== "center") {
+            goToKey(targetCard.dataset.tierCard);
+          } else {
+            const rect = targetCard.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+            stepDeck(relX < 0.35 ? -1 : 1);
+          }
+        }
+      }
+      downCard = null;
+      dragX = 0;
+    };
+
+    deck.addEventListener("pointerup", endDrag);
+    deck.addEventListener("pointercancel", () => {
+      dragging = false;
+      dragX = 0;
+      resetDragVisual();
+    });
+
+    deck.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepDeck(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepDeck(1);
+      }
+    });
+
+    syncDeck();
   }
 
   const cloudPillarData = {
     vms: {
       color: "#3b82f6",
+      image: "assets/pilar-servidores-virtuales.png",
       kicker: "CÓMPUTO / INFRAESTRUCTURA",
       title: "Servidores Virtuales",
       description: "Máquinas virtuales Windows y Linux desplegadas bajo demanda sobre infraestructura de nube privada e híbrida, con capacidad de escalar según las necesidades de cada operación.",
@@ -77,6 +262,7 @@
     },
     escritorio: {
       color: "#a855f7",
+      image: "assets/pilar-escritorio-remoto.png",
       kicker: "VDI Y DAAS / ACCESO",
       title: "Escritorio Remoto",
       description: "Un entorno de escritorio y aplicaciones corporativas disponible desde cualquier lugar. La gestión centralizada facilita mantener una experiencia de trabajo consistente para los equipos.",
@@ -84,6 +270,7 @@
     },
     dr: {
       color: "#ef4444",
+      image: "assets/pilar-disaster-recovery.png",
       kicker: "CONTINUIDAD / RECUPERACIÓN",
       title: "Disaster Recovery",
       description: "Replicación de entornos críticos y activación inmediata para proteger la continuidad de la operación ante incidentes.",
@@ -91,6 +278,7 @@
     },
     migraciones: {
       color: "#f59e0b",
+      image: "assets/pilar-migraciones-guiadas.png",
       kicker: "ONBOARDING / MIGRACIÓN",
       title: "Migraciones Guiadas",
       description: "Acompañamiento para convertir y desplegar máquinas virtuales y entornos existentes hacia Nube Net Alive / Rhexa, facilitando la transición a una infraestructura privada e híbrida.",
@@ -98,6 +286,7 @@
     },
     archivos: {
       color: "#06b6d4",
+      image: "assets/pilar-archivos-empresariales.png",
       kicker: "NAS CLOUD / ARCHIVOS",
       title: "Archivos Empresariales",
       description: "Un servidor de archivos para la operación empresarial, con permisos granulares por usuario, respaldos incluidos y atención a requisitos de cumplimiento normativo.",
@@ -105,6 +294,7 @@
     },
     s3: {
       color: "#10b981",
+      image: "assets/pilar-almacenamiento-s3.png",
       kicker: "OBJETOS S3 / ALMACENAMIENTO",
       title: "Almacenamiento S3",
       description: "Repositorio compatible con S3 y de alta capacidad para conservar copias de seguridad, datos de aplicaciones y otros grandes volúmenes de información.",
@@ -116,6 +306,7 @@
   const detailKicker = document.querySelector("#cloud-detail-kicker");
   const detailArtTitle = document.querySelector("#cloud-detail-art-title");
   const detailGlyph = document.querySelector("#cloud-detail-glyph");
+  const detailImg = document.querySelector("#cloud-detail-img");
   const detailFeatures = document.querySelector("#cloud-detail-features");
   const detailPanel = document.querySelector("#cloud-pillar-detail");
   const detailArt = document.querySelector(".cloud-detail-art");
@@ -140,10 +331,9 @@
 
     const orderedPillars = [tab, ...cloudPillarTabs.filter((item) => item !== tab)];
     orderedPillars.forEach((item, index) => {
-      item.style.setProperty("--stack-top", `${20 + index * 72}px`);
       item.style.setProperty("--stack-order", String(index));
     });
-    if (cloudPillarStack) cloudPillarStack.append(...orderedPillars);
+
     if (detailPanel) detailPanel.style.setProperty("--pillar-color", pillar.color);
     if (detailArt) detailArt.classList.toggle("has-pinned-pillar", cloudPillarStack?.classList.contains("is-collapsed") === true);
     if (detailTitle) detailTitle.textContent = pillar.title;
@@ -151,6 +341,10 @@
     if (detailKicker) detailKicker.textContent = pillar.kicker;
     if (detailArtTitle) detailArtTitle.textContent = pillar.kicker.split("/ ")[1];
     if (detailGlyph) detailGlyph.replaceChildren(tab.querySelector("svg").cloneNode(true));
+    if (detailImg && pillar.image) {
+      detailImg.src = pillar.image;
+      detailImg.alt = pillar.title;
+    }
     if (detailFeatures) {
       detailFeatures.replaceChildren(...pillar.features.map((feature) => {
         const item = document.createElement("li");
@@ -165,7 +359,10 @@
     const collapsed = cloudPillarStack.classList.contains("is-collapsed");
     const showAll = !collapsed || expanded;
     cloudPillarStack.classList.toggle("is-expanded", showAll);
-    if (detailArt) detailArt.classList.toggle("has-pinned-pillar", collapsed);
+    if (detailArt) {
+      detailArt.classList.toggle("has-pinned-pillar", collapsed);
+      detailArt.classList.toggle("is-stack-expanded", showAll);
+    }
 
     cloudPillarTabs.forEach((tab) => {
       const available = showAll || tab === activeCloudPillar;
@@ -187,8 +384,15 @@
         return;
       }
       selectCloudPillar(tab);
-      cloudPillarStack?.classList.add("is-collapsed");
-      setPillarStackExpanded(false);
+      if (cloudPillarStack) {
+        void cloudPillarStack.offsetHeight;
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            cloudPillarStack.classList.add("is-collapsed");
+            setPillarStackExpanded(false);
+          });
+        });
+      }
       suppressSelectedHover = event.pointerType === "mouse" || (!event.pointerType && event.detail > 0);
     });
     tab.addEventListener("pointerenter", (event) => {

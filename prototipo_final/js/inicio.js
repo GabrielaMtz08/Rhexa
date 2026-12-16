@@ -86,8 +86,8 @@
       description: "De datos crudos a decisiones confiables bajo marco DAMA-DMBOK.",
       specs: [
         "11 áreas de conocimiento y roles CDO / Data Steward",
-        "Consolidación Data Lakehouse y analítica IBM SPSS",
-        "Caso EsSalud: +4M registros y S/ 400M ahorro estimado"
+        "Consolidación Data Lakehouse y analítica predictiva",
+        "Validado a gran escala: +4M de registros procesados"
       ],
       href: "fabrica-ia-datos.html#dama"
     },
@@ -97,7 +97,7 @@
       specs: [
         "Servidores virtuales, escritorio remoto y S3",
         "Disaster Recovery, migraciones y nube híbrida",
-        "Alianzas Microsoft, IBM, Sophos, Lenovo, Dell y HPE"
+        "Ciberseguridad avanzada e infraestructura certificada"
       ],
       href: "cloud-ecosistema.html"
     },
@@ -301,9 +301,9 @@
       icon: "✚",
       kicker: "SECTOR SALUD",
       title: "Analítica clínica y auditoría a escala",
-      description: "Modelos predictivos y segmentación con IBM SPSS para optimizar atención médica y control financiero.",
+      description: "Modelos predictivos y segmentación avanzada para optimizar atención médica y control financiero.",
       points: [
-        "Caso EsSalud: +4 millones de registros analizados",
+        "Caso Salud: +4 millones de registros analizados",
         "Reducción de análisis de 3 meses a 1 semana",
         "Pronóstico de demanda y detección de anomalías"
       ],
@@ -336,12 +336,12 @@
     continuity: {
       icon: "◈",
       kicker: "FINTECH, LOGÍSTICA & CORPORATIVOS",
-      title: "Escalamiento con alianzas globales",
+      title: "Escalamiento con infraestructura global",
       description: "Infraestructura híbrida y pruebas de concepto rápidas adaptadas al tamaño y etapa de tu empresa.",
       points: [
-        "Servidores PyME (Lenovo/Dell) y críticos (HPE/Cisco)",
-        "Estrategia híbrida con AWS, Azure y Google Anthos",
-        "Ciberseguridad Sophos y respaldo Microsoft / IBM"
+        "Servidores dedicados para PyME y cargas críticas",
+        "Estrategia híbrida multinube de alta disponibilidad",
+        "Ciberseguridad avanzada y respaldo empresarial"
       ],
       action: "Ver ecosistema Cloud",
       href: "cloud-ecosistema.html",
@@ -508,45 +508,112 @@
   /* Interactividad de pilares en la primera sección (.operation-statement) */
   const statementPillars = {
     control: {
+      image: "assets/pilar-control-total.png",
+      alt: "Panel central de control y seguridad para software y datos",
       kicker: "CONTROL TOTAL",
-      title: "Arquitectura modular & gobierno DAMA",
-      detail: "<strong>Gobernanza &amp; visibilidad completa:</strong> administra software modular, flujos RPA y recursos cloud desde un solo ecosistema."
+      title: "Todo tu sistema ordenado en un solo lugar",
+      detail: "<strong>Visibilidad y orden completo:</strong> administra tus aplicaciones, automatizaciones y nube desde un mismo panel, sin perder el control."
     },
     rendimiento: {
+      image: "assets/pilar-rendimiento-confiable.png",
+      alt: "Infraestructura de servidores de alto rendimiento en la nube",
       kicker: "RENDIMIENTO CONFIABLE",
-      title: "Alta disponibilidad 24/7 &amp; baja latencia",
-      detail: "<strong>Continuidad sin fricciones:</strong> infraestructura redundante, respaldos automáticos S3 y recuperación ante desastres lista para escalar."
+      title: "Operación continua 24/7 y rápida",
+      detail: "<strong>Siempre disponible:</strong> servidores estables, respaldos automáticos y recuperación rápida para que tu negocio nunca se detenga."
     },
     equipo: {
+      image: "assets/pilar-equipo-experto.png",
+      alt: "Mesa de arquitectura y monitoreo técnico especializado",
       kicker: "EQUIPO EXPERTO",
-      title: "Acompañamiento local Net Alive / Rhexa",
-      detail: "<strong>Respaldo especializado:</strong> consultoría directa, pruebas de concepto (PoC) y soporte cercano con alianzas Microsoft, IBM y Sophos."
+      title: "Acompañamiento cercano de Net Alive y Rhexa",
+      detail: "<strong>Respaldo humano y técnico:</strong> asesoría directa, pruebas prácticas antes de invertir y soporte cercano en cada etapa."
     }
   };
 
   const pillarButtons = [...document.querySelectorAll("[data-statement-pillar]")];
   const pillarDetail = document.querySelector("#statement-pillar-detail");
   const statementVisualBox = document.querySelector(".statement-visual");
+  const statementImg = document.querySelector(".statement-image");
   const badgeKicker = document.querySelector("#statement-badge-kicker");
   const badgeTitle = document.querySelector("#statement-badge-title");
 
   if (pillarButtons.length && pillarDetail) {
+    const pillsWrap = pillarButtons[0].parentElement;
+
+    const spawnThanosTransfer = (fromBtn, toBtn) => {
+      if (!pillsWrap || !fromBtn || !toBtn || motionPreference.matches) return;
+      const wRect = pillsWrap.getBoundingClientRect();
+      const fRect = fromBtn.getBoundingClientRect();
+      const tRect = toBtn.getBoundingClientRect();
+      const colors = ["#4ccbee", "#8b3fd6", "#67b2ff", "#a78bfa", "#38bdf8"];
+      const count = 30;
+
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "thanos-spark";
+        const edge = i % 4;
+        let sx = (fRect.left - wRect.left) + Math.random() * fRect.width;
+        let sy = (fRect.top - wRect.top) + Math.random() * fRect.height;
+        if (edge === 0) sy = (fRect.top - wRect.top) + 2;
+        else if (edge === 1) sy = (fRect.top - wRect.top) + fRect.height - 2;
+        else if (edge === 2) sx = (fRect.left - wRect.left) + 6;
+        else sx = (fRect.left - wRect.left) + fRect.width - 6;
+
+        const tx = (tRect.left - wRect.left) + Math.random() * tRect.width;
+        const ty = (tRect.top - wRect.top) + Math.random() * tRect.height;
+        const dx = tx - sx;
+        const dy = ty - sy;
+        const arc = (i % 2 === 0 ? 1 : -1) * (10 + Math.random() * 26);
+
+        spark.style.left = `${sx.toFixed(1)}px`;
+        spark.style.top = `${sy.toFixed(1)}px`;
+        spark.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+        spark.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+        spark.style.setProperty("--arc", `${arc.toFixed(1)}px`);
+        spark.style.setProperty("--sz", `${(3.5 + Math.random() * 3).toFixed(1)}px`);
+        spark.style.setProperty("--dur", `${680 + Math.round(Math.random() * 260)}ms`);
+        spark.style.setProperty("--delay", `${Math.round((i / count) * 180)}ms`);
+        spark.style.setProperty("--spark-color", colors[i % colors.length]);
+        pillsWrap.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 1150);
+      }
+    };
+
     pillarButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        const prevBtn = pillarButtons.find((b) => b.classList.contains("is-active"));
+        if (prevBtn === btn) return;
+
         const key = btn.dataset.statementPillar;
         const info = statementPillars[key] || statementPillars.control;
-        pillarButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
+
+        if (prevBtn) {
+          prevBtn.classList.remove("is-active", "is-materializing");
+          prevBtn.classList.add("is-dissolving");
+          prevBtn.setAttribute("aria-selected", "false");
+          spawnThanosTransfer(prevBtn, btn);
+          window.setTimeout(() => prevBtn.classList.remove("is-dissolving"), 720);
+        }
+
+        btn.classList.remove("is-dissolving");
+        btn.classList.add("is-active", "is-materializing");
+        btn.setAttribute("aria-selected", "true");
+        window.setTimeout(() => btn.classList.remove("is-materializing"), 980);
+
         const floatBadge = document.querySelector("#statement-float-badge");
         pillarDetail.classList.remove("is-switching");
         floatBadge?.classList.remove("is-switching");
+        statementImg?.classList.remove("is-switching");
         void pillarDetail.offsetWidth;
+
         pillarDetail.innerHTML = info.detail;
         pillarDetail.classList.add("is-switching");
         if (statementVisualBox) statementVisualBox.dataset.pillar = key;
+        if (statementImg && info.image) {
+          statementImg.src = info.image;
+          statementImg.alt = info.alt;
+          statementImg.classList.add("is-switching");
+        }
         if (badgeKicker) badgeKicker.textContent = info.kicker;
         if (badgeTitle) badgeTitle.innerHTML = info.title;
         floatBadge?.classList.add("is-switching");

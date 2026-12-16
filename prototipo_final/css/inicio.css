@@ -1,8 +1,8 @@
 .home-content { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); align-items: center; column-gap: 22px; padding-top: 52px; }
 .hero { position:relative; isolation:isolate; overflow:hidden; }
 .hero #hero-net { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
-.orbit { position:relative; width:min(100%,460px); aspect-ratio:1; margin:auto; transition:transform .2s ease-out; }
-.core { position:absolute; inset:19%; animation:float 5s ease-in-out infinite; }
+.orbit { position:relative; width:min(100%,600px); aspect-ratio:1; margin:auto; transition:transform .2s ease-out; }
+.core { position:absolute; inset:16.5%; animation:float 5s ease-in-out infinite; }
 .core img { width:100%; filter:drop-shadow(0 0 28px color-mix(in srgb,var(--violet) 60%,transparent)); }
 @keyframes float { 50% { transform:translateY(-14px); } }
 .ring { position:absolute; inset:2%; border:1.5px solid var(--line); border-radius:50%; animation:spin 18s linear infinite; }
@@ -72,9 +72,9 @@
 .metric-label { margin-top: 3px; color: #d4d8e6; font-size: 9px; }.metric-foot { margin-top: 6px; color: #72798e; font-size: 8px; }
 @keyframes circuit-flow { to { stroke-dashoffset: -42; } }
 @keyframes live-pulse { 50% { opacity: .43; box-shadow: 0 0 2px rgba(53,207,138,.45); } }
-@media(max-width:1100px) { .home-content { grid-template-columns: 1fr; row-gap: 24px; }.hero-copy { padding-left: 0; }.hero-copy h1 { font-size: clamp(40px,5.2vw,58px); }.orbit { width:min(100%,390px); }.infrastructure-showcase .infra-scene { min-height:480px; }.infra-diagram { inset: 24px 0 31px; height: calc(100% - 55px); }.home-bottom { gap: 20px; margin-top: 20px; }.metric-card { padding: 11px; } }
+@media(max-width:1100px) { .home-content { grid-template-columns: 1fr; row-gap: 24px; }.hero-copy { padding-left: 0; }.hero-copy h1 { font-size: clamp(40px,5.2vw,58px); }.orbit { width:min(100%,490px); }.infrastructure-showcase .infra-scene { min-height:480px; }.infra-diagram { inset: 24px 0 31px; height: calc(100% - 55px); }.home-bottom { gap: 20px; margin-top: 20px; }.metric-card { padding: 11px; } }
 @media(max-width:600px) { .home-content { padding-top: 29px; }.hero-copy h1 { font-size: 41px; }.hero-actions .button { min-height: 37px; padding: 0 11px; font-size: 10px; }.infra-scene { aspect-ratio: 1; }.infra-diagram { inset: 27px 0 33px; width: 100%; height: calc(100% - 60px); }.scene-heading { top: 12px; right: 10px; left: 12px; font-size: 6px; }.scene-live { font-size: 5px; }.scene-telemetry { right: 6%; bottom: 37px; gap: 5px; }.telemetry-chip { min-width: 79px; gap: 5px; padding: 6px; }.telemetry-icon { width: 18px; height: 18px; flex-basis: 18px; font-size: 10px; }.telemetry-chip strong { font-size: 11px; }.scene-caption { right: 9px; bottom: 11px; left: 10px; font-size: 6px; }.home-bottom { grid-template-columns: 1fr; padding: 22px 0 0; }.metric-grid { gap: 7px; }.metric-card { min-height: 105px; padding: 10px; }.metric-value { font-size: 22px; }.metric-label { font-size: 8px; }.metric-foot { font-size: 7px; } }
-@media(max-width:600px) { .orbit { width:min(100%,330px); }.infrastructure-showcase .infra-scene { min-height:360px; aspect-ratio:1; }.infrastructure-showcase .infra-diagram { inset:27px 0 65px; width:100%; height:calc(100% - 92px); }.infrastructure-showcase .scene-telemetry { bottom:37px; }.infrastructure-showcase .telemetry-chip { transform:none; } }
+@media(max-width:600px) { .orbit { width:min(100%,385px); }.infrastructure-showcase .infra-scene { min-height:360px; aspect-ratio:1; }.infrastructure-showcase .infra-diagram { inset:27px 0 65px; width:100%; height:calc(100% - 92px); }.infrastructure-showcase .scene-telemetry { bottom:37px; }.infrastructure-showcase .telemetry-chip { transform:none; } }
 @media(max-width:390px) { .scene-heading > span:first-child { letter-spacing: .08em; }.scene-telemetry { right: 4%; }.telemetry-chip { min-width: 73px; }.scene-caption { font-size: 5.5px; } }
 @media(prefers-reduced-motion:reduce) { .network-line,.network-packet,.scene-live i,.telemetry-chip > i { animation: none !important; } }
 
@@ -1864,18 +1864,18 @@ body[data-page="inicio"] .service-track-group span::after {
 /* Mascota animada Rhexa Cloud en Hero (WebM VP9 con canal alfa transparente) */
 .hero-mascot-stage {
   position: absolute;
-  right: 1%;
+  right: 2%;
   top: auto;
-  bottom: 0;
+  bottom: -2%;
   z-index: 3;
-  height: min(70%, 500px);
+  height: min(52%, 340px);
   width: auto;
-  max-width: 100%;
+  max-width: 48%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
   pointer-events: none;
-  transform: scale(.82);
+  transform: none;
   transform-origin: right bottom;
 }
 
@@ -1891,17 +1891,18 @@ body[data-page="inicio"] .service-track-group span::after {
 
 @media (max-width: 1100px) {
   .hero-mascot-stage {
-    right: 0;
-    height: min(58%, 360px);
-    max-width: 60%;
-    transform: scale(.8);
+    right: 1.5%;
+    height: min(44%, 280px);
+    max-width: 44%;
+    bottom: -2%;
+    transform: none;
   }
 }
 
 @media (max-width: 600px) {
   .hero-mascot-stage {
-    height: min(48%, 260px);
-    max-width: 62%;
+    height: min(32%, 170px);
+    max-width: 38%;
     top: auto;
     bottom: -2%;
     transform: none;
@@ -2984,4 +2985,145 @@ body[data-page="inicio"] .service-track-group span::after {
     gap: 10px !important;
     padding: 8px 0 !important;
   }
+}
+
+
+/* ==========================================================================
+   PILARES DE OPERACIÓN — 1 COLUMNA GRANDE + LUZ CON DESVANECIMIENTO (THANOS)
+   ========================================================================== */
+.statement-pills {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  width: 100%;
+  max-width: 460px !important;
+  overflow: visible;
+}
+
+.statement-pill {
+  position: relative;
+  z-index: 2;
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 16px 22px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  gap: 14px !important;
+  border-radius: 16px !important;
+  background: rgba(16, 18, 36, 0.62);
+  border: 1.5px solid rgba(139, 63, 214, 0.28);
+  transition:
+    transform 0.3s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.45s ease;
+}
+
+.statement-pill .pill-ico {
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  font-size: 17px !important;
+  border-radius: 10px !important;
+}
+
+.statement-pill.is-active {
+  background: linear-gradient(120deg, rgba(76, 203, 238, 0.16), rgba(139, 63, 214, 0.2)) !important;
+  border-color: rgba(76, 203, 238, 0.8) !important;
+  box-shadow:
+    0 0 26px rgba(76, 203, 238, 0.28),
+    0 0 0 3px rgba(76, 203, 238, 0.1),
+    inset 0 0 18px rgba(139, 63, 214, 0.16) !important;
+}
+
+@keyframes pill-glow-in {
+  0% {
+    box-shadow: 0 0 0 rgba(76, 203, 238, 0), inset 0 0 0 rgba(139, 63, 214, 0);
+    border-color: rgba(139, 63, 214, 0.28);
+    background: rgba(16, 18, 36, 0.62);
+  }
+  60% {
+    box-shadow: 0 0 36px rgba(76, 203, 238, 0.46), 0 0 0 4px rgba(76, 203, 238, 0.18), inset 0 0 24px rgba(139, 63, 214, 0.25);
+    border-color: rgba(76, 203, 238, 0.96);
+  }
+  100% {
+    box-shadow: 0 0 26px rgba(76, 203, 238, 0.28), 0 0 0 3px rgba(76, 203, 238, 0.1), inset 0 0 18px rgba(139, 63, 214, 0.16);
+    border-color: rgba(76, 203, 238, 0.8);
+  }
+}
+
+@keyframes pill-glow-out {
+  0% {
+    box-shadow: 0 0 26px rgba(76, 203, 238, 0.28), 0 0 0 3px rgba(76, 203, 238, 0.1), inset 0 0 18px rgba(139, 63, 214, 0.16);
+    border-color: rgba(76, 203, 238, 0.8);
+    background: linear-gradient(120deg, rgba(76, 203, 238, 0.16), rgba(139, 63, 214, 0.2));
+  }
+  45% {
+    box-shadow: 0 0 16px rgba(76, 203, 238, 0.14), 0 0 0 1px rgba(76, 203, 238, 0.05);
+    border-color: rgba(76, 203, 238, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(76, 203, 238, 0), 0 0 0 0 rgba(76, 203, 238, 0);
+    border-color: rgba(139, 63, 214, 0.28);
+    background: rgba(16, 18, 36, 0.62);
+  }
+}
+
+.statement-pill.is-materializing {
+  animation: pill-glow-in 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.statement-pill.is-dissolving {
+  animation: pill-glow-out 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.thanos-spark {
+  position: absolute;
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  background: var(--spark-color, #4ccbee);
+  box-shadow: 0 0 10px var(--spark-color, #4ccbee), 0 0 4px #ffffff;
+  animation: thanos-travel var(--dur, 820ms) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards;
+}
+
+@keyframes thanos-travel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+    filter: blur(0px);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.18 + var(--arc, 14px)), calc(var(--dy) * 0.18), 0) scale(1.15);
+  }
+  72% {
+    opacity: 0.88;
+    transform: translate3d(calc(var(--dx) * 0.82 + var(--arc, 14px) * 0.4), calc(var(--dy) * 0.82), 0) scale(0.85);
+    filter: blur(0.4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0.25);
+    filter: blur(2px);
+  }
+}
+
+.statement-image.is-switching {
+  animation: pillar-swap 520ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+:root[data-theme="light"] .statement-pill {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .statement-pill.is-active {
+  background: linear-gradient(120deg, rgba(2, 132, 199, 0.13), rgba(124, 58, 237, 0.13)) !important;
+  border-color: rgba(2, 132, 199, 0.75) !important;
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.18), 0 0 0 3px rgba(2, 132, 199, 0.1) !important;
 }

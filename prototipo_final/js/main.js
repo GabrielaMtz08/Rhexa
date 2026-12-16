@@ -162,8 +162,7 @@
     { title: "Inicio", detail: "Plataforma Rhexa Technology", href: "index.html" },
     { title: "Fábrica SW, IA & Datos", detail: "Software modular, RPA y Gobierno DAMA", href: "fabrica-ia-datos.html" },
     { title: "Gobierno de Datos DAMA", detail: "11 áreas DAMA-DMBOK y roles clave", href: "fabrica-ia-datos.html#dama" },
-    { title: "Rhexa Cloud & Ecosistema", detail: "Infraestructura, alianzas y hoja de ruta", href: "cloud-ecosistema.html" },
-    { title: "Hoja de Ruta 2027–2029", detail: "Consolidación, escalamiento y liderazgo", href: "cloud-ecosistema.html#roadmap" },
+    { title: "Rhexa Cloud & Ecosistema", detail: "Infraestructura en la nube y ciberseguridad", href: "cloud-ecosistema.html" },
     { title: "Casos de Éxito", detail: "Resultados en Salud y Hotelería", href: "casos-y-diagnostico.html" },
     { title: "Agendar Diagnóstico / PoC", detail: "Configura una prueba de concepto", href: "casos-y-diagnostico.html#diagnostico" }
   ];

@@ -355,7 +355,7 @@
         { parent: ".faq-section", children: ".faq-intro > *, .faq-item" },
         { parent: ".home-final-cta", children: ".cta-logo, .home-final-cta > div, .cta-actions" },
         { parent: ".sub-hero", children: ".eyebrow, h1, p, .heading-status, .sub-actions" },
-        { parent: ".sub-section", children: ".sub-section-head, .pill-tabs, .rx-card, .pipe-step, .dama-area-btn, .dama-detail-box, .pillar-card, .tier-card, .alliance-chip, .kpi-chip, .poc-builder, .poc-preview, .roadmap-card, .corp-box" },
+        { parent: ".sub-section", children: ".sub-section-head, .pill-tabs, .cloud-pillar-stack, .infra-deck-wrap, .infra-security-strip, .infra-sec-item, .rx-card, .pipe-step, .dama-area-btn, .dama-detail-box, .pillar-card, .tier-card, .alliance-chip, .kpi-chip, .poc-builder, .poc-preview, .roadmap-card, .corp-box" },
         { parent: ".corp-box", children: "div, .sub-actions" }
       ];
 
