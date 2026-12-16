@@ -2,47 +2,73 @@
   const cases = [
     {
       sector: "salud",
-      badge: "SALUD · ESSALUD (+4M REGISTROS)",
+      badge: "SALUD · AUDITORÍA IA (+4M REGISTROS)",
       badgeClass: "",
       title: "Modelo de Segmentación de Afiliaciones",
       challenge: "El volumen masivo obligaba a trabajar con muestras y demoraba análisis de riesgo hasta 3 meses.",
-      solution: "IBM SPSS Statistics + estadística espacial para segmentar usuarios y focalizar auditorías.",
+      solution: "Modelos estadísticos y análisis espacial para segmentar usuarios, detectar afiliaciones indebidas y focalizar auditorías.",
       kpis: [
-        { val: "S/ 400M", label: "Ahorro estimado" },
+        { val: "Alto ROI", label: "Ahorro operativo" },
         { val: "3m → 1sem", label: "Tiempo de análisis" },
         { val: "+800", label: "Afiliaciones indebidas" }
       ]
     },
     {
       sector: "salud",
-      badge: "SALUD · CLÍNICA & EPS",
+      badge: "SALUD · ATENCIÓN CLÍNICA",
       badgeClass: "violet",
       title: "Pronóstico de Demanda & Detección de Anomalías",
       challenge: "Sobrecarga en citas médicas y dificultad para frenar autorizaciones fraudulentas en alto volumen.",
-      solution: "IBM SPSS Statistics para anticipar demanda por horario y SPSS Modeler multivariado para anomalías.",
+      solution: "Modelos predictivos por especialidad y horario junto con detección multivariada de autorizaciones atípicas.",
       kpis: [
         { val: "Turnos", label: "Mejor asignación médica" },
         { val: "Alerta", label: "Detección temprana" },
-        { val: "Célula", label: "Datos estandarizados" }
+        { val: "Menos", label: "Tiempos de espera" }
+      ]
+    },
+    {
+      sector: "salud",
+      badge: "SALUD · CONTROL INTERNO",
+      badgeClass: "",
+      title: "Célula Analítica & Depuración Clínica",
+      challenge: "Datos clínicos dispersos entre áreas que dificultaban el control interno y la toma de decisiones.",
+      solution: "Células analíticas dedicadas para depurar, estandarizar y unificar registros clínicos confiables.",
+      kpis: [
+        { val: "Célula", label: "Datos estandarizados" },
+        { val: "100%", label: "Trazabilidad clínica" },
+        { val: "Ágil", label: "Control interno" }
       ]
     },
     {
       sector: "hoteleria",
-      badge: "HOTELERÍA · OCUPACIÓN",
+      badge: "HOTELERÍA · INGRESOS",
       badgeClass: "",
-      title: "Predicción de Demanda y Optimización de Precios",
+      title: "Personalización & Pricing Dinámico",
       challenge: "Tarifas estáticas y alta variabilidad estacional que dejan habitaciones vacías o subvaluadas.",
-      solution: "Forecast por tipo de habitación/canal + algoritmos de elasticidad de precios en tiempo real.",
+      solution: "Forecast por tipo de habitación/canal, ajuste automático de tarifas según demanda y recomendaciones de upgrades a medida.",
       kpis: [
         { val: "+RevPAR", label: "Ingreso por habitación" },
         { val: "Dinámico", label: "Monitoreo competitivo" },
-        { val: "Alineado", label: "Comercial & operación" }
+        { val: "A medida", label: "Upgrades sugeridos" }
+      ]
+    },
+    {
+      sector: "hoteleria",
+      badge: "HOTELERÍA · EXPERIENCIA 24/7",
+      badgeClass: "violet",
+      title: "Asistentes Virtuales & Check-in sin Contacto",
+      challenge: "Saturación en recepción y tiempos largos de atención en horarios pico de llegada.",
+      solution: "Chatbots en WhatsApp y apps junto con check-in sin contacto (facial, QR y llave móvil) para agilizar el ingreso.",
+      kpis: [
+        { val: "24/7", label: "Atención inmediata" },
+        { val: "Sin fila", label: "Check-in QR / móvil" },
+        { val: "Menor", label: "Carga en recepción" }
       ]
     },
     {
       sector: "hoteleria",
       badge: "HOTELERÍA · RETENCIÓN",
-      badgeClass: "violet",
+      badgeClass: "",
       title: "Predicción de Cancelaciones y No-Show",
       challenge: "Pérdidas por cancelaciones imprevistas que afectan la ocupación real frente a la proyectada.",
       solution: "Scoring de riesgo por reserva, alertas tempranas, incentivos de confirmación y overbooking controlado.",
@@ -50,6 +76,19 @@
         { val: "Scoring", label: "Riesgo por reserva" },
         { val: "Menos", label: "Cuartos vacíos" },
         { val: "Proactivo", label: "Control de inventario" }
+      ]
+    },
+    {
+      sector: "hoteleria",
+      badge: "HOTELERÍA · OPERACIÓN",
+      badgeClass: "violet",
+      title: "Operación Interna Predictiva",
+      challenge: "Descoordinación entre limpieza, mantenimiento preventivo y disponibilidad real de habitaciones.",
+      solution: "Modelos de limpieza predictiva, mantenimiento preventivo y alertas operativas para optimizar la ocupación real.",
+      kpis: [
+        { val: "Preventivo", label: "Mantenimiento a tiempo" },
+        { val: "Ágil", label: "Limpieza predictiva" },
+        { val: "+Ocupación", label: "Disponibilidad real" }
       ]
     }
   ];
@@ -109,7 +148,7 @@
     },
     cloud: {
       name: "Rhexa Cloud",
-      desc: "Despliegue en nube privada/híbrida con servidores virtuales, respaldo S3, Disaster Recovery y seguridad Sophos.",
+      desc: "Despliegue en nube privada/híbrida con servidores virtuales, respaldo S3, Disaster Recovery y ciberseguridad avanzada.",
       deliverable: "Dimensionamiento Cloud + plan de migración guiada"
     },
     integral: {
