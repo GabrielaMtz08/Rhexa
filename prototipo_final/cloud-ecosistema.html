@@ -182,11 +182,7 @@
         </div>
       </section>
 
-      <div class="service-ticker" role="region" aria-label="Ecosistema Rhexa Cloud">
-        <div class="service-track" id="service-track">
-          <div class="service-track-group"><span>Servidores Virtuales</span><span>Escritorio Remoto</span><span>Almacenamiento S3</span><span>Disaster Recovery</span><span>Migraciones Guiadas</span><span>Microsoft &amp; IBM</span><span>Ciberseguridad Sophos</span><span>Nube Híbrida</span></div>
-        </div>
-      </div>
+      <div class="rx-section-divider" aria-hidden="true"><span></span></div>
 
       <div class="page-content subpage-content">
 
@@ -199,36 +195,66 @@
             <p>Servicios en la nube diseñados para impulsar la eficiencia, continuidad del negocio e innovación.</p>
           </div>
 
-          <div class="glass-grid-3">
-            <article class="rx-card" id="pilar-vms">
-              <div class="rx-card-top"><span class="rx-badge">CÓMPUTO</span></div>
-              <h3>Servidores Virtuales</h3>
-              <p>Máquinas virtuales Windows y Linux desplegadas, escaladas y gestionadas bajo demanda sobre nuestra infraestructura.</p>
-            </article>
-            <article class="rx-card" id="pilar-escritorio">
-              <div class="rx-card-top"><span class="rx-badge">VDI / DAAS</span></div>
-              <h3>Escritorio Remoto</h3>
-              <p>Tu escritorio y aplicaciones corporativas accesibles desde cualquier lugar con gestión centralizada.</p>
-            </article>
-            <article class="rx-card" id="pilar-dr">
-              <div class="rx-card-top"><span class="rx-badge violet">CONTINUIDAD</span></div>
-              <h3>Disaster Recovery</h3>
-              <p>Replicación de entornos críticos y activación inmediata para proteger la operación ante incidentes.</p>
-            </article>
-            <article class="rx-card" id="pilar-migraciones">
-              <div class="rx-card-top"><span class="rx-badge">ONBOARDING</span></div>
-              <h3>Migraciones Guiadas</h3>
-              <p>Conversión y despliegue asistido de máquinas virtuales y entornos actuales hacia Nube Net Alive / Rhexa.</p>
-            </article>
-            <article class="rx-card" id="pilar-archivos">
-              <div class="rx-card-top"><span class="rx-badge">NAS CLOUD</span></div>
-              <h3>Archivos Empresariales</h3>
-              <p>Servidor de archivos empresarial con permisos granulares por usuario, respaldos incluidos y cumplimiento normativo.</p>
-            </article>
-            <article class="rx-card" id="pilar-s3">
-              <div class="rx-card-top"><span class="rx-badge violet">OBJETOS S3</span></div>
-              <h3>Almacenamiento S3</h3>
-              <p>Repositorio compatible con S3 de alta capacidad para copias de seguridad, datos de aplicaciones y grandes volúmenes.</p>
+          <div class="cloud-pillar-explorer">
+            <article class="cloud-pillar-detail" id="cloud-pillar-detail" aria-live="polite" aria-labelledby="cloud-detail-title">
+              <div class="cloud-detail-art">
+                <div class="cloud-detail-orbit" aria-hidden="true">
+                  <span class="cloud-detail-orbit-ring"></span>
+                  <span class="cloud-detail-glyph" id="cloud-detail-glyph">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M10 6.5h7M10 17.5h7"/></svg>
+                  </span>
+                </div>
+                <span class="cloud-detail-art-label">RHEXA CLOUD <span id="cloud-detail-art-title">CÓMPUTO</span></span>
+                <div class="cloud-pillar-stack is-expanded" id="cloud-pillar-stack" role="group" aria-label="Pilares de Rhexa Cloud">
+                  <button class="cloud-pillar-row is-active" id="pilar-vms" type="button" data-cloud-pillar="vms" aria-pressed="true" aria-expanded="true" style="--pillar-color:#3b82f6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M10 6.5h7M10 17.5h7"/></svg>
+                    <span class="cloud-pillar-row-name">Servidores Virtuales</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="cloud-pillar-row" id="pilar-escritorio" type="button" data-cloud-pillar="escritorio" aria-pressed="false" style="--pillar-color:#a855f7">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h10m-10 4h6"/></svg>
+                    <span class="cloud-pillar-row-name">Escritorio Remoto</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="cloud-pillar-row" id="pilar-dr" type="button" data-cloud-pillar="dr" aria-pressed="false" style="--pillar-color:#ef4444">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+                    <span class="cloud-pillar-row-name">Disaster Recovery</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="cloud-pillar-row" id="pilar-migraciones" type="button" data-cloud-pillar="migraciones" aria-pressed="false" style="--pillar-color:#f59e0b">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg>
+                    <span class="cloud-pillar-row-name">Migraciones Guiadas</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="cloud-pillar-row" id="pilar-archivos" type="button" data-cloud-pillar="archivos" aria-pressed="false" style="--pillar-color:#06b6d4">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10h18"/></svg>
+                    <span class="cloud-pillar-row-name">Archivos Empresariales</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="cloud-pillar-row" id="pilar-s3" type="button" data-cloud-pillar="s3" aria-pressed="false" style="--pillar-color:#10b981">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                    <span class="cloud-pillar-row-name">Almacenamiento S3</span>
+                    <span class="cloud-pillar-row-arrow" aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+              <div class="cloud-detail-copy">
+                <span class="cloud-detail-kicker" id="cloud-detail-kicker">CÓMPUTO / INFRAESTRUCTURA</span>
+                <h3 id="cloud-detail-title">Servidores Virtuales</h3>
+                <p id="cloud-detail-description">Máquinas virtuales Windows y Linux desplegadas bajo demanda sobre infraestructura de nube privada e híbrida, con capacidad de escalar según las necesidades de cada operación.</p>
+                <h4>Lo que integra</h4>
+                <ul class="cloud-detail-features" id="cloud-detail-features">
+                  <li>Entornos Windows y Linux</li>
+                  <li>Despliegue bajo demanda</li>
+                  <li>Escalabilidad para cargas variables</li>
+                </ul>
+                <div class="cloud-detail-benefits" id="cloud-detail-benefits" aria-label="Beneficios de Rhexa Cloud">
+                  <span>Alta disponibilidad 24/7</span>
+                  <span>Seguridad avanzada</span>
+                  <span>Escalabilidad flexible</span>
+                  <span>Gestión experta</span>
+                </div>
+              </div>
             </article>
           </div>
         </section>

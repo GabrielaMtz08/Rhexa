@@ -766,3 +766,54 @@ body[data-page] .client-link { font-size: 14px; }
     animation: none !important;
   }
 }
+
+/* Separador visual entre portada/título y secciones siguientes */
+.rx-section-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 1180px);
+  height: 28px;
+  margin: 10px auto 26px;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+
+.rx-section-divider::before {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(76, 203, 238, 0.32) 22%,
+    rgba(162, 130, 255, 0.5) 50%,
+    rgba(76, 203, 238, 0.32) 78%,
+    transparent 100%
+  );
+}
+
+.rx-section-divider span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #22e6ff, #a282ff);
+  box-shadow: 0 0 14px rgba(34, 230, 255, 0.65);
+}
+
+:root[data-theme="light"] .rx-section-divider::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.24) 22%,
+    rgba(124, 58, 237, 0.36) 50%,
+    rgba(2, 132, 199, 0.24) 78%,
+    transparent 100%
+  );
+}
+
+:root[data-theme="light"] .rx-section-divider span {
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.35);
+}

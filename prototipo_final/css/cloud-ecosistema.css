@@ -415,12 +415,236 @@ body[data-page="cloud"] .subpage-hero-cover {
   display: none;
 }
 
-/* Destello en la tarjeta destino al hacer clic en un ícono orbital */
-.rx-card.is-pillar-target {
-  border-color: var(--cyan-bright) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cyan) 36%, transparent), 0 18px 40px rgba(34, 230, 255, 0.24) !important;
-  transform: translateY(-4px);
-  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+/* Selector interactivo y panel ampliado de los seis pilares */
+.cloud-pillar-explorer {
+  display: grid;
+  gap: 0;
+}
+
+.cloud-pillar-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr);
+  min-height: 410px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 230, 255, 0.2);
+  border-radius: 22px;
+  background: #0b1a27;
+}
+
+.cloud-detail-art {
+  position: relative;
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(34, 230, 255, 0.2), transparent 49%),
+    linear-gradient(145deg, rgba(20, 82, 91, 0.75), rgba(9, 25, 40, 0.92) 72%);
+}
+
+.cloud-detail-art::before,
+.cloud-detail-art::after {
+  content: "";
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(125, 211, 252, 0.12);
+  border-radius: 50%;
+}
+
+.cloud-detail-art::after {
+  width: 58%;
+  border-color: rgba(34, 230, 255, 0.18);
+}
+
+.cloud-detail-orbit {
+  position: relative;
+  width: min(60%, 260px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(34, 230, 255, 0.38);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 230, 255, 0.11), rgba(8, 24, 38, 0.34) 68%);
+  box-shadow: 0 0 44px rgba(34, 230, 255, 0.12), inset 0 0 34px rgba(34, 230, 255, 0.08);
+}
+
+.cloud-detail-orbit-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(125, 211, 252, 0.32);
+  border-radius: 50%;
+}
+
+.cloud-detail-number {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  color: rgba(125, 211, 252, 0.58);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.cloud-detail-glyph {
+  width: 42%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(34, 230, 255, 0.36);
+  border-radius: 24px;
+  background: rgba(5, 23, 36, 0.8);
+  box-shadow: 0 0 28px rgba(34, 230, 255, 0.14);
+}
+
+.cloud-detail-glyph svg {
+  width: 52%;
+  height: 52%;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cloud-detail-art-label {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b6dce7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.cloud-detail-art-label span {
+  color: var(--cyan);
+  text-align: right;
+}
+
+.cloud-detail-copy {
+  align-self: center;
+  padding: clamp(26px, 4vw, 52px);
+}
+
+.cloud-detail-kicker,
+.cloud-detail-copy h4 {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.cloud-detail-copy h3 {
+  margin: 20px 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+
+.cloud-detail-copy > p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.cloud-detail-copy h4 {
+  margin: 28px 0 14px;
+}
+
+.cloud-detail-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloud-detail-features li,
+.cloud-detail-benefits span {
+  padding: 10px 13px;
+  border: 1px solid rgba(34, 230, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(6, 25, 39, 0.6);
+  color: #c9dce7;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cloud-detail-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.cloud-detail-benefits span {
+  padding: 6px 10px;
+  border: 0;
+  background: rgba(34, 230, 255, 0.09);
+  color: #8beaf1;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+:root[data-theme="light"] .cloud-pillar-detail {
+  background: #f7fbfd;
+}
+
+:root[data-theme="light"] .cloud-detail-art {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(34, 230, 255, 0.25), transparent 49%),
+    linear-gradient(145deg, #d9f3f2, #eaf3f8 72%);
+}
+
+:root[data-theme="light"] .cloud-detail-glyph {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .cloud-detail-copy > p {
+  color: #526477;
+}
+
+:root[data-theme="light"] .cloud-detail-features li {
+  background: rgba(255, 255, 255, 0.8);
+  color: #263b4d;
+}
+
+:root[data-theme="light"] .cloud-detail-benefits span {
+  color: #0b6e75;
+}
+
+@media (max-width: 700px) {
+  .cloud-pillar-detail {
+    grid-template-columns: 1fr;
+  }
+  .cloud-detail-art {
+    min-height: 250px;
+  }
+  .cloud-detail-orbit {
+    width: min(42%, 190px);
+  }
+  .cloud-detail-copy {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cloud-detail-copy > p {
+    font-size: 13px;
+  }
+  .cloud-detail-features li {
+    font-size: 11px;
+  }
 }
 
 /* Modo claro */
@@ -481,4 +705,594 @@ body[data-page="cloud"] .subpage-hero-cover {
   .co-core,
   .co-icon-3d svg,
   .co-conn-line { animation: none !important; }
+}
+
+/* Ruleta de pilares, superpuesta a la ilustración del servicio seleccionado */
+.cloud-pillar-detail {
+  --pillar-color: #3b82f6;
+  border-color: color-mix(in srgb, var(--pillar-color) 42%, transparent);
+  box-shadow: 0 16px 54px color-mix(in srgb, var(--pillar-color) 12%, transparent);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.cloud-detail-art {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--pillar-color) 31%, transparent), transparent 52%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pillar-color) 25%, #0b1a27), #091928 76%);
+  transition: background .3s ease;
+}
+
+.cloud-detail-art::before,
+.cloud-detail-art::after {
+  border-color: color-mix(in srgb, var(--pillar-color) 28%, transparent);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--pillar-color) 12%, transparent);
+}
+
+.cloud-pillar-wheel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.cloud-wheel-toggle {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: clamp(146px, 52%, 220px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pillar-color);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.cloud-wheel-toggle:focus-visible {
+  outline: 2px solid var(--pillar-color);
+  outline-offset: 6px;
+}
+
+.cloud-wheel-toggle .cloud-detail-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--pillar-color) 18%, #081826), rgba(8, 24, 38, .78) 70%);
+  border-color: color-mix(in srgb, var(--pillar-color) 70%, transparent);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--pillar-color) 28%, transparent), inset 0 0 35px color-mix(in srgb, var(--pillar-color) 18%, transparent);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.cloud-wheel-toggle .cloud-detail-orbit-ring {
+  border-color: color-mix(in srgb, var(--pillar-color) 54%, transparent);
+}
+
+.cloud-wheel-toggle .cloud-detail-number,
+.cloud-detail-art-label span,
+.cloud-detail-kicker,
+.cloud-detail-copy h4 {
+  color: var(--pillar-color);
+}
+
+.cloud-wheel-toggle .cloud-detail-glyph {
+  border-color: color-mix(in srgb, var(--pillar-color) 72%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--pillar-color) 26%, transparent);
+}
+
+.cloud-wheel-toggle .cloud-detail-glyph svg {
+  stroke: var(--pillar-color);
+}
+
+.cloud-wheel-toggle-label {
+  position: absolute;
+  right: 12%;
+  bottom: 13%;
+  left: 12%;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--pillar-color) 48%, transparent);
+  border-radius: 999px;
+  background: rgba(5, 20, 32, .88);
+  color: #e8f7ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cloud-pillar-wheel-options {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.72);
+  transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1), visibility .24s;
+}
+
+.cloud-pillar-wheel.is-open .cloud-pillar-wheel-options {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.cloud-pillar-wheel.is-open .cloud-wheel-toggle {
+  opacity: .5;
+  transform: translate(-50%, -50%) scale(.58);
+}
+
+.cloud-pillar-wheel.is-open .cloud-wheel-toggle-label,
+.cloud-pillar-wheel.is-open + .cloud-detail-art-label {
+  opacity: 0;
+}
+
+.cloud-wheel-pillar {
+  position: absolute;
+  width: clamp(68px, 20%, 86px);
+  height: clamp(68px, 20%, 86px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px 5px;
+  border: 1px solid color-mix(in srgb, var(--pillar-color) 68%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pillar-color) 18%, rgba(7, 19, 32, .96));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--pillar-color) 28%, transparent), inset 0 0 15px color-mix(in srgb, var(--pillar-color) 13%, transparent);
+  color: #f8fafc;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.62);
+  transition: opacity .22s ease, transform .32s cubic-bezier(.2, .8, .2, 1), background-color .22s ease, box-shadow .22s ease;
+}
+
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(1) { left: 50%; top: 13%; }
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(2) { left: 82%; top: 31%; }
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(3) { left: 82%; top: 69%; }
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(4) { left: 50%; top: 87%; }
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(5) { left: 18%; top: 69%; }
+.cloud-pillar-wheel.is-open .cloud-wheel-pillar:nth-child(6) { left: 18%; top: 31%; }
+
+.cloud-wheel-pillar:nth-child(1) { --pillar-color: #3b82f6; }
+.cloud-wheel-pillar:nth-child(2) { --pillar-color: #10b981; }
+.cloud-wheel-pillar:nth-child(3) { --pillar-color: #f59e0b; }
+.cloud-wheel-pillar:nth-child(4) { --pillar-color: #06b6d4; }
+.cloud-wheel-pillar:nth-child(5) { --pillar-color: #ef4444; }
+.cloud-wheel-pillar:nth-child(6) { --pillar-color: #a855f7; }
+
+.cloud-wheel-pillar:hover,
+.cloud-wheel-pillar:focus-visible,
+.cloud-wheel-pillar.is-active,
+.cloud-wheel-pillar.is-jump-target {
+  outline: none;
+  background: color-mix(in srgb, var(--pillar-color) 38%, rgba(7, 19, 32, .96));
+  box-shadow: 0 0 32px color-mix(in srgb, var(--pillar-color) 58%, transparent), inset 0 0 18px color-mix(in srgb, var(--pillar-color) 30%, transparent);
+  transform: translate(-50%, -50%) scale(1.09);
+}
+
+.cloud-wheel-pillar svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--pillar-color);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--pillar-color) 72%, transparent));
+}
+
+.cloud-wheel-pillar span {
+  max-width: 100%;
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.cloud-detail-features li {
+  border-color: color-mix(in srgb, var(--pillar-color) 36%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--pillar-color) 8%, transparent);
+}
+
+.cloud-detail-benefits span {
+  background: color-mix(in srgb, var(--pillar-color) 18%, transparent);
+  color: color-mix(in srgb, var(--pillar-color) 50%, #e8f7ff);
+}
+
+:root[data-theme="light"] .cloud-detail-art {
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--pillar-color) 28%, transparent), transparent 52%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pillar-color) 16%, #ffffff), #eaf3f8 76%);
+}
+
+:root[data-theme="light"] .cloud-wheel-toggle-label {
+  background: rgba(255, 255, 255, .92);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-wheel-pillar {
+  background: color-mix(in srgb, var(--pillar-color) 16%, #ffffff);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-wheel-pillar span {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-detail-benefits span {
+  color: color-mix(in srgb, var(--pillar-color) 72%, #0f172a);
+}
+
+@media (max-width: 700px) {
+  .cloud-detail-art {
+    min-height: 330px;
+  }
+  .cloud-wheel-toggle {
+    width: min(48%, 180px);
+  }
+  .cloud-wheel-pillar {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cloud-detail-art {
+    min-height: 300px;
+  }
+  .cloud-wheel-pillar {
+    width: 64px;
+    height: 64px;
+  }
+  .cloud-wheel-pillar svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-detail-art,
+  .cloud-detail-orbit,
+  .cloud-pillar-wheel-options,
+  .cloud-wheel-pillar,
+  .cloud-wheel-toggle {
+    transition: none;
+  }
+}
+
+/* Filas apiladas que fijan el pilar seleccionado sobre su ilustración */
+.cloud-detail-art {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--pillar-color) 31%, transparent), transparent 52%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pillar-color) 25%, #0b1a27), #091928 76%);
+}
+
+.cloud-detail-art::before,
+.cloud-detail-art::after {
+  border-color: color-mix(in srgb, var(--pillar-color) 28%, transparent);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--pillar-color) 12%, transparent);
+}
+
+.cloud-detail-art .cloud-detail-orbit {
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--pillar-color) 70%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--pillar-color) 18%, #081826), rgba(8, 24, 38, .78) 70%);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--pillar-color) 28%, transparent), inset 0 0 35px color-mix(in srgb, var(--pillar-color) 18%, transparent);
+  opacity: 1;
+  transition: opacity .38s ease, transform .55s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.cloud-detail-art:not(.has-pinned-pillar) .cloud-detail-orbit {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.82);
+}
+
+.cloud-detail-orbit-ring {
+  border-color: color-mix(in srgb, var(--pillar-color) 54%, transparent);
+}
+
+.cloud-detail-number,
+.cloud-detail-art-label span,
+.cloud-detail-kicker,
+.cloud-detail-copy h4 {
+  color: var(--pillar-color);
+}
+
+.cloud-detail-glyph {
+  border-color: color-mix(in srgb, var(--pillar-color) 72%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--pillar-color) 26%, transparent);
+}
+
+.cloud-detail-glyph svg {
+  stroke: var(--pillar-color);
+}
+
+.cloud-pillar-stack {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+
+.cloud-pillar-detail {
+  grid-template-columns: minmax(380px, 1.05fr) minmax(0, .95fr);
+  min-height: 620px;
+}
+
+.cloud-detail-art {
+  min-height: 620px;
+}
+
+.cloud-detail-copy {
+  padding: clamp(40px, 4.5vw, 72px);
+}
+
+.cloud-detail-copy h3 {
+  font-size: clamp(34px, 3.8vw, 52px);
+}
+
+.cloud-detail-copy > p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.cloud-pillar-row {
+  position: absolute;
+  top: var(--stack-top, 14px);
+  right: 22px;
+  left: 22px;
+  height: 62px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--pillar-color) 62%, transparent);
+  border-left: 4px solid var(--pillar-color);
+  border-radius: 12px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pillar-color) 33%, rgba(5, 17, 29, .96)), color-mix(in srgb, var(--pillar-color) 15%, rgba(5, 17, 29, .94)));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--pillar-color) 13%, transparent), inset 0 0 18px color-mix(in srgb, var(--pillar-color) 8%, transparent);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transform: translateX(0) scaleX(1);
+  transform-origin: right center;
+  opacity: 1;
+  transition:
+    top .68s cubic-bezier(.2, .8, .2, 1),
+    transform .58s cubic-bezier(.2, .8, .2, 1),
+    opacity .42s ease,
+    background-color .3s ease,
+    box-shadow .3s ease;
+  transition-delay: calc(var(--stack-order, 0) * 24ms);
+}
+
+.cloud-pillar-row:hover,
+.cloud-pillar-row:focus-visible,
+.cloud-pillar-row.is-active {
+  outline: none;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pillar-color) 56%, rgba(5, 17, 29, .94)), color-mix(in srgb, var(--pillar-color) 25%, rgba(5, 17, 29, .94)));
+  box-shadow: 0 0 26px color-mix(in srgb, var(--pillar-color) 34%, transparent), inset 0 0 20px color-mix(in srgb, var(--pillar-color) 12%, transparent);
+}
+
+.cloud-pillar-row.is-active {
+  z-index: 5;
+}
+
+.cloud-pillar-row svg {
+  width: 30px;
+  height: 30px;
+  stroke: var(--pillar-color);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--pillar-color) 70%, transparent));
+}
+
+.cloud-pillar-row-name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-pillar-row-arrow {
+  color: var(--pillar-color);
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  transition: transform .2s ease;
+}
+
+.cloud-pillar-row:hover .cloud-pillar-row-arrow,
+.cloud-pillar-row:focus-visible .cloud-pillar-row-arrow,
+.cloud-pillar-row.is-active .cloud-pillar-row-arrow {
+  transform: translate(2px, -2px);
+}
+
+.cloud-pillar-stack.is-collapsed .cloud-pillar-row:not(.is-active) {
+  pointer-events: none;
+  transform: translateX(115%) scaleX(.35);
+  opacity: 0;
+}
+
+.cloud-pillar-stack.is-collapsed .cloud-pillar-row.is-active {
+  top: 14px;
+  right: 22px;
+  left: 22px;
+}
+
+.cloud-pillar-stack.is-collapsed.is-expanded .cloud-pillar-row:not(.is-active) {
+  pointer-events: auto;
+  transform: translateX(0) scaleX(1);
+  opacity: 1;
+}
+
+.cloud-detail-features li {
+  border-color: color-mix(in srgb, var(--pillar-color) 36%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--pillar-color) 8%, transparent);
+}
+
+.cloud-detail-benefits span {
+  background: color-mix(in srgb, var(--pillar-color) 18%, transparent);
+  color: color-mix(in srgb, var(--pillar-color) 50%, #e8f7ff);
+}
+
+:root[data-theme="light"] .cloud-detail-art {
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--pillar-color) 28%, transparent), transparent 52%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pillar-color) 16%, #ffffff), #eaf3f8 76%);
+}
+
+:root[data-theme="light"] .cloud-pillar-row {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-detail-benefits span {
+  color: color-mix(in srgb, var(--pillar-color) 72%, #0f172a);
+}
+
+@media (max-width: 700px) {
+  .cloud-pillar-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-detail-art {
+    min-height: 550px;
+  }
+
+  .cloud-detail-copy {
+    padding: 32px 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cloud-detail-art {
+    min-height: 520px;
+  }
+
+  .cloud-pillar-row {
+    right: 14px;
+    left: 14px;
+    height: 54px;
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+    gap: 12px;
+    padding-inline: 12px;
+  }
+
+  .cloud-pillar-row-name {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-pillar-row {
+    transition-duration: .01ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* ==========================================================================
+   MODO DÍA — CONTRASTE LIMPIO PARA EXPLORADOR DE 6 PILARES
+   ========================================================================== */
+:root[data-theme="light"] .cloud-pillar-detail {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--pillar-color) 36%, #cbd5e1);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .cloud-detail-art {
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--pillar-color) 20%, transparent), transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pillar-color) 12%, #f8fafc), #eef4fa 78%);
+}
+
+:root[data-theme="light"] .cloud-detail-art::before,
+:root[data-theme="light"] .cloud-detail-art::after {
+  border-color: color-mix(in srgb, var(--pillar-color) 24%, transparent);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .cloud-detail-art .cloud-detail-orbit {
+  background: radial-gradient(circle, color-mix(in srgb, var(--pillar-color) 14%, #ffffff), rgba(255, 255, 255, 0.88) 72%);
+  border-color: color-mix(in srgb, var(--pillar-color) 55%, transparent);
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--pillar-color) 16%, transparent);
+}
+
+:root[data-theme="light"] .cloud-detail-glyph {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--pillar-color) 52%, transparent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--pillar-color) 18%, transparent);
+}
+
+:root[data-theme="light"] .cloud-detail-art-label {
+  color: #475569;
+}
+
+:root[data-theme="light"] .cloud-detail-art-label span,
+:root[data-theme="light"] .cloud-detail-kicker,
+:root[data-theme="light"] .cloud-detail-copy h4 {
+  color: color-mix(in srgb, var(--pillar-color) 82%, #0f172a);
+}
+
+:root[data-theme="light"] .cloud-detail-copy h3 {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-detail-copy > p {
+  color: #475569;
+}
+
+:root[data-theme="light"] .cloud-pillar-row {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pillar-color) 14%, #ffffff), color-mix(in srgb, var(--pillar-color) 6%, #f8fafc));
+  border-color: color-mix(in srgb, var(--pillar-color) 42%, #cbd5e1);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .cloud-pillar-row:hover,
+:root[data-theme="light"] .cloud-pillar-row:focus-visible,
+:root[data-theme="light"] .cloud-pillar-row.is-active {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pillar-color) 24%, #ffffff), color-mix(in srgb, var(--pillar-color) 11%, #ffffff));
+  border-color: var(--pillar-color);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--pillar-color) 22%, rgba(15, 23, 42, 0.08));
+}
+
+:root[data-theme="light"] .cloud-pillar-row svg {
+  stroke: color-mix(in srgb, var(--pillar-color) 86%, #0f172a);
+  filter: none;
+}
+
+:root[data-theme="light"] .cloud-pillar-row-arrow {
+  color: color-mix(in srgb, var(--pillar-color) 85%, #0f172a);
+}
+
+:root[data-theme="light"] .cloud-detail-features li {
+  background: color-mix(in srgb, var(--pillar-color) 7%, #ffffff);
+  border-color: color-mix(in srgb, var(--pillar-color) 28%, #cbd5e1);
+  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .cloud-detail-benefits span {
+  background: color-mix(in srgb, var(--pillar-color) 14%, #ffffff);
+  color: color-mix(in srgb, var(--pillar-color) 76%, #0f172a);
 }

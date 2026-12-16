@@ -67,6 +67,160 @@
     });
   }
 
+  const cloudPillarData = {
+    vms: {
+      color: "#3b82f6",
+      kicker: "CÓMPUTO / INFRAESTRUCTURA",
+      title: "Servidores Virtuales",
+      description: "Máquinas virtuales Windows y Linux desplegadas bajo demanda sobre infraestructura de nube privada e híbrida, con capacidad de escalar según las necesidades de cada operación.",
+      features: ["Entornos Windows y Linux", "Despliegue bajo demanda", "Escalabilidad para cargas variables"]
+    },
+    escritorio: {
+      color: "#a855f7",
+      kicker: "VDI Y DAAS / ACCESO",
+      title: "Escritorio Remoto",
+      description: "Un entorno de escritorio y aplicaciones corporativas disponible desde cualquier lugar. La gestión centralizada facilita mantener una experiencia de trabajo consistente para los equipos.",
+      features: ["Acceso desde cualquier lugar", "Aplicaciones corporativas", "Gestión centralizada"]
+    },
+    dr: {
+      color: "#ef4444",
+      kicker: "CONTINUIDAD / RECUPERACIÓN",
+      title: "Disaster Recovery",
+      description: "Replicación de entornos críticos y activación inmediata para proteger la continuidad de la operación ante incidentes.",
+      features: ["Replicación de entornos críticos", "Activación inmediata", "Continuidad operativa"]
+    },
+    migraciones: {
+      color: "#f59e0b",
+      kicker: "ONBOARDING / MIGRACIÓN",
+      title: "Migraciones Guiadas",
+      description: "Acompañamiento para convertir y desplegar máquinas virtuales y entornos existentes hacia Nube Net Alive / Rhexa, facilitando la transición a una infraestructura privada e híbrida.",
+      features: ["Conversión de máquinas virtuales", "Despliegue asistido", "Transición a Nube Net Alive / Rhexa"]
+    },
+    archivos: {
+      color: "#06b6d4",
+      kicker: "NAS CLOUD / ARCHIVOS",
+      title: "Archivos Empresariales",
+      description: "Un servidor de archivos para la operación empresarial, con permisos granulares por usuario, respaldos incluidos y atención a requisitos de cumplimiento normativo.",
+      features: ["Permisos por usuario", "Respaldos incluidos", "Cumplimiento normativo"]
+    },
+    s3: {
+      color: "#10b981",
+      kicker: "OBJETOS S3 / ALMACENAMIENTO",
+      title: "Almacenamiento S3",
+      description: "Repositorio compatible con S3 y de alta capacidad para conservar copias de seguridad, datos de aplicaciones y otros grandes volúmenes de información.",
+      features: ["Compatibilidad con S3", "Copias de seguridad y datos de apps", "Almacenamiento de alta capacidad"]
+    }
+  };
+  const detailTitle = document.querySelector("#cloud-detail-title");
+  const detailDescription = document.querySelector("#cloud-detail-description");
+  const detailKicker = document.querySelector("#cloud-detail-kicker");
+  const detailArtTitle = document.querySelector("#cloud-detail-art-title");
+  const detailGlyph = document.querySelector("#cloud-detail-glyph");
+  const detailFeatures = document.querySelector("#cloud-detail-features");
+  const detailPanel = document.querySelector("#cloud-pillar-detail");
+  const detailArt = document.querySelector(".cloud-detail-art");
+  const cloudPillarStack = document.querySelector("#cloud-pillar-stack");
+  const cloudPillarTabs = [...document.querySelectorAll("[data-cloud-pillar]")];
+  let activeCloudPillar = cloudPillarTabs.find((tab) => tab.getAttribute("aria-pressed") === "true") || cloudPillarTabs[0];
+  let suppressSelectedHover = false;
+
+  const selectCloudPillar = (tab) => {
+    const key = tab.dataset.cloudPillar;
+    const pillar = cloudPillarData[key];
+    if (!pillar) return;
+
+    activeCloudPillar = tab;
+    cloudPillarTabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("is-active", active);
+      item.classList.remove("is-jump-target");
+      item.setAttribute("aria-pressed", String(active));
+      item.style.setProperty("--pillar-color", cloudPillarData[item.dataset.cloudPillar].color);
+    });
+
+    const orderedPillars = [tab, ...cloudPillarTabs.filter((item) => item !== tab)];
+    orderedPillars.forEach((item, index) => {
+      item.style.setProperty("--stack-top", `${20 + index * 72}px`);
+      item.style.setProperty("--stack-order", String(index));
+    });
+    if (cloudPillarStack) cloudPillarStack.append(...orderedPillars);
+    if (detailPanel) detailPanel.style.setProperty("--pillar-color", pillar.color);
+    if (detailArt) detailArt.classList.toggle("has-pinned-pillar", cloudPillarStack?.classList.contains("is-collapsed") === true);
+    if (detailTitle) detailTitle.textContent = pillar.title;
+    if (detailDescription) detailDescription.textContent = pillar.description;
+    if (detailKicker) detailKicker.textContent = pillar.kicker;
+    if (detailArtTitle) detailArtTitle.textContent = pillar.kicker.split("/ ")[1];
+    if (detailGlyph) detailGlyph.replaceChildren(tab.querySelector("svg").cloneNode(true));
+    if (detailFeatures) {
+      detailFeatures.replaceChildren(...pillar.features.map((feature) => {
+        const item = document.createElement("li");
+        item.textContent = feature;
+        return item;
+      }));
+    }
+  };
+
+  const setPillarStackExpanded = (expanded) => {
+    if (!cloudPillarStack) return;
+    const collapsed = cloudPillarStack.classList.contains("is-collapsed");
+    const showAll = !collapsed || expanded;
+    cloudPillarStack.classList.toggle("is-expanded", showAll);
+    if (detailArt) detailArt.classList.toggle("has-pinned-pillar", collapsed);
+
+    cloudPillarTabs.forEach((tab) => {
+      const available = showAll || tab === activeCloudPillar;
+      tab.tabIndex = available ? 0 : -1;
+      tab.setAttribute("aria-hidden", String(!available));
+      if (tab === activeCloudPillar) {
+        tab.setAttribute("aria-expanded", String(showAll));
+      } else {
+        tab.removeAttribute("aria-expanded");
+      }
+    });
+  };
+
+  cloudPillarTabs.forEach((tab) => {
+    tab.addEventListener("click", (event) => {
+      const collapsed = cloudPillarStack?.classList.contains("is-collapsed");
+      if (tab === activeCloudPillar && collapsed) {
+        setPillarStackExpanded(true);
+        return;
+      }
+      selectCloudPillar(tab);
+      cloudPillarStack?.classList.add("is-collapsed");
+      setPillarStackExpanded(false);
+      suppressSelectedHover = event.pointerType === "mouse" || (!event.pointerType && event.detail > 0);
+    });
+    tab.addEventListener("pointerenter", (event) => {
+      if (!suppressSelectedHover && tab === activeCloudPillar && event.pointerType !== "touch" && cloudPillarStack?.classList.contains("is-collapsed")) {
+        setPillarStackExpanded(true);
+      }
+    });
+    tab.addEventListener("pointerleave", () => {
+      if (tab === activeCloudPillar) suppressSelectedHover = false;
+    });
+  });
+  if (cloudPillarStack) {
+    cloudPillarStack.addEventListener("pointerleave", (event) => {
+      suppressSelectedHover = false;
+      if (event.pointerType === "touch" || !cloudPillarStack.classList.contains("is-collapsed")) return;
+      const focusedElement = document.activeElement;
+      const keyboardFocus = cloudPillarStack.contains(focusedElement) && focusedElement.matches(":focus-visible");
+      if (!keyboardFocus) {
+        setPillarStackExpanded(false);
+        if (cloudPillarStack.contains(focusedElement)) focusedElement.blur();
+      }
+    });
+    cloudPillarStack.addEventListener("focusin", () => {
+      if (cloudPillarStack.classList.contains("is-collapsed")) setPillarStackExpanded(true);
+    });
+    cloudPillarStack.addEventListener("focusout", (event) => {
+      if (!cloudPillarStack.contains(event.relatedTarget)) setPillarStackExpanded(false);
+    });
+  }
+  if (activeCloudPillar) selectCloudPillar(activeCloudPillar);
+  setPillarStackExpanded(true);
+
   /* ========================================================================
      ÓRBITA 3D ORGÁNICA CON TRAYECTORIAS ÚNICAS Y CONEXIONES DINÁMICAS
      ======================================================================== */
@@ -96,10 +250,10 @@
       desc: "Servidor de archivos con permisos granulares por usuario, respaldos incluidos y cumplimiento normativo."
     },
     dr: {
-      kicker: "CONTINUIDAD • SOPHOS & DR",
+      kicker: "CONTINUIDAD • RHEXA CLOUD",
       color: "#ef4444",
-      title: "Disaster Recovery & Sophos",
-      desc: "Replicación de entornos críticos, activación inmediata ante incidentes y ciberseguridad perimetral."
+      title: "Disaster Recovery",
+      desc: "Replicación de entornos críticos y activación inmediata para proteger la continuidad de la operación."
     },
     escritorio: {
       kicker: "VDI / DAAS • RHEXA CLOUD",
@@ -186,10 +340,12 @@
   const jumpToPillar = (key) => {
     const target = document.querySelector(`#pilar-${key}`);
     if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
-    document.querySelectorAll(".rx-card.is-pillar-target").forEach((c) => c.classList.remove("is-pillar-target"));
-    target.classList.add("is-pillar-target");
-    window.setTimeout(() => target.classList.remove("is-pillar-target"), 2400);
+    selectCloudPillar(target);
+    cloudPillarStack?.classList.add("is-collapsed");
+    setPillarStackExpanded(false);
+    document.querySelector("#cloud-pillar-detail")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.add("is-jump-target");
+    window.setTimeout(() => target.classList.remove("is-jump-target"), 2400);
   };
 
   coPillars.forEach((btn) => {
