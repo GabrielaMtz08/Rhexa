@@ -40,7 +40,6 @@
           <span class="knob"></span>
           <span id="modeText">Modo noche</span>
         </button>
-        <div class="sidebar-status"><span class="status-dot" aria-hidden="true"></span><span class="sidebar-status-text">Sistemas en línea<br><strong>Net Alive · Rhexa</strong></span></div>
         <div class="sidebar-foot">RHEXA TECHNOLOGY <span>© 2027</span></div>
       </div>`;
     sidebarMount.replaceWith(sidebar);
