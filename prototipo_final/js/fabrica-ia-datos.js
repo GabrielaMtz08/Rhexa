@@ -433,7 +433,7 @@
   function showArea(i) {
     area = (i + dama.length) % dama.length;
     const d = dama[area];
-    $('#dama-tag').textContent = `ÁREA ${String(area + 1).padStart(2, '0')} DE 11`;
+    // $('#dama-tag').textContent = `ÁREA ${String(area + 1).padStart(2, '0')} DE 11`;
     $('#dama-title').textContent = d[2];
     $('#dama-desc').textContent = d[3];
     $('#dama-example').textContent = d[4];
@@ -614,4 +614,10 @@
       heroArt.style.setProperty('--py', 0);
     });
   }
+
+  const reveal = new IntersectionObserver((list) => {
+  list.forEach((x) => {
+    x.target.classList.toggle('is-in', x.isIntersecting);
+  });
+}, { threshold: 0.12 });
 })();
