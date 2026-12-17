@@ -1,11 +1,13 @@
 (() => {
   const root = document.getElementById('fx-root');
   if (!root) return;
+
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Glosario: sigla -> [nombre completo, explicación sencilla] */
+//  GLOSARIO Y TOOLTIPS
+
   const gloss = {
     'RPA': ['Robotic Process Automation', 'Robots de software que hacen tareas repetitivas de oficina (descargar, copiar, capturar) como lo haría una persona, sin cansarse.'],
     'OCR': ['Reconocimiento Óptico de Caracteres', 'Tecnología que convierte la foto o el PDF de un documento en texto que la computadora puede leer y usar.'],
@@ -24,53 +26,86 @@
     'SW': ['Software', 'Programas y sistemas de cómputo, a diferencia del equipo físico (hardware).'],
     'Lakehouse': ['Data Lakehouse', 'Lugar único donde se guardan todos tus datos, ordenados y listos para análisis e inteligencia artificial.']
   };
+
   const shorts = {
-    'RPA': 'robots de software que repiten tareas de oficina', 'OCR': 'lectura automática del texto de imágenes y PDF', 'IA': 'inteligencia artificial',
-    'ERP': 'el sistema central de la empresa: finanzas, compras e inventario', 'BI': 'tableros que convierten datos en gráficas fáciles de leer',
-    'API': 'puente que pasa datos entre sistemas de forma automática', 'ETL': 'proceso que extrae, limpia y carga datos en otro sistema',
-    'MDM': 'gestión de datos maestros: una sola ficha correcta de cada cliente o producto', 'CRM': 'sistema para dar seguimiento a clientes y ventas',
-    'PoC': 'prueba de concepto', 'CDO': 'Director de Datos', 'DAMA-DMBOK': 'guía internacional de buenas prácticas para gestionar datos',
-    'RFC': 'clave fiscal de una persona o empresa en México', 'IVA': 'impuesto que se suma al precio', 'SW': 'software', 'Lakehouse': 'lugar único donde se guardan tus datos, ordenados'
+    'RPA': 'robots de software que repiten tareas de oficina',
+    'OCR': 'lectura automática del texto de imágenes y PDF',
+    'IA': 'inteligencia artificial',
+    'ERP': 'el sistema central de la empresa: finanzas, compras e inventario',
+    'BI': 'tableros que convierten datos en gráficas fáciles de leer',
+    'API': 'puente que pasa datos entre sistemas de forma automática',
+    'ETL': 'proceso que extrae, limpia y carga datos en otro sistema',
+    'MDM': 'gestión de datos maestros: una sola ficha correcta de cada cliente o producto',
+    'CRM': 'sistema para dar seguimiento a clientes y ventas',
+    'PoC': 'prueba de concepto',
+    'CDO': 'Director de Datos',
+    'DAMA-DMBOK': 'guía internacional de buenas prácticas para gestionar datos',
+    'RFC': 'clave fiscal de una persona o empresa en México',
+    'IVA': 'impuesto que se suma al precio',
+    'SW': 'software',
+    'Lakehouse': 'lugar único donde se guardan tus datos, ordenados'
   };
-  Object.keys(shorts).forEach((k) => { gloss[k][2] = shorts[k]; });
-  const alias = { 'ELT': 'ETL', 'PoCs': 'PoC', 'APIs': 'API', 'DAMA': 'DAMA-DMBOK', 'Data Lakehouse': 'Lakehouse', 'Data Lake': 'Lakehouse', 'Data Lakes': 'Lakehouse', 'Data Warehouse': 'Lakehouse' };
-  Object.keys(gloss).forEach((k) => { alias[k] = k; });
-  const termRe = new RegExp(`(?<![\\wÁ-ú-])(${Object.keys(alias).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\wÁ-ú-])`);
+
+  Object.keys(shorts).forEach((k) => {
+    gloss[k][2] = shorts[k];
+  });
+
+  const alias = {
+    'ELT': 'ETL',
+    'PoCs': 'PoC',
+    'APIs': 'API',
+    'DAMA': 'DAMA-DMBOK',
+    'Data Lakehouse': 'Lakehouse',
+    'Data Lake': 'Lakehouse',
+    'Data Lakes': 'Lakehouse',
+    'Data Warehouse': 'Lakehouse'
+  };
+
+  Object.keys(gloss).forEach((k) => {
+    alias[k] = k;
+  });
+
+  const termRe = new RegExp(
+    `(?<![\\wÁ-ú-])(${Object.keys(alias).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\wÁ-ú-])`
+  );
+
   const tip = document.createElement('div');
-  tip.id = 'fx-tip'; tip.setAttribute('role', 'tooltip');
+  tip.id = 'fx-tip';
+  tip.setAttribute('role', 'tooltip');
   document.body.append(tip);
-  /* Marca cada sigla (tooltip) y escribe su explicación a la vista la primera vez que aparece en cada sección */
+
+  /* Marca cada sigla para mostrar su explicación únicamente en el tooltip */
   function explain(el, local) {
     if (!el) return;
     const skip = 'svg,script,style,button,a,abbr,.fx-def,#fx-tip' + (local ? '' : ',#fx-step-text,#fx-map-note,.fx-dama-info,#fx-scene');
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => !n.nodeValue.trim() || n.parentElement.closest(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
-    const list = [], seen = new Map();
+    const list = [];
     while (walker.nextNode()) list.push(walker.currentNode);
+
     list.forEach((n) => {
       const parts = n.nodeValue.split(termRe);
       if (parts.length < 2) return;
-      const scope = local ? el : n.parentElement.closest('section,header') || el;
-      if (!seen.has(scope)) seen.set(scope, new Set());
-      const done = seen.get(scope), inline = !!n.parentElement.closest('p,li');
       const frag = document.createDocumentFragment();
       parts.forEach((p, i) => {
-        if (i % 2 === 0) { if (p) frag.append(p); return; }
-        const key = alias[p], [full, def, short] = gloss[key];
-        const a = document.createElement('abbr');
-        a.className = 'fx-abbr'; a.tabIndex = 0; a.textContent = p; a.dataset.full = full; a.dataset.def = def;
-        frag.append(a);
-        if (inline && !done.has(key)) {
-          done.add(key);
-          const s = document.createElement('span');
-          s.className = 'fx-def'; s.textContent = ` (${short})`;
-          frag.append(s);
+        if (i % 2 === 0) {
+          if (p) frag.append(p);
+          return;
         }
+        const key = alias[p], [full, def] = gloss[key];
+        const a = document.createElement('abbr');
+        a.className = 'fx-abbr';
+        a.tabIndex = 0;
+        a.textContent = p;
+        a.dataset.full = full;
+        a.dataset.def = def;
+        frag.append(a);
       });
       n.replaceWith(frag);
     });
   }
+
   function showTip(a) {
     tip.innerHTML = `<b>${a.dataset.full}</b><span>${a.dataset.def}</span>`;
     tip.classList.add('on');
@@ -78,13 +113,28 @@
     tip.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8)}px`;
     tip.style.top = `${r.top - t.height - 10 < 8 ? r.bottom + 10 : r.top - t.height - 10}px`;
   }
+
   const hideTip = () => tip.classList.remove('on');
-  ['pointerover', 'focusin'].forEach((t) => root.addEventListener(t, (e) => { const a = e.target.closest('.fx-abbr'); if (a) showTip(a); }));
-  ['pointerout', 'focusout'].forEach((t) => root.addEventListener(t, (e) => { if (e.target.closest('.fx-abbr')) hideTip(); }));
-  root.addEventListener('click', (e) => { const a = e.target.closest('.fx-abbr'); if (a) showTip(a); else hideTip(); });
+
+  ['pointerover', 'focusin'].forEach((t) => root.addEventListener(t, (e) => {
+    const a = e.target.closest('.fx-abbr');
+    if (a) showTip(a);
+  }));
+
+  ['pointerout', 'focusout'].forEach((t) => root.addEventListener(t, (e) => {
+    if (e.target.closest('.fx-abbr')) hideTip();
+  }));
+
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest('.fx-abbr');
+    if (a) showTip(a);
+    else hideTip();
+  });
+
   addEventListener('scroll', hideTip, { passive: true });
 
-  /* Simulador: [icono, nombre, título, texto, consola] */
+  /* SIMULADOR DE FLUJO (5 PASOS) */
+
   const steps = [
     ['📥', 'Recepción', 'Llega la factura', 'Un bot RPA descarga la factura del portal o del correo, sin que nadie intervenga.', '> Buscando documentos nuevos...\n✓ factura_ejemplo.pdf descargada'],
     ['🔍', 'OCR + IA', 'La lee', 'OCR + IA identifica quién cobra, cuánto y para cuándo, y lo convierte en campos ordenados.', '{\n  "proveedor": "Empresa Demo",\n  "total": 11600.00,\n  "vence": "2027-01-15"\n}'],
@@ -92,6 +142,7 @@
     ['🗄️', 'ERP / Cloud', 'La guarda donde toca', 'Los datos viajan por API a tu ERP o nube, sin volver a teclear y guardando su origen (linaje).', '> Enviando al ERP...\n✓ Registro creado\n✓ Origen y hora registrados'],
     ['📊', 'BI en vivo', 'La ves en tu tablero', 'En tableros ejecutivos ves cuánto debes y a quién, con alertas predictivas a tiempo.', '▲ Cuentas por pagar actualizadas\n⚑ Alerta: vencimiento próximo']
   ];
+
   const stepGlyphs = [
     'M32 8v28M20 26l12 12 12-12M10 40v12h44V40',
     'M14 6h20l10 10v12M34 6v10h10M14 6v48h14M20 24h14M20 32h8M42 36a10 10 0 100 20 10 10 0 000-20M49 51l10 10',
@@ -99,8 +150,10 @@
     'M18 46a11 11 0 01-1-22 15 15 0 0129-4 11 11 0 012 26zM32 54V34M24 41l8-8 8 8',
     'M8 54h48M14 54V36h8v18M28 54V22h8v32M42 54V12h8v42'
   ];
+
   const invoice = (extra) => `<rect x="90" y="14" width="140" height="172" rx="10" class="g-paper"/><text x="106" y="40">FACTURA DEMO</text>${[56, 72, 118, 134].map((y, i) => `<rect x="106" y="${y}" width="${i % 2 ? 72 : 108}" height="6" rx="3" class="g-ink g-faint"/>`).join('')}<text x="106" y="170">Total $11,600</text>${extra}`;
   const tick = (y, label, i) => `<g class="g-pop" style="animation-delay:${i * 0.45}s"><circle cx="66" cy="${y}" r="15" class="g-fill"/><path d="M59 ${y}l5 5 9-10" class="g-check"/><text x="94" y="${y + 5}">${label}</text></g>`;
+
   function scene(i) {
     const art = [
       () => `<rect x="14" y="60" width="62" height="70" rx="10" class="g-soft"/><text x="24" y="150">Portal</text><g>${invoice('').replace(/<text[^]*?<\/text>/g, '')}<animateTransform attributeName="transform" type="translate" values="-90 40;60 0" dur="1.6s" fill="freeze"/></g>`,
@@ -112,48 +165,75 @@
     return `<svg class="fx-g" viewBox="0 0 320 200" role="img" aria-label="Ilustración: ${steps[i][2]}">${art[i]()}</svg>`;
   }
 
-  /* Mapa vivo: orígenes → motor IA → resultados */
+  /* MAPA VIVO: ORÍGENES -> MOTOR IA -> RESULTADOS */
+
   const icons = {
-    doc: 'M7 3h7l4 4v14H7zM14 3v5h4M10 12h5M10 16h5', mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+    doc: 'M7 3h7l4 4v14H7zM14 3v5h4M10 12h5M10 16h5',
+    mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
     web: 'M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c-6 5-6 13 0 18M12 3c6 5 6 13 0 18',
     db: 'M5 6c0-4 14-4 14 0s-14 4-14 0v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0',
-    chart: 'M4 20V4M4 20h16M8 17v-5M12 17V8M16 17v-8', bell: 'M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4',
+    chart: 'M4 20V4M4 20h16M8 17v-5M12 17V8M16 17v-8',
+    bell: 'M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4',
     ai: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'
   };
+
   const nodes = [
-    ['doc', 'Facturas', 'Documentos que hoy alguien captura a mano.'], ['mail', 'Correos', 'Buzones donde llegan recibos y estados de cuenta.'], ['web', 'Portales', 'Sitios externos de donde el robot descarga información.'],
+    ['doc', 'Facturas', 'Documentos que hoy alguien captura a mano.'],
+    ['mail', 'Correos', 'Buzones donde llegan recibos y estados de cuenta.'],
+    ['web', 'Portales', 'Sitios externos de donde el robot descarga información.'],
     ['ai', 'Motor IA', 'Lee, valida y ordena los datos con reglas de gobierno.'],
-    ['db', 'ERP / Nube', 'El dato limpio llega a tus sistemas.'], ['chart', 'Tableros', 'Ves la operación en una sola pantalla.'], ['bell', 'Alertas', 'Aviso cuando algo necesita tu atención.']
+    ['db', 'ERP / Nube', 'El dato limpio llega a tus sistemas.'],
+    ['chart', 'Tableros', 'Ves la operación en una sola pantalla.'],
+    ['bell', 'Alertas', 'Aviso cuando algo necesita tu atención.']
   ];
+
   const narrowQuery = matchMedia('(max-width: 640px)');
-  const hexP = (r) => Array.from({ length: 6 }, (_, i) => { const t = (60 * i - 90) * Math.PI / 180; return `${i ? 'L' : 'M'}${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t)).toFixed(1)}`; }).join('') + 'Z';
+  const hexP = (r) => Array.from({ length: 6 }, (_, i) => {
+    const t = (60 * i - 90) * Math.PI / 180;
+    return `${i ? 'L' : 'M'}${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t)).toFixed(1)}`;
+  }).join('') + 'Z';
   const roles = ['ENTRADA', 'ENTRADA', 'ENTRADA', 'NÚCLEO IA', 'SALIDA', 'SALIDA', 'SALIDA'];
+
   function drawMap() {
     const v = narrowQuery.matches, W = v ? 360 : 900, H = v ? 560 : 370;
     const spots = v
       ? [[60, 60], [180, 60], [300, 60], [180, 270], [60, 480], [180, 480], [300, 480]]
       : [[90, 80], [90, 190], [90, 300], [450, 190], [810, 80], [810, 190], [810, 300]];
     const [cx, cy] = spots[3];
+
     const links = [0, 1, 2, 4, 5, 6].map((n) => {
       const [x, y0] = spots[n];
       const y = v ? (n < 3 ? y0 + 80 : y0 - 40) : y0; /* en móvil la línea nace debajo de la etiqueta y llega arriba del hexágono */
       const [x1, y1, x2, y2] = n < 3 ? [x, y, cx, cy] : [cx, cy, x, y];
-      const d = v ? `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}` : `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
-      return `<g style="--a:var(--c${(n % 5) + 1})"><path d="${d}" class="m-link" data-link="${n}"/>` + [0, 1, 2].map((k) => `<circle r="4" class="m-bit"><animateMotion dur="2.7s" begin="${-k * 0.9 - n * 0.2}s" repeatCount="indefinite" path="${d}"/></circle>`).join('') + '</g>';
+      const d = v
+        ? `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`
+        : `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+      return `<g style="--a:var(--c${(n % 5) + 1})"><path d="${d}" class="m-link" data-link="${n}"/>`
+        + [0, 1, 2].map((k) => `<circle r="4" class="m-bit"><animateMotion dur="2.7s" begin="${-k * 0.9 - n * 0.2}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')
+        + '</g>';
     }).join('');
+
     const dots = nodes.map(([icon, label], n) => {
       const [x, y] = spots[n], core = n === 3, r = core ? 56 : 32;
       return `<g class="m-node" style="--a:var(--c${(n % 5) + 1})" data-node="${n}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">
         ${core ? '<circle r="98" class="m-orbit2"/><circle r="82" class="m-orbit"/><path d="' + hexP(r) + '" class="m-pulse"/>' : ''}
-        <g class="m-body"><path class="m-hex" d="${hexP(r)}"/><path class="m-hex-in ${core ? 'm-spin' : ''}" d="${hexP(r - 9)}"/>
-        <path class="m-ico" d="${icons[icon]}" transform="${core ? 'translate(-24 -24) scale(2)' : 'translate(-14.4 -14.4) scale(1.2)'}"/></g>
-        <text class="m-role" y="${core ? 116 : r + 22}">${roles[n]}</text><text class="m-label" y="${core ? 135 : r + 41}">${label}</text></g>`;
+        <g class="m-body">
+          <path class="m-hex" d="${hexP(r)}"/>
+          <path class="m-hex-in ${core ? 'm-spin' : ''}" d="${hexP(r - 9)}"/>
+          <path class="m-ico" d="${icons[icon]}" transform="${core ? 'translate(-24 -24) scale(2)' : 'translate(-14.4 -14.4) scale(1.2)'}"/>
+        </g>
+        <text class="m-role" y="${core ? 116 : r + 22}">${roles[n]}</text>
+        <text class="m-label" y="${core ? 135 : r + 41}">${label}</text>
+      </g>`;
     }).join('');
+
     const heads = v ? '' : [['ORIGEN', 90], ['PROCESAMIENTO', 450], ['RESULTADOS', 810]].map(([t, x]) => `<text class="m-head" x="${x}" y="24">${t}</text>`).join('');
     const corners = `<path class="m-corner" d="M6 28V6h22M${W - 28} 6h22v22M6 ${H - 28}v22h22M${W - 28} ${H - 6}h22v-22"/>`;
+
     $('#fx-map').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${corners}${heads}${links}${dots}</svg>`;
     if (calm) $('#fx-map svg').pauseAnimations();
   }
+
   function pickNode(e) {
     const g = e.target.closest('[data-node]');
     if (!g) return;
@@ -163,10 +243,12 @@
     $$('[data-node]').forEach((x) => x.classList.toggle('is-on', x === g));
     $$('[data-link]').forEach((x) => x.classList.toggle('is-on', n === 3 || Number(x.dataset.link) === n));
   }
+
   ['click', 'pointerover', 'focusin'].forEach((t) => $('#fx-map').addEventListener(t, pickNode));
   narrowQuery.addEventListener('change', drawMap);
   drawMap();
 
+  /* CONTROLES DEL SIMULADOR */
   let step = 0, timer = null, playing = !calm, visible = false;
 
   steps.forEach((s, i) => {
@@ -175,7 +257,11 @@
     b.className = 'fx-step';
     b.style.setProperty('--a', `var(--c${i + 1})`);
     b.innerHTML = `<i aria-hidden="true"><svg viewBox="-4 -4 72 72"><path d="${stepGlyphs[i]}"/></svg></i><b>${s[1]}</b>`;
-    b.addEventListener('click', () => { playing = false; showStep(i); schedule(); });
+    b.addEventListener('click', () => {
+      playing = false;
+      showStep(i);
+      schedule();
+    });
     $('#fx-steps').append(b);
   });
 
@@ -195,14 +281,20 @@
       b.setAttribute('aria-pressed', n === i);
     });
   }
+
   function schedule() {
     clearInterval(timer);
     if (playing && visible) timer = setInterval(() => showStep((step + 1) % steps.length), 3500);
     $('#fx-play').textContent = playing ? '❚❚ Pausar' : '▶ Reproducir';
   }
-  $('#fx-play').addEventListener('click', () => { playing = !playing; schedule(); });
 
-  /* Rueda DAMA: [icono, etiqueta, nombre, simple, técnico, ejemplo] */
+  $('#fx-play').addEventListener('click', () => {
+    playing = !playing;
+    schedule();
+  });
+
+  /* RUEDA DAMA (11 ÁREAS) */
+ 
   const dama = [
     ['🏛️', 'Gobierno', 'Gobierno de Datos', 'Define políticas y comités: quién puede usar cada dato, cuándo y bajo qué controles.', 'Antes de cambiar el precio de un producto, se sabe quién lo autoriza.'],
     ['📐', 'Arquitectura', 'Arquitectura de Datos', 'Es el plano de dónde viven y cómo viajan los datos entre plataformas, alineado al negocio.', 'Como el plano de una casa antes de construirla.'],
@@ -216,12 +308,38 @@
     ['🏷️', 'Metadatos', 'Metadatos', 'Es la etiqueta de cada dato: qué significa y de dónde viene (diccionario y linaje).', 'Saber si “venta” incluye o no el IVA.'],
     ['🎯', 'Calidad', 'Calidad de Datos', 'Mide y corrige que los datos sean exactos y completos antes de alimentar la IA.', 'Detectar correos mal escritos antes de enviar una campaña.']
   ];
+
   let area = 0, started = false;
 
   /* Rueda DAMA en SVG. El orden de dama[1..10] es el de las agujas del reloj desde arriba */
   const colors = ['#6fdcef', '#46cfdc', '#4cb8ee', '#6a9cf5', '#8590f2', '#a384f0', '#bc7fe6', '#d878cc', '#ee7a9f', '#efaa55', '#5fd596'];
-  const english = ['Data Governance', 'Data Architecture', 'Data Modeling & Design', 'Data Storage & Operations', 'Data Security', 'Data Integration & Interoperability', 'Document & Content Management', 'Reference & Master Data', 'Warehousing & Business Intelligence', 'Metadata Management', 'Data Quality'];
-  const labels = [['GOBIERNO', 'DE DATOS'], ['ARQUITECTURA', 'DE DATOS'], ['MODELADO', 'Y DISEÑO'], ['ALMACENAMIENTO', 'Y OPERACIONES'], ['SEGURIDAD', 'DE DATOS'], ['INTEGRACIÓN E', 'INTEROPERABILIDAD'], ['GESTIÓN DE', 'DOCUMENTOS Y', 'CONTENIDO'], ['DATOS MAESTROS', 'Y DE REFERENCIA'], ['DATA', 'WAREHOUSING', 'Y BI'], ['GESTIÓN DE', 'METADATOS'], ['CALIDAD', 'DE DATOS']];
+  const english = [
+    'Data Governance',
+    'Data Architecture',
+    'Data Modeling & Design',
+    'Data Storage & Operations',
+    'Data Security',
+    'Data Integration & Interoperability',
+    'Document & Content Management',
+    'Reference & Master Data',
+    'Warehousing & Business Intelligence',
+    'Metadata Management',
+    'Data Quality'
+  ];
+  const labels = [
+    ['GOBIERNO', 'DE DATOS'],
+    ['ARQUITECTURA', 'DE DATOS'],
+    ['MODELADO', 'Y DISEÑO'],
+    ['ALMACENAMIENTO', 'Y OPERACIONES'],
+    ['SEGURIDAD', 'DE DATOS'],
+    ['INTEGRACIÓN E', 'INTEROPERABILIDAD'],
+    ['GESTIÓN DE', 'DOCUMENTOS Y', 'CONTENIDO'],
+    ['DATOS MAESTROS', 'Y DE REFERENCIA'],
+    ['DATA', 'WAREHOUSING', 'Y BI'],
+    ['GESTIÓN DE', 'METADATOS'],
+    ['CALIDAD', 'DE DATOS']
+  ];
+
   /* Iconos de línea en una caja de 64 x 64 */
   const glyphs = [
     'M32 6L10 14v17c0 14 10 23 22 28 12-5 22-14 22-28V14zM32 13L17 19v12c0 10 6 17 15 21zM40 36a12 12 0 1024 0 12 12 0 10-24 0M46 36l4 4 8-8',
@@ -236,6 +354,7 @@
     'M4 8h22l24 24-20 20L4 28zM13 17a3 3 0 106 0 3 3 0 10-6 0M38 26h16l8 8v28H34V48M41 40h14M41 47h14M41 54h9',
     'M8 46a26 26 0 1143-20M14 28l4 2M22 16l3 4M34 12v5M46 17l-3 4M22 36l10 9 17-22M34 49a12 12 0 1024 0 12 12 0 10-24 0M40 49l4 4 8-8'
   ];
+
   const C = 500;
   const xy = (r, deg) => {
     const t = (deg - 90) * Math.PI / 180;
@@ -249,12 +368,12 @@
     const i = k + 1, mid = k * 36;
     const [px, y] = xy(311, mid).split(' ').map(Number);
     const x = px + (i === 3 ? 13 : 0);
-    /* En la mitad inferior el texto curvo se invierte para que se lea derecho */
     const flip = mid > 100 && mid < 260;
     const arc = flip
       ? `M${xy(428, mid + 18)}A428 428 0 0 0 ${xy(428, mid - 18)}`
       : `M${xy(417, mid - 18)}A417 417 0 0 1 ${xy(417, mid + 18)}`;
     const lines = labels[i].length;
+
     return `<g class="w-slice" data-area="${i}" style="--w:${colors[i]}" role="button" tabindex="0" aria-label="${d[2]}">
       <path class="w-rim" d="${sector(404, 442, mid - 17.2, mid + 17.2)}"/>
       <path class="w-seg" d="${sector(208, 398, mid - 16.8, mid + 16.8)}"/>
@@ -281,18 +400,22 @@
       <circle class="w-halo" cx="500" cy="500" r="158"/>
       <circle class="w-disc" cx="500" cy="500" r="146"/>
       ${icon(0, 500, 435, 1.35)}
-      <text class="w-title" x="500" y="514">GOBIERNO</text><text class="w-title" x="500" y="547">DE DATOS</text>
+      <text class="w-title" x="500" y="514">GOBIERNO</text>
+      <text class="w-title" x="500" y="547">DE DATOS</text>
       <text class="w-sub" x="500" y="577">DATA GOVERNANCE</text>
     </g>
   </svg>`;
+
   $$('[data-area]').forEach((g) => {
     g.addEventListener('click', () => showArea(Number(g.dataset.area)));
     g.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showArea(Number(g.dataset.area)); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showArea(Number(g.dataset.area));
+      }
     });
   });
 
-  /* Por área: [3 puntos que incluye, señal de alerta] */
   const extra = [
     [['Políticas y reglas de uso', 'Roles y responsables', 'Seguimiento de acuerdos'], 'Nadie sabe quién decide sobre un dato.'],
     [['Mapa de sistemas y flujos', 'Estándares de plataforma', 'Plan de evolución'], 'Cada área compra su sistema y ninguno conversa.'],
@@ -321,15 +444,18 @@
     $('.fx-dama-info').style.setProperty('--a', colors[area]);
     $('#fx-wheel').classList.toggle('has-sel', area !== 0);
     explain($('.fx-dama-info'), true);
+
     const svg = $('#fx-wheel svg'), core = $('.w-core'), act = document.activeElement;
     const on = $(`.w-slice[data-area="${area}"]`);
     $$('.w-slice').sort((p, q) => p.dataset.area - q.dataset.area).forEach((g) => svg.insertBefore(g, core));
     if (on) svg.insertBefore(on, core); /* la seleccionada queda por encima de las vecinas */
     if (act && act !== document.activeElement && act.closest('#fx-wheel')) act.focus({ preventScroll: true });
+
     if (!calm && on && started) on.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.32)' }, { transform: 'scale(1.2)' }], { duration: 750, easing: 'cubic-bezier(.16,1,.3,1)' });
     if (!calm && started) $('.fx-dama-info').animate([{ opacity: .35, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
     $$('[data-area]').forEach((g) => g.setAttribute('aria-pressed', Number(g.dataset.area) === area));
   }
+
   $('#dama-prev').addEventListener('click', () => showArea(area - 1));
   $('#dama-next').addEventListener('click', () => showArea(area + 1));
 
@@ -338,11 +464,13 @@
     e.currentTarget.setAttribute('aria-pressed', on);
     e.currentTarget.textContent = on ? 'Ver el desorden otra vez' : 'Unificar datos';
   });
+
   $$('.fx-role').forEach((b) => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', open);
     b.querySelector('em').textContent = open ? 'Cerrar −' : 'Ver función +';
   }));
+
   root.addEventListener('pointermove', (e) => {
     const card = e.target.closest('.fx-card');
     if (!card) return;
@@ -351,52 +479,139 @@
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 
-  showStep(0); showArea(0); started = true; schedule(); explain(root);
+  showStep(0);
+  showArea(0);
+  started = true;
+  schedule();
+  explain(root);
 
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('fx-js');
     const reveal = new IntersectionObserver((list) => list.forEach((x) => {
-      if (x.isIntersecting) { x.target.classList.add('is-in'); reveal.unobserve(x.target); }
+      if (x.isIntersecting) {
+        x.target.classList.add('is-in');
+        reveal.unobserve(x.target);
+      }
     }), { threshold: 0.12 });
-    $$('.fx-reveal').forEach((el) => reveal.observe(el));
-    new IntersectionObserver(([x]) => { visible = x.isIntersecting; schedule(); }, { threshold: 0.3 }).observe($('#fx-flow'));
-  } else { visible = true; schedule(); }
 
-  /* Banner isométrico: Fábrica SW -> RPA + IA -> Gobierno de datos */
-  const heroBox = (x, y, a, h, k) => { const b = a / 2; return `<g class="h-box" style="--k:${k}"><path class="h-l" d="M${x - a} ${y}L${x} ${y + b}v${h}L${x - a} ${y + h}Z"/><path class="h-r" d="M${x + a} ${y}L${x} ${y + b}v${h}L${x + a} ${y + h}Z"/><path class="h-t" d="M${x} ${y - b}L${x + a} ${y}L${x} ${y + b}L${x - a} ${y}Z"/></g>`; };
+    $$('.fx-reveal').forEach((el) => reveal.observe(el));
+    new IntersectionObserver(([x]) => {
+      visible = x.isIntersecting;
+      schedule();
+    }, { threshold: 0.3 }).observe($('#fx-flow'));
+  } else {
+    visible = true;
+    schedule();
+  }
+
+  /* BANNER */
+
+  const heroBox = (x, y, a, h, k) => {
+    const b = a / 2;
+    return `<g class="h-box" style="--k:${k}"><path class="h-l" d="M${x - a} ${y}L${x} ${y + b}v${h}L${x - a} ${y + h}Z"/><path class="h-r" d="M${x + a} ${y}L${x} ${y + b}v${h}L${x + a} ${y + h}Z"/><path class="h-t" d="M${x} ${y - b}L${x + a} ${y}L${x} ${y + b}L${x - a} ${y}Z"/></g>`;
+  };
   const plat = (x, y, a, k) => heroBox(x, y, a, 18, k) + `<path class="h-in" d="M${x} ${y - a * .38}L${x + a * .76} ${y}L${x} ${y + a * .38}L${x - a * .76} ${y}Z" style="--k:${k}"/>`;
   const disc = (x, ty, k, i) => `<g class="h-cyl" style="--k:${k}"><path d="M${x - 52} ${ty}v26a52 26 0 0 0 104 0v-26"/><ellipse cx="${x}" cy="${ty}" rx="52" ry="26"/><circle cx="${x - 30}" cy="${ty + 24}" r="2.6" class="h-led"/><circle cx="${x - 19}" cy="${ty + 28}" r="2.6" class="h-led" style="animation-delay:${i * .4}s"/></g>`;
   const slab = (y, k, i) => heroBox(380, y, 66, 22, k) + [0, 1, 2].map((n) => `<circle cx="${330 + n * 14}" cy="${y + (330 + n * 14 - 314) / 2 + 11}" r="2.5" class="h-led" style="animation-delay:${(i + n) * .3}s"/>`).join('');
   const route = (d) => `<path d="${d}" class="h-route"/>` + [0, 1].map((n) => `<circle r="4.5" class="h-bit"><animateMotion dur="2.6s" begin="${-n * 1.3}s" repeatCount="indefinite" path="${d}"/></circle>`).join('');
   const sat = (rx, ry, dur, k, begin) => `<circle r="5.5" class="h-sat" style="--k:${k}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="M${380 - rx} 330a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0"/></circle>`;
   const stars = Array.from({ length: 22 }, (_, i) => `<circle class="h-p" cx="${(i * 97 + 30) % 720 + 20}" cy="${(i * 53 + 20) % 380 + 14}" r="${1.3 + (i % 3) * .8}" style="fill:var(--c${(i % 5) + 1});animation-delay:${i * .3}s"/>`).join('');
+
   $('#fx-hero-art').innerHTML = `<svg viewBox="0 0 760 520">
     <defs>
-      <radialGradient id="h-floor"><stop offset="0" style="stop-color:var(--c5);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--c5);stop-opacity:0"/></radialGradient>
-      <linearGradient id="h-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--c2);stop-opacity:.04"/></linearGradient>
+      <radialGradient id="h-floor">
+        <stop offset="0" style="stop-color:var(--c5);stop-opacity:.5"/>
+        <stop offset="1" style="stop-color:var(--c5);stop-opacity:0"/>
+      </radialGradient>
+      <linearGradient id="h-cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--c2);stop-opacity:.6"/>
+        <stop offset="1" style="stop-color:var(--c2);stop-opacity:.04"/>
+      </linearGradient>
     </defs>
     <ellipse cx="380" cy="400" rx="380" ry="120" fill="url(#h-floor)"/>
-    <ellipse cx="380" cy="330" rx="360" ry="130" class="h-orbit"/><ellipse cx="380" cy="330" rx="275" ry="98" class="h-orbit h-orbit2"/>${stars}
+    <ellipse cx="380" cy="330" rx="360" ry="130" class="h-orbit"/>
+    <ellipse cx="380" cy="330" rx="275" ry="98" class="h-orbit h-orbit2"/>
+    ${stars}
     <path d="M250 140Q300 96 342 142M510 126Q462 92 418 142" class="h-link"/>
-    <g>${plat(380, 330, 130, 'var(--c5)')}${slab(300, 'var(--c5)', 0)}${slab(274, 'var(--c1)', 1)}${slab(248, 'var(--c2)', 2)}${slab(222, 'var(--c5)', 3)}
+    <g>
+      ${plat(380, 330, 130, 'var(--c5)')}
+      ${slab(300, 'var(--c5)', 0)}
+      ${slab(274, 'var(--c1)', 1)}
+      ${slab(248, 'var(--c2)', 2)}
+      ${slab(222, 'var(--c5)', 3)}
       <path d="M346 186H414L446 222H314Z" fill="url(#h-cone)"/>
-      <g transform="translate(380 150)"><g class="h-float"><ellipse rx="66" ry="20" transform="rotate(-18)" class="h-ring"/><ellipse rx="66" ry="20" transform="rotate(18)" class="h-ring h-ring2"/>
-        <path d="${hexP(40)}" class="h-hex" style="--k:var(--c2)"/><path d="${hexP(29)}" class="h-hex-in m-spin"/><text y="8" class="h-code h-big">IA</text></g></g></g>
-    <g>${plat(130, 370, 105, 'var(--c1)')}${heroBox(155, 306, 30, 52, 'var(--c5)')}${heroBox(100, 338, 30, 34, 'var(--c2)')}${heroBox(135, 372, 30, 20, 'var(--c3)')}
-      <g transform="translate(130 262)"><g class="h-float"><rect x="-44" y="-20" width="88" height="40" rx="11" class="h-holo" style="--k:var(--c1)"/><text y="7" class="h-code">&lt;/&gt;</text></g></g></g>
-    <g>${plat(630, 370, 105, 'var(--c4)')}${disc(630, 336, 'var(--c4)', 0)}${disc(630, 306, 'var(--c1)', 1)}${disc(630, 276, 'var(--c5)', 2)}
-      <g transform="translate(630 205)"><g class="h-float"><ellipse rx="52" ry="17" class="h-ring" style="--k:var(--c4)"/><path class="h-shield" transform="translate(-30 -30) scale(.95)" d="M32 6L10 14v17c0 14 10 23 22 28 12-5 22-14 22-28V14zM21 32l8 8 15-16"/></g></g></g>
-    <g transform="translate(205 140) rotate(-7)"><g class="h-float h-slow"><rect x="-44" y="-56" width="88" height="112" rx="10" class="h-card" style="--k:var(--c1)"/><text y="-37" class="h-tiny">FACTURA</text>
-      ${[-20, -6, 8].map((y, i) => `<rect x="-30" y="${y}" width="${i % 2 ? 40 : 60}" height="5" rx="2.5" class="h-line"/>`).join('')}<text y="40" class="h-tiny h-strong">$11,600</text><rect x="-44" y="-56" width="88" height="3" class="h-scan"/></g></g>
-    <g transform="translate(555 128) rotate(6)"><g class="h-float"><rect x="-52" y="-44" width="104" height="88" rx="10" class="h-card" style="--k:var(--c4)"/><text y="-26" class="h-tiny">BI EN VIVO</text>
-      ${[22, 40, 30, 54].map((v, i) => `<rect x="${-34 + i * 19}" y="${30 - v}" width="13" height="${v}" rx="3" class="h-bar" style="--k:var(--c${[1, 2, 3, 5][i]});animation-delay:${-i * .5}s"/>`).join('')}</g></g>
-    ${route('M185 420Q270 480 345 410')}${route('M415 410Q490 480 575 420')}
-    ${sat(360, 130, 14, 'var(--c1)', 0)}${sat(275, 98, 10, 'var(--c2)', -3)}${sat(360, 130, 14, 'var(--c3)', -7)}
-    <text x="130" y="506" class="h-lab">FÁBRICA SW</text><text x="380" y="506" class="h-lab">RPA + IA</text><text x="630" y="506" class="h-lab">DATA GOVERNANCE</text></svg>`;
+      <g transform="translate(380 150)">
+        <g class="h-float">
+          <ellipse rx="66" ry="20" transform="rotate(-18)" class="h-ring"/>
+          <ellipse rx="66" ry="20" transform="rotate(18)" class="h-ring h-ring2"/>
+          <path d="${hexP(40)}" class="h-hex" style="--k:var(--c2)"/>
+          <path d="${hexP(29)}" class="h-hex-in m-spin"/>
+          <text y="8" class="h-code h-big">IA</text>
+        </g>
+      </g>
+    </g>
+    <g>
+      ${plat(130, 370, 105, 'var(--c1)')}
+      ${heroBox(155, 306, 30, 52, 'var(--c5)')}
+      ${heroBox(100, 338, 30, 34, 'var(--c2)')}
+      ${heroBox(135, 372, 30, 20, 'var(--c3)')}
+      <g transform="translate(130 262)">
+        <g class="h-float">
+          <rect x="-44" y="-20" width="88" height="40" rx="11" class="h-holo" style="--k:var(--c1)"/>
+          <text y="7" class="h-code"></></text>
+        </g>
+      </g>
+    </g>
+    <g>
+      ${plat(630, 370, 105, 'var(--c4)')}
+      ${disc(630, 336, 'var(--c4)', 0)}
+      ${disc(630, 306, 'var(--c1)', 1)}
+      ${disc(630, 276, 'var(--c5)', 2)}
+      <g transform="translate(630 205)">
+        <g class="h-float">
+          <ellipse rx="52" ry="17" class="h-ring" style="--k:var(--c4)"/>
+          <path class="h-shield" transform="translate(-30 -30) scale(.95)" d="M32 6L10 14v17c0 14 10 23 22 28 12-5 22-14 22-28V14zM21 32l8 8 15-16"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(205 140) rotate(-7)">
+      <g class="h-float h-slow">
+        <rect x="-44" y="-56" width="88" height="112" rx="10" class="h-card" style="--k:var(--c1)"/>
+        <text y="-37" class="h-tiny">FACTURA</text>
+        ${[-20, -6, 8].map((y, i) => `<rect x="-30" y="${y}" width="${i % 2 ? 40 : 60}" height="5" rx="2.5" class="h-line"/>`).join('')}
+        <text y="40" class="h-tiny h-strong">$11,600</text>
+        <rect x="-44" y="-56" width="88" height="3" class="h-scan"/>
+      </g>
+    </g>
+    <g transform="translate(555 128) rotate(6)">
+      <g class="h-float">
+        <rect x="-52" y="-44" width="104" height="88" rx="10" class="h-card" style="--k:var(--c4)"/>
+        <text y="-26" class="h-tiny">BI EN VIVO</text>
+        ${[22, 40, 30, 54].map((v, i) => `<rect x="${-34 + i * 19}" y="${30 - v}" width="13" height="${v}" rx="3" class="h-bar" style="--k:var(--c${[1, 2, 3, 5][i]});animation-delay:${-i * .5}s"/>`).join('')}
+      </g>
+    </g>
+    ${route('M185 420Q270 480 345 410')}
+    ${route('M415 410Q490 480 575 420')}
+    ${sat(360, 130, 14, 'var(--c1)', 0)}
+    ${sat(275, 98, 10, 'var(--c2)', -3)}
+    ${sat(360, 130, 14, 'var(--c3)', -7)}
+    <text x="130" y="506" class="h-lab">FÁBRICA SW</text>
+    <text x="380" y="506" class="h-lab">RPA + IA</text>
+    <text x="630" y="506" class="h-lab">DATA GOVERNANCE</text>
+  </svg>`;
+
   if (calm) $('#fx-hero-art svg').pauseAnimations();
+
   const heroEl = $('.fx-hero'), heroArt = $('#fx-hero-art');
   if (!calm) {
-    heroEl.addEventListener('pointermove', (e) => { const r = heroEl.getBoundingClientRect(); heroArt.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); heroArt.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-    heroEl.addEventListener('pointerleave', () => { heroArt.style.setProperty('--px', 0); heroArt.style.setProperty('--py', 0); });
+    heroEl.addEventListener('pointermove', (e) => {
+      const r = heroEl.getBoundingClientRect();
+      heroArt.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      heroArt.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    heroEl.addEventListener('pointerleave', () => {
+      heroArt.style.setProperty('--px', 0);
+      heroArt.style.setProperty('--py', 0);
+    });
   }
 })();
