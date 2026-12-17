@@ -35,6 +35,16 @@
   const scene = document.querySelector(".infra-scene");
   const objects = [...document.querySelectorAll("[data-infra-node]")];
   const infraHud = document.querySelector("#infra-hud");
+  const infraHudBackdrop = document.querySelector("#infra-hud-backdrop");
+  let hudClosedAt = 0;
+  const syncHudMount = () => {
+    if (!infraHud || !infraHudBackdrop) return;
+    if (infraHudBackdrop.parentElement !== document.body) document.body.append(infraHudBackdrop);
+    if (infraHud.parentElement !== document.body) document.body.append(infraHud);
+    infraHud.classList.add("is-body-modal");
+    infraHudBackdrop.classList.add("is-body-modal");
+  };
+  syncHudMount();
   const infraHudTitle = document.querySelector("#infra-hud-title");
   const infraHudSpecs = document.querySelector(".infra-hud-specs");
   const infraHudCta = document.querySelector(".infra-hud-cta");
@@ -116,7 +126,9 @@
   /* Cierra el panel de detalles y restaura el diagrama centrado */
   const closeInfraHud = () => {
     infraHudLocked = false;
+    hudClosedAt = Date.now();
     if (infraHud) infraHud.hidden = true;
+    if (infraHudBackdrop) infraHudBackdrop.hidden = true;
     objects.forEach((item) => {
       item.classList.remove("is-selected");
       item.setAttribute("aria-pressed", "false");
@@ -144,10 +156,16 @@
     }));
     infraHudCta.href = service.href;
     infraHud.hidden = false;
+    if (infraHudBackdrop && infraHudLocked) infraHudBackdrop.hidden = false;
   };
 
   /* Abre y fija el nodo seleccionado hasta que se pulse fuera del panel */
   const toggleObject = (object) => {
+    if (Date.now() - hudClosedAt < 260) return;
+    if (infraHudLocked) {
+      closeInfraHud();
+      return;
+    }
     const nodeType = object.dataset.infraNode;
     const relatedObjects = objects.filter((item) => item.dataset.infraNode === nodeType);
     infraHudLocked = true;
@@ -166,16 +184,10 @@
       scene.classList.add("has-hud");
     }
 
+    syncHudMount();
     renderInfraHud(object);
-
-    const isTouchOrCompact = window.matchMedia("(max-width: 1100px)").matches || window.matchMedia("(pointer: coarse)").matches;
-    if (isTouchOrCompact && infraHud) {
-      window.requestAnimationFrame(() => {
-        infraHud.scrollIntoView({
-          behavior: motionPreference.matches ? "auto" : "smooth",
-          block: "nearest"
-        });
-      });
+    if (scene && !motionPreference.matches) {
+      scene.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
@@ -207,11 +219,17 @@
   });
 
   document.querySelector(".infra-hud-close")?.addEventListener("click", closeInfraHud);
+  const handleBackdropClose = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeInfraHud();
+  };
+  infraHudBackdrop?.addEventListener("pointerdown", handleBackdropClose);
+  infraHudBackdrop?.addEventListener("click", handleBackdropClose);
   document.addEventListener("pointerdown", (event) => {
     if (!infraHudLocked || !infraHud || infraHud.hidden) return;
     const target = event.target;
-    const clickedNode = target instanceof Element && target.closest("[data-infra-node]");
-    if (infraHud.contains(target) || clickedNode) return;
+    if (infraHud.contains(target)) return;
     closeInfraHud();
   });
   document.addEventListener("keydown", (event) => {
@@ -419,10 +437,10 @@
       prevTab.classList.remove("is-active", "is-materializing");
       prevTab.classList.add("is-dissolving");
       const caseColors = tab.dataset.case === "data"
-        ? ["#ffb347", "#ffd166", "#4ccbee", "#a78bfa", "#ff9f1c"]
+        ? ["#ffb347", "#ffd166", "#ff9f1c", "#f59e0b", "#ea580c"]
         : tab.dataset.case === "continuity"
-        ? ["#a282ff", "#8b3fd6", "#4ccbee", "#c4b5fd", "#67b2ff"]
-        : ["#2ee59d", "#4ccbee", "#67b2ff", "#a78bfa", "#38bdf8"];
+        ? ["#4ccbee", "#38bdf8", "#0284c7", "#a282ff", "#67b2ff"]
+        : ["#2ee59d", "#10b981", "#34d399", "#6ee7b7", "#059669"];
       spawnThanosTransfer(prevTab.parentElement, prevTab, tab, caseColors);
       window.setTimeout(() => prevTab.classList.remove("is-dissolving"), 720);
       tab.classList.remove("is-dissolving");
@@ -435,10 +453,16 @@
       item.setAttribute("aria-selected", String(isActive));
       item.tabIndex = isActive ? 0 : -1;
     });
+    const prevIdx = prevTab ? caseTabs.indexOf(prevTab) : -1;
+    const nextIdx = caseTabs.indexOf(tab);
+    const slideClass = (prevIdx !== -1 && nextIdx !== prevIdx)
+      ? (nextIdx > prevIdx ? "slide-from-right" : "slide-from-left")
+      : "is-switching";
+
     usecasePanel.setAttribute("aria-labelledby", tab.id);
-    usecasePanel.classList.remove("is-switching");
+    usecasePanel.classList.remove("is-switching", "slide-from-right", "slide-from-left");
     void usecasePanel.offsetWidth;
-    usecasePanel.classList.add("is-switching");
+    usecasePanel.classList.add(slideClass);
     usecaseIcon.textContent = selectedCase.icon;
     if (usecaseKicker && selectedCase.kicker) usecaseKicker.textContent = selectedCase.kicker;
     usecaseTitle.textContent = selectedCase.title;
@@ -457,17 +481,6 @@
     if (usecaseVisualLabel) usecaseVisualLabel.textContent = selectedCase.label;
     syncUseCaseMedia(selectedCase);
 
-    if (fromUser) {
-      const isTouchOrCompact = window.matchMedia("(max-width: 960px)").matches || window.matchMedia("(pointer: coarse)").matches;
-      if (isTouchOrCompact) {
-        window.requestAnimationFrame(() => {
-          usecasePanel.scrollIntoView({
-            behavior: motionPreference.matches ? "auto" : "smooth",
-            block: "nearest"
-          });
-        });
-      }
-    }
   };
 
   caseTabs.forEach((tab, index) => {
@@ -587,7 +600,7 @@
   const pillarButtons = [...document.querySelectorAll("[data-statement-pillar]")];
   const pillarDetail = document.querySelector("#statement-pillar-detail");
   const statementVisualBox = document.querySelector(".statement-visual");
-  const statementImg = document.querySelector(".statement-image");
+  const statementImages = [...document.querySelectorAll("[data-pillar-img]")];
   const badgeKicker = document.querySelector("#statement-badge-kicker");
   const badgeTitle = document.querySelector("#statement-badge-title");
 
@@ -618,28 +631,21 @@
         const floatBadge = document.querySelector("#statement-float-badge");
         pillarDetail.classList.remove("is-switching");
         floatBadge?.classList.remove("is-switching");
-        statementImg?.classList.remove("is-switching");
         void pillarDetail.offsetWidth;
 
         pillarDetail.innerHTML = info.detail;
         pillarDetail.classList.add("is-switching");
         if (statementVisualBox) statementVisualBox.dataset.pillar = key;
-        if (statementImg && info.image) {
-          statementImg.src = info.image;
-          statementImg.alt = info.alt;
-          statementImg.classList.add("is-switching");
+        if (statementImages.length) {
+          statementImages.forEach((img) => {
+            const active = img.dataset.pillarImg === key;
+            img.classList.toggle("is-active", active);
+          });
         }
         if (badgeKicker) badgeKicker.textContent = info.kicker;
         if (badgeTitle) badgeTitle.innerHTML = info.title;
         floatBadge?.classList.add("is-switching");
 
-        const isTouchOrMobile = window.matchMedia("(max-width: 960px)").matches || window.matchMedia("(pointer: coarse)").matches;
-        if (isTouchOrMobile) {
-          pillarDetail.scrollIntoView({
-            behavior: motionPreference.matches ? "auto" : "smooth",
-            block: "nearest"
-          });
-        }
       });
     });
   }

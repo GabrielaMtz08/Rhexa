@@ -3191,3 +3191,532 @@ body[data-page="inicio"] .service-track-group span::after {
 :root[data-theme="light"] .usecase-tab.is-dissolving {
   animation: pill-glow-out-light 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+
+/* ==========================================================================
+   AJUSTE PILARES: IMAGEN MÁS GRANDE, ENCAJE COMPLETO 16:9 Y CROSSFADE SUAVE
+   ========================================================================== */
+.operation-statement {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(64px, 7vw, 104px) max(4%, calc((100% - 1320px) / 2));
+}
+
+.statement-visual {
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  justify-self: end;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 28%, var(--border-bright));
+  background: #0b0e1d;
+  overflow: hidden;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, .42);
+}
+
+.statement-frame {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b0e1d;
+  z-index: 1;
+}
+
+.statement-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  filter: none;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 560ms cubic-bezier(.22, 1, .36, 1), transform 760ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.statement-image.is-active {
+  opacity: 1;
+  transform: scale(1.015);
+  z-index: 2;
+}
+
+.statement-image.is-switching {
+  animation: none;
+}
+
+.statement-visual:hover .statement-image.is-active {
+  transform: scale(1.045);
+}
+
+:root[data-theme="light"] .statement-visual {
+  background: #0e1326;
+  border-color: rgba(15, 23, 42, .12);
+  box-shadow: 0 20px 46px rgba(15, 23, 42, .16);
+}
+
+@media (max-width: 960px) {
+  .operation-statement {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 44px 5%;
+  }
+  .statement-visual {
+    justify-self: center;
+    max-width: 100%;
+    aspect-ratio: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .statement-frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--cyan) 28%, var(--border-bright));
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement-image {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   TRANSICIÓN HORIZONTAL DIRECCIONAL EN IMPACTO POR INDUSTRIA
+   ========================================================================== */
+.usecase-panel {
+  overflow: hidden;
+}
+
+.usecase-content.slide-from-right {
+  animation: uc-slide-right 820ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.usecase-content.slide-from-left {
+  animation: uc-slide-left 820ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes uc-slide-right {
+  0% {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes uc-slide-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Colores exactos por sector durante toda la transición (sin destello azul en Salud u Hotelería) */
+.usecase-tab[data-case="apps"] {
+  --uc-rgb: 46, 229, 157;
+  --uc-rgb-2: 16, 185, 129;
+  --uc-border-active: #2ee59d;
+  --uc-bg-idle: rgba(16, 20, 38, 0.72);
+  --uc-border-idle: rgba(162, 130, 255, 0.24);
+  --uc-bg-active: linear-gradient(120deg, rgba(46, 229, 157, 0.18), rgba(16, 185, 129, 0.12));
+}
+.usecase-tab[data-case="data"] {
+  --uc-rgb: 255, 179, 71;
+  --uc-rgb-2: 245, 158, 11;
+  --uc-border-active: #ffb347;
+  --uc-bg-idle: rgba(16, 20, 38, 0.72);
+  --uc-border-idle: rgba(162, 130, 255, 0.24);
+  --uc-bg-active: linear-gradient(120deg, rgba(255, 179, 71, 0.2), rgba(245, 158, 11, 0.12));
+}
+.usecase-tab[data-case="continuity"] {
+  --uc-rgb: 76, 203, 238;
+  --uc-rgb-2: 139, 63, 214;
+  --uc-border-active: #4ccbee;
+  --uc-bg-idle: rgba(16, 20, 38, 0.72);
+  --uc-border-idle: rgba(162, 130, 255, 0.24);
+  --uc-bg-active: linear-gradient(120deg, rgba(76, 203, 238, 0.2), rgba(139, 63, 214, 0.14));
+}
+
+:root[data-theme="light"] .usecase-tab[data-case="apps"] {
+  --uc-rgb: 5, 150, 105;
+  --uc-rgb-2: 16, 185, 129;
+  --uc-border-active: #059669;
+  --uc-bg-idle: #ffffff;
+  --uc-border-idle: rgba(15, 23, 42, 0.14);
+  --uc-bg-active: linear-gradient(120deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.12));
+}
+:root[data-theme="light"] .usecase-tab[data-case="data"] {
+  --uc-rgb: 217, 119, 6;
+  --uc-rgb-2: 245, 158, 11;
+  --uc-border-active: #d97706;
+  --uc-bg-idle: #ffffff;
+  --uc-border-idle: rgba(15, 23, 42, 0.14);
+  --uc-bg-active: linear-gradient(120deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
+}
+:root[data-theme="light"] .usecase-tab[data-case="continuity"] {
+  --uc-rgb: 2, 132, 199;
+  --uc-rgb-2: 124, 58, 237;
+  --uc-border-active: #0284c7;
+  --uc-bg-idle: #ffffff;
+  --uc-border-idle: rgba(15, 23, 42, 0.14);
+  --uc-bg-active: linear-gradient(120deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.12));
+}
+
+@keyframes uc-tab-glow-in {
+  0% {
+    box-shadow: 0 0 0 rgba(var(--uc-rgb), 0), 0 0 0 0 rgba(var(--uc-rgb), 0);
+    border-color: var(--uc-border-idle);
+    background: var(--uc-bg-idle);
+  }
+  45% {
+    box-shadow: 0 0 26px rgba(var(--uc-rgb), 0.34), 0 0 0 4px rgba(var(--uc-rgb), 0.16);
+    border-color: var(--uc-border-active);
+    background: linear-gradient(120deg, rgba(var(--uc-rgb), 0.24), rgba(var(--uc-rgb-2), 0.18));
+  }
+  100% {
+    box-shadow: 0 8px 24px rgba(var(--uc-rgb), 0.2), 0 0 0 0 rgba(var(--uc-rgb), 0);
+    border-color: var(--uc-border-active);
+    background: var(--uc-bg-active);
+  }
+}
+
+@keyframes uc-tab-glow-out {
+  0% {
+    box-shadow: 0 8px 22px rgba(var(--uc-rgb), 0.22), 0 0 0 2px rgba(var(--uc-rgb), 0.12);
+    border-color: var(--uc-border-active);
+    background: var(--uc-bg-active);
+  }
+  45% {
+    box-shadow: 0 0 14px rgba(var(--uc-rgb), 0.12), 0 0 0 1px rgba(var(--uc-rgb), 0.05);
+    border-color: rgba(var(--uc-rgb), 0.4);
+    background: var(--uc-bg-idle);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(var(--uc-rgb), 0), 0 0 0 0 rgba(var(--uc-rgb), 0);
+    border-color: var(--uc-border-idle);
+    background: var(--uc-bg-idle);
+  }
+}
+
+.usecase-tab.is-materializing,
+:root[data-theme="light"] .usecase-tab.is-materializing {
+  animation: uc-tab-glow-in 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.usecase-tab.is-dissolving,
+:root[data-theme="light"] .usecase-tab.is-dissolving {
+  animation: uc-tab-glow-out 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usecase-content.slide-from-right,
+  .usecase-content.slide-from-left {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   FIX MÓVIL: SIN BORDES NEGROS EN PILARES Y DESLIZAMIENTO FLUIDO GPU
+   ========================================================================== */
+.usecase-content {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.usecase-content.slide-from-right {
+  animation: uc-slide-right-gpu 760ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.usecase-content.slide-from-left {
+  animation: uc-slide-left-gpu 760ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes uc-slide-right-gpu {
+  0% {
+    opacity: 0;
+    transform: translate3d(100px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uc-slide-left-gpu {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 960px) {
+  .statement-visual,
+  :root[data-theme="light"] .statement-visual {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+  .statement-frame,
+  :root[data-theme="light"] .statement-frame {
+    position: relative;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, .08);
+    overflow: hidden;
+    background: #0b0e1d;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, .12);
+  }
+  .statement-float-badge {
+    position: static;
+    margin-top: 10px;
+  }
+  .usecase-panel {
+    overflow: hidden;
+  }
+  .usecase-content.slide-from-right {
+    animation-duration: 680ms;
+  }
+  .usecase-content.slide-from-left {
+    animation-duration: 680ms;
+  }
+  @keyframes uc-slide-right-gpu {
+    0% {
+      opacity: 0;
+      transform: translate3d(56px, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes uc-slide-left-gpu {
+    0% {
+      opacity: 0;
+      transform: translate3d(-56px, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+
+/* ==========================================================================
+   AJUSTE FAQ: TIPOGRAFÍA MÁS GRANDE Y LEGIBLE EN ESCRITORIO Y MÓVIL
+   ========================================================================== */
+.faq-item .faq-trigger {
+  font-size: 18px;
+  min-height: 72px;
+  line-height: 1.38;
+}
+
+.faq-item p {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .faq-item .faq-trigger {
+    font-size: 15.5px;
+    min-height: 60px;
+    padding: 14px 0;
+    line-height: 1.4;
+  }
+  .faq-item p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin: 0 0 18px 0;
+  }
+}
+
+
+/* Orden móvil en Pilares: encabezado -> botones -> texto de detalle -> imagen con etiqueta */
+@media (max-width: 960px) {
+  .statement-copy {
+    display: contents;
+  }
+  .statement-copy > .eyebrow,
+  .statement-copy > h2,
+  .statement-copy > p {
+    order: 1;
+  }
+  .statement-pills {
+    order: 2;
+  }
+  .statement-pillar-detail {
+    order: 3;
+    margin-top: 0;
+  }
+  .statement-visual {
+    order: 4;
+    margin-top: 6px;
+  }
+}
+
+/* ==========================================================================
+   PANEL DE DETALLES DEL DIAGRAMA: CENTRADO GLOBAL Y MAYOR ZOOM EN LAPTOP/PC
+   ========================================================================== */
+.infra-hud-backdrop,
+.infra-hud-backdrop.is-body-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 990 !important;
+  background: rgba(8, 10, 20, .44);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: pointer;
+  animation: hud-backdrop-in .22s ease both;
+}
+
+:root[data-theme="light"] .infra-hud-backdrop,
+:root[data-theme="light"] .infra-hud-backdrop.is-body-modal {
+  background: rgba(15, 23, 42, .22);
+}
+
+.infra-scene .arch-cloud-tree {
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+  will-change: transform;
+}
+
+.infra-scene .arch-cloud-tree .arch-node,
+.infra-scene .arch-cloud-tree .arch-col-node,
+.infra-scene .arch-cloud-tree .arch-cloud-hub,
+.infra-scene .arch-curves {
+  transition: opacity .35s ease, filter .35s ease;
+}
+
+/* Zoom pronunciado hacia el nodo seleccionado (solo PC / laptop) */
+@media (min-width: 1101px) {
+  .infra-scene.has-hud[data-active-node="cloud"] .arch-cloud-tree {
+    transform-origin: 50% 24% !important;
+    transform: scale(1.38) !important;
+  }
+  .infra-scene.has-hud[data-active-node="compute"] .arch-cloud-tree {
+    transform-origin: 18% 72% !important;
+    transform: scale(1.38) !important;
+  }
+  .infra-scene.has-hud[data-active-node="storage"] .arch-cloud-tree {
+    transform-origin: 50% 72% !important;
+    transform: scale(1.38) !important;
+  }
+  .infra-scene.has-hud[data-active-node="network"] .arch-cloud-tree {
+    transform-origin: 82% 72% !important;
+    transform: scale(1.38) !important;
+  }
+}
+
+/* En móvil: cero zoom */
+@media (max-width: 1100px) {
+  .infra-scene.has-hud .arch-cloud-tree,
+  .infra-scene.has-hud[data-active-node] .arch-cloud-tree {
+    transform: none !important;
+  }
+}
+
+/* Fondo suavemente desvanecido manteniendo visibles los nodos */
+.infra-scene.has-hud .arch-curves {
+  opacity: .44 !important;
+}
+.infra-scene.has-hud .arch-cloud-tree .arch-node:not(.is-selected),
+.infra-scene.has-hud .arch-cloud-tree .arch-col-node:not(.is-selected),
+.infra-scene.has-hud .arch-cloud-tree .arch-cloud-hub:not(.is-selected) {
+  opacity: .45 !important;
+  filter: blur(0.8px) !important;
+}
+.infra-scene.has-hud .arch-cloud-tree .arch-node.is-selected,
+.infra-scene.has-hud .arch-cloud-tree .arch-col-node.is-selected,
+.infra-scene.has-hud .arch-cloud-tree .arch-cloud-hub.is-selected {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Tarjeta siempre centrada en pantalla (PC y móvil), sin scrollbars y sin cortarse */
+.infra-hud,
+.infra-hud.is-body-modal {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(440px, calc(100vw - 28px)) !important;
+  max-width: calc(100vw - 28px) !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  z-index: 1000 !important;
+  margin: 0 !important;
+  padding: 24px 24px 22px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, .48);
+  animation: hud-pop-center .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+:root[data-theme="light"] .infra-hud,
+:root[data-theme="light"] .infra-hud.is-body-modal {
+  box-shadow: 0 26px 60px rgba(15, 23, 42, .22);
+}
+
+.infra-hud-specs {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .infra-hud,
+  .infra-hud.is-body-modal {
+    width: min(92vw, 376px) !important;
+    padding: 22px 20px 20px !important;
+  }
+}
+
+@keyframes hud-pop-center {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes hud-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
