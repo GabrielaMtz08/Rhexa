@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#090a12">
   <meta name="description" content="Casos de éxito en Salud y Hotelería y constructor de diagnóstico o prueba de concepto (PoC). Rhexa Technology.">
   <link rel="icon" type="image/png" href="assets/logo_n.png">
-  <title>Casos de Éxito &amp; Diagnóstico — Rhexa Technology</title>
+  <title>Rhexa Technology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/subpages.css?v=2">
-  <link rel="stylesheet" href="css/casos-y-diagnostico.css?v=2">
+  <link rel="stylesheet" href="css/casos-y-diagnostico.css?v=10">
   <script src="js/sidebar.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/visuals.js" defer></script>
@@ -32,8 +32,8 @@
           <h1>Resultados medibles en<br><span>industrias reales.</span></h1>
           <p class="subhero-desc">Impacto comprobado en Salud y Hotelería combinando analítica avanzada, IA predictiva y gobierno de datos, más un constructor rápido para agendar tu diagnóstico.</p>
           <div class="sub-actions" style="margin-top: 24px;">
-            <a class="button button-primary" href="#diagnostico">Configurar PoC <span>↓</span></a>
-            <a class="button button-quiet" href="fabrica-ia-datos.html">Ver metodología DAMA <span>→</span></a>
+            <a class="button button-primary" href="#diagnostico">Configurar PoC</a>
+            <a class="button button-quiet" href="fabrica-ia-datos.html">Ver metodología DAMA</a>
           </div>
         </div>
 
@@ -311,7 +311,7 @@
               <span class="eyebrow"><span class="eyebrow-line"></span> IMPACTO REAL MULTINDUSTRIA</span>
               <h2>Casos implementados: Reto → Solución IA → Impacto</h2>
             </div>
-            <p>Mueve la palanca de la consola para alternar entre los casos del <strong>Sector Hotelero</strong> y el <strong>Sector Salud</strong>.</p>
+            <p>Mueve la palanca para cambiar de sector y toca la imagen de cada tarjeta para girarla y ver el caso completo.</p>
           </div>
 
           <div class="cases-machine" id="cases-machine" data-sector-mode="hoteleria">
@@ -377,57 +377,74 @@
             <p>Elige tu línea de solución, sector y objetivo para generar un alcance base listo para revisar con nuestro equipo.</p>
           </div>
 
-          <div class="poc-layout">
-            <div class="rx-card">
-              <div class="poc-group">
-                <span class="poc-group-label">1. Línea de solución</span>
+          <div class="poc-console" id="poc-console">
+            <div class="poc-controls">
+              <div class="poc-step">
+                <span class="poc-step-num">1</span>
+                <span class="poc-group-label">Línea de solución</span>
                 <div class="poc-options" data-poc-group="linea">
-                  <button class="poc-opt is-active" type="button" data-value="fabrica">Fábrica SW &amp; IA</button>
-                  <button class="poc-opt" type="button" data-value="rpa">RPA + Gobierno DAMA</button>
-                  <button class="poc-opt" type="button" data-value="cloud">Rhexa Cloud</button>
-                  <button class="poc-opt" type="button" data-value="integral">Solución Integral</button>
+                  <button class="poc-opt is-active" type="button" data-value="fabrica" aria-pressed="true">Fábrica SW &amp; IA</button>
+                  <button class="poc-opt" type="button" data-value="rpa" aria-pressed="false">RPA + Gobierno DAMA</button>
+                  <button class="poc-opt" type="button" data-value="cloud" aria-pressed="false">Rhexa Cloud</button>
+                  <button class="poc-opt" type="button" data-value="integral" aria-pressed="false">Solución Integral</button>
                 </div>
               </div>
-
-              <div class="poc-group">
-                <span class="poc-group-label">2. Sector principal</span>
+              <div class="poc-step">
+                <span class="poc-step-num">2</span>
+                <span class="poc-group-label">Sector principal</span>
                 <div class="poc-options" data-poc-group="sector">
-                  <button class="poc-opt is-active" type="button" data-value="Salud">Salud</button>
-                  <button class="poc-opt" type="button" data-value="Hotelería">Hotelería</button>
-                  <button class="poc-opt" type="button" data-value="Fintech">Fintech</button>
-                  <button class="poc-opt" type="button" data-value="Logística">Logística</button>
-                  <button class="poc-opt" type="button" data-value="Corporativo">Otro corporativo</button>
+                  <button class="poc-opt is-active" type="button" data-value="Salud" aria-pressed="true">Salud</button>
+                  <button class="poc-opt" type="button" data-value="Hotelería" aria-pressed="false">Hotelería</button>
+                  <button class="poc-opt" type="button" data-value="Fintech" aria-pressed="false">Fintech</button>
+                  <button class="poc-opt" type="button" data-value="Logística" aria-pressed="false">Logística</button>
+                  <button class="poc-opt" type="button" data-value="Corporativo" aria-pressed="false">Otro corporativo</button>
                 </div>
               </div>
-
-              <div class="poc-group" style="margin-bottom: 0;">
-                <span class="poc-group-label">3. Prioridad inmediata</span>
+              <div class="poc-step">
+                <span class="poc-step-num">3</span>
+                <span class="poc-group-label">Prioridad inmediata</span>
                 <div class="poc-options" data-poc-group="prioridad">
-                  <button class="poc-opt is-active" type="button" data-value="Automatizar captura y flujos (RPA)">Automatizar captura (RPA)</button>
-                  <button class="poc-opt" type="button" data-value="Unificar y gobernar datos (DAMA)">Gobernar datos (DAMA)</button>
-                  <button class="poc-opt" type="button" data-value="Desplegar IA predictiva / ROI">IA predictiva &amp; ROI</button>
-                  <button class="poc-opt" type="button" data-value="Migrar a Nube privada / híbrida">Migrar a Cloud</button>
+                  <button class="poc-opt is-active" type="button" data-value="Automatizar captura y flujos (RPA)" aria-pressed="true">Automatizar captura (RPA)</button>
+                  <button class="poc-opt" type="button" data-value="Unificar y gobernar datos (DAMA)" aria-pressed="false">Gobernar datos (DAMA)</button>
+                  <button class="poc-opt" type="button" data-value="Desplegar IA predictiva / ROI" aria-pressed="false">IA predictiva &amp; ROI</button>
+                  <button class="poc-opt" type="button" data-value="Migrar a Nube privada / híbrida" aria-pressed="false">Migrar a Cloud</button>
                 </div>
               </div>
             </div>
 
-            <aside class="rx-card poc-summary" aria-live="polite">
-              <div class="rx-card-top"><span class="rx-badge">RESUMEN DE DIAGNÓSTICO</span></div>
-              <h3 id="poc-title">PoC: Fábrica SW &amp; IA para Salud</h3>
-              <p id="poc-desc">Diseño modular con enfoque en retorno de inversión, integración de datos y prototipo funcional validado.</p>
-              <ul class="rx-list" id="poc-bullets"></ul>
-              <div class="sub-actions" style="margin-top: 8px;">
-                <a class="button button-primary" id="poc-mailto" href="mailto:francisco.lucio@netalive.net">Solicitar sesión de diagnóstico <span>↗</span></a>
+            <aside class="poc-holo" aria-live="polite">
+              <div class="poc-hud">
+                <span class="poc-led" aria-hidden="true"></span>
+                <span>Simulación PoC en vivo</span>
+                <code id="poc-code">POC-FAB-SAL-RPA</code>
+              </div>
+              <svg class="poc-map" viewBox="0 -14 400 334" role="group" aria-label="Mapa de líneas de solución. Selecciona un nodo para elegirla.">
+                <circle class="pn-orbit o1" cx="200" cy="150" r="106"/>
+                <circle class="pn-orbit o2" cx="200" cy="150" r="64"/>
+                <g id="poc-links"></g>
+                <circle class="pn-core-halo" cx="200" cy="150" r="40"/>
+                <circle class="pn-core" cx="200" cy="150" r="32"/>
+                <image href="assets/rhexa-logo-solo.webp" x="180" y="130" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
+                <g id="poc-nodes"></g>
+              </svg>
+              <h3 id="poc-title">PoC: Fábrica SW &amp; IA · Salud</h3>
+              <p id="poc-desc"></p>
+              <div class="poc-meters" aria-label="Perfil referencial de la solución">
+                <div class="poc-meter"><span>Velocidad de valor</span><i><b data-meter></b></i></div>
+                <div class="poc-meter"><span>Alcance</span><i><b data-meter></b></i></div>
+                <div class="poc-meter"><span>Integración</span><i><b data-meter></b></i></div>
+              </div>
+              <ol class="poc-phases" id="poc-phases"></ol>
+              <ul class="poc-bullets" id="poc-bullets"></ul>
+              <div class="poc-compile">
+                <button class="button button-quiet" type="button" id="poc-compile">Compilar alcance</button>
+                <div class="poc-track"><b id="poc-bar"></b></div>
+                <span id="poc-status">Listo para compilar el alcance</span>
+              </div>
+              <div class="sub-actions poc-cta">
+                <a class="button button-primary" id="poc-mailto" href="mailto:francisco.lucio@netalive.net">Solicitar sesión de diagnóstico</a>
               </div>
             </aside>
-          </div>
-
-          <div class="corp-box" id="contacto">
-            <div>
-              <strong>Oficinas Corporativas · Net Alive, S.A. de C.V.</strong>
-              <p>Alexander Von Humboldt #8 Int. 302, Col. Lomas Verdes 3era Secc., Naucalpan, Edo. Méx., C.P. 53125 · Tel: 55 8870 5875 · francisco.lucio@netalive.net</p>
-            </div>
-            <a class="button button-quiet" href="mailto:francisco.lucio@netalive.net?subject=Contacto%20Rhexa%20Technology">Escribir por correo <span>→</span></a>
           </div>
         </section>
       </div>

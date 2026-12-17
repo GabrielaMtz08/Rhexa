@@ -208,14 +208,14 @@
       const d = v
         ? `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`
         : `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
-      return `<g style="--a:var(--c${(n % 5) + 1})"><path d="${d}" class="m-link" data-link="${n}"/>`
+      return `<g class="m-lg" style="--i:${n};--a:var(--c${(n % 5) + 1})"><path d="${d}" class="m-link" data-link="${n}"/>`
         + [0, 1, 2].map((k) => `<circle r="4" class="m-bit"><animateMotion dur="2.7s" begin="${-k * 0.9 - n * 0.2}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')
         + '</g>';
     }).join('');
 
     const dots = nodes.map(([icon, label], n) => {
       const [x, y] = spots[n], core = n === 3, r = core ? 56 : 32;
-      return `<g class="m-node" style="--a:var(--c${(n % 5) + 1})" data-node="${n}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">
+      return `<g class="m-node" style="--i:${n};--a:var(--c${(n % 5) + 1})" data-node="${n}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">
         ${core ? '<circle r="98" class="m-orbit2"/><circle r="82" class="m-orbit"/><path d="' + hexP(r) + '" class="m-pulse"/>' : ''}
         <g class="m-body">
           <path class="m-hex" d="${hexP(r)}"/>
@@ -234,18 +234,82 @@
     if (calm) $('#fx-map svg').pauseAnimations();
   }
 
-  function pickNode(e) {
-    const g = e.target.closest('[data-node]');
-    if (!g) return;
-    const n = Number(g.dataset.node);
-    $('#fx-map-note').textContent = `${nodes[n][1]}: ${nodes[n][2]}`;
-    explain($('#fx-map-note'), true);
-    $$('[data-node]').forEach((x) => x.classList.toggle('is-on', x === g));
+  /* Etiquetas que aparecen y desaparecen: se ven solo en el punto activo */
+  const mapBox = $('#fx-map'), mapNote = $('#fx-map-note');
+  const idleNote = mapNote.textContent;
+  let pinned = -1, shown = -1, tour = null, tourStep = 0, hideT = 0, noteT = 0, touched = false;
+
+  function setNote(text) {
+    clearTimeout(noteT);
+    if (calm) { mapNote.textContent = text; explain(mapNote, true); return; }
+    mapNote.style.opacity = 0;
+    noteT = setTimeout(() => { mapNote.textContent = text; explain(mapNote, true); mapNote.style.opacity = 1; }, 180);
+  }
+  function showNode(n) {
+    shown = n;
+    $$('[data-node]').forEach((x) => x.classList.toggle('is-on', Number(x.dataset.node) === n));
     $$('[data-link]').forEach((x) => x.classList.toggle('is-on', n === 3 || Number(x.dataset.link) === n));
+    setNote(`${nodes[n][1]}: ${nodes[n][2]}`);
+  }
+  function hideNode() {
+    if (shown < 0) return;
+    shown = -1;
+    $$('[data-node]').forEach((x) => x.classList.remove('is-on'));
+    $$('[data-link]').forEach((x) => x.classList.remove('is-on'));
+    setNote(idleNote);
+  }
+  function stopTour() { touched = true; clearInterval(tour); clearTimeout(hideT); tour = null; }
+  function togglePin(g) {
+    stopTour();
+    if (!g) { pinned = -1; hideNode(); return; }
+    const n = Number(g.dataset.node);
+    if (pinned === n) { pinned = -1; hideNode(); } else { pinned = n; showNode(n); }
+  }
+  const nodeOf = (e) => e.target.closest('[data-node]');
+
+  mapBox.addEventListener('click', (e) => togglePin(nodeOf(e)));
+  mapBox.addEventListener('pointerover', (e) => {
+    const g = nodeOf(e);
+    if (e.pointerType !== 'mouse' || !g || pinned >= 0) return;
+    stopTour(); showNode(Number(g.dataset.node));
+  });
+  mapBox.addEventListener('pointerout', (e) => {
+    const g = nodeOf(e);
+    if (e.pointerType !== 'mouse' || pinned >= 0 || !g || g.contains(e.relatedTarget)) return;
+    hideNode();
+  });
+  mapBox.addEventListener('focusin', (e) => {
+    const g = nodeOf(e);
+    if (g && pinned < 0) { stopTour(); showNode(Number(g.dataset.node)); }
+  });
+  mapBox.addEventListener('focusout', (e) => {
+    if (pinned < 0 && !mapBox.contains(e.relatedTarget)) hideNode();
+  });
+  mapBox.addEventListener('keydown', (e) => {
+    const g = nodeOf(e);
+    if (e.key === 'Escape') { pinned = -1; hideNode(); }
+    else if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePin(g); }
+  });
+
+  /* Recorrido automático hasta que la persona interactúe */
+  function startTour() {
+    if (calm || touched || tour) return;
+    const run = () => {
+      showNode(tourStep % nodes.length);
+      tourStep++;
+      hideT = setTimeout(hideNode, 2300);
+    };
+    run();
+    tour = setInterval(run, 3200);
+  }
+  if ('IntersectionObserver' in window && !calm) {
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { if (!touched) startTour(); }
+      else if (tour) { clearInterval(tour); clearTimeout(hideT); tour = null; hideNode(); }
+    }, { threshold: 0.5 }).observe(mapBox);
   }
 
-  ['click', 'pointerover', 'focusin'].forEach((t) => $('#fx-map').addEventListener(t, pickNode));
-  narrowQuery.addEventListener('change', drawMap);
+  narrowQuery.addEventListener('change', () => { pinned = -1; shown = -1; drawMap(); });
   drawMap();
 
   /* CONTROLES DEL SIMULADOR */
@@ -487,12 +551,22 @@
 
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('fx-js');
+    /* Todo el contenido aparece al bajar y se desvanece al salir de la pantalla */
+    $$('.fx-hero-copy,.fx-hero-art,.fx-map,.sub-section-head,.glass-grid-3 > *,.dama-layout > *,.fx-records > *,.fx-golden,.corp-box')
+      .forEach((el) => el.classList.add('fx-reveal'));
+    $$('.fx-reveal').forEach((el) => {
+      const idx = Math.min([...el.parentElement.children].indexOf(el), 5);
+      el.style.setProperty('--d', `${idx * 0.12}s`);
+    });
     const reveal = new IntersectionObserver((list) => list.forEach((x) => {
+      const el = x.target;
       if (x.isIntersecting) {
-        x.target.classList.add('is-in');
-        reveal.unobserve(x.target);
+        el.classList.add('is-in');
+        setTimeout(() => { if (el.classList.contains('is-in')) el.classList.add('is-done'); }, 1300);
+      } else {
+        el.classList.remove('is-in', 'is-done');
       }
-    }), { threshold: 0.12 });
+    }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
 
     $$('.fx-reveal').forEach((el) => reveal.observe(el));
     new IntersectionObserver(([x]) => {

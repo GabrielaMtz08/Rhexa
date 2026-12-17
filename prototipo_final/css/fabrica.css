@@ -1213,3 +1213,49 @@
   }
   .fx-step b { font-size: 9px; }
 }
+/* ===== Mapa vivo: etiquetas que aparecen y desaparecen ===== */
+.m-node .m-role,
+.m-node .m-label {
+  opacity: 0;
+  translate: 0 -8px;
+  transition: opacity .35s ease, translate .45s cubic-bezier(.16, 1, .3, 1);
+}
+.m-node.is-on .m-role,
+.m-node.is-on .m-label,
+.m-node:focus-visible .m-role,
+.m-node:focus-visible .m-label { opacity: 1; translate: 0 0; }
+.m-node.is-on .m-label { transition-delay: .07s; }
+.m-node:focus-visible .m-hex { stroke-width: 3.4; }
+#fx-map-note { transition: opacity .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .m-node .m-role, .m-node .m-label, #fx-map-note { transition: none !important; }
+}
+
+/* ===== Todo aparece al bajar (y se desvanece al salir) ===== */
+.fx-js .fx-reveal {
+  scale: .97;
+  transition: opacity .35s ease, translate .35s ease, scale .35s ease, transform .2s ease, border-color .2s;
+}
+.fx-js .fx-reveal.is-in {
+  scale: 1;
+  transition: opacity .8s ease var(--d, 0s), translate .8s cubic-bezier(.16, 1, .3, 1) var(--d, 0s), scale .8s cubic-bezier(.16, 1, .3, 1) var(--d, 0s), transform .2s ease, border-color .2s;
+}
+.fx-js .fx-reveal.is-in.is-done {
+  transition: opacity .8s ease, translate .8s cubic-bezier(.16, 1, .3, 1), scale .8s cubic-bezier(.16, 1, .3, 1), transform .2s ease, border-color .2s;
+}
+
+/* Mapa: cada punto y cada línea entra uno tras otro */
+.fx-js .fx-map .m-lg,
+.fx-js .fx-map .m-node { opacity: 0; transition: opacity .35s ease; }
+.fx-js .fx-map.is-in .m-lg,
+.fx-js .fx-map.is-in .m-node { opacity: 1; transition: opacity .7s ease calc(var(--i, 0) * .14s + .25s); }
+.fx-js .fx-map .m-head,
+.fx-js .fx-map .m-corner { transition: opacity .6s ease .1s; }
+.fx-js .fx-map:not(.is-in) .m-head,
+.fx-js .fx-map:not(.is-in) .m-corner { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-js .fx-reveal { scale: 1; }
+  .fx-js .fx-map .m-lg, .fx-js .fx-map .m-node, .fx-js .fx-map .m-head { opacity: 1 !important; transition: none !important; }
+  .fx-js .fx-map .m-corner { opacity: .75 !important; }
+}
