@@ -10,23 +10,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/subpages.css">
-  <link rel="stylesheet" href="css/fabrica.css">
-  <script src="js/sidebar.js" defer></script>
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/subpages.css?v=3">
+  <link rel="stylesheet" href="css/fabrica.css?v=4">
+  <script src="js/sidebar.js?v=3" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/visuals.js" defer></script>
-  <script src="js/fabrica-ia-datos.js" defer></script>
+  <script src="js/visuals.js?v=3" defer></script>
+  <script src="js/fabrica-ia-datos.js?v=2" defer></script>
 </head>
 <body data-page="fabrica">
   <div class="app-shell">
     <div id="sidebar-mount"></div>
-    <main class="main-area subpage-flow">
-      <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
+    <main class="main-area subpage-flow" id="fx-root">
       <div id="topbar-mount"></div>
 
-      <div class="page-content subpage-content" id="fx-root">
-        <header class="sub-hero fx-hero">
+      <header class="page-content subpage-hero-cover sub-hero fx-hero">
+        <canvas id="hero-net" aria-hidden="true"></canvas>
           <div class="fx-hero-copy">
             <span class="eyebrow"><span class="eyebrow-line"></span> FÁBRICA DE SOFTWARE, IA &amp; DATA GOVERNANCE</span>
             <h1>Innovación modular con <span>gobernanza transparente.</span></h1>
@@ -37,8 +36,12 @@
             </div>
           </div>
           <div class="fx-hero-art" id="fx-hero-art" aria-hidden="true"></div>
-          <div class="fx-hero-line" aria-hidden="true"><i></i></div>
-        </header>
+      </header>
+
+      <div class="rx-section-divider" aria-hidden="true"><span></span></div>
+
+      <div class="page-content subpage-content">
+        <canvas id="page-stream" class="page-stream-canvas" aria-hidden="true"></canvas>
 
         <!-- MAPA VIVO -->
         <figure class="fx-map fx-reveal">

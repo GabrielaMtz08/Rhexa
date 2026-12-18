@@ -29,12 +29,9 @@
       <nav class="side-nav" aria-label="Navegación principal">
         <a class="nav-link" href="${pageUrl("index.html")}" data-section="inicio" data-tooltip="Inicio"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Inicio</span></a>
         <a class="nav-link" href="${pageUrl("fabrica-ia-datos.html")}" data-section="fabrica" data-tooltip="Fábrica SW, IA & Datos"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Fábrica SW, IA &amp; Datos</span></a>
-        <a class="nav-link" href="${pageUrl("cloud-ecosistema.html")}" data-section="cloud" data-tooltip="Rhexa Cloud & Ecosistema"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Rhexa Cloud &amp; Ecosistema</span></a>
+        <a class="nav-link" href="${pageUrl("cloud-ecosistema.html")}" data-section="cloud" data-tooltip="Rhexa Cloud"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Rhexa Cloud</span></a>
         <a class="nav-link" href="${pageUrl("casos-y-diagnostico.html")}" data-section="casos" data-tooltip="Casos de Éxito & Diagnóstico"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-label">Casos &amp; Diagnóstico</span></a>
       </nav>
-      <div class="side-caption side-caption-spaced"><span>ACCESOS DIRECTOS</span></div>
-      <a class="nav-link" href="${pageUrl("fabrica-ia-datos.html#dama")}" data-tooltip="Gobierno DAMA"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Gobierno DAMA</span></a>
-      <a class="nav-link" href="${pageUrl("casos-y-diagnostico.html#diagnostico")}" data-tooltip="Agendar Diagnóstico"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Agendar Diagnóstico</span></a>
       <div class="sidebar-bottom">
         <button id="mode" class="mode-switch sidebar-mode-switch" type="button" aria-pressed="false" aria-label="Cambiar entre modo día y modo noche">
           <span class="knob"></span>

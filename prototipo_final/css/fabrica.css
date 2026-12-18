@@ -808,12 +808,35 @@
 /* Banner */
 #fx-root .fx-hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  gap: clamp(20px, 3.5vw, 48px);
   align-items: center;
-  min-height: min(78vh, 700px);
-  padding-bottom: 36px;
+  align-content: center;
+  width: 100%;
+  min-height: calc(100vh - 96px);
+  min-height: calc(100svh - 96px);
+  padding: clamp(24px, 4vw, 50px) clamp(20px, 4vw, 56px) clamp(18px, 3vw, 34px);
+  border-bottom: 0 !important;
+  box-sizing: border-box;
+}
+#fx-root .fx-hero #hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  #fx-root .fx-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100svh - 84px);
+    padding: 68px 20px 24px;
+    gap: 20px;
+  }
 }
 #fx-root .fx-hero h1 {
   font-size: clamp(38px, 4.4vw, 64px);
@@ -1249,4 +1272,10 @@
   .fx-js .fx-reveal { scale: 1; }
   .fx-js .fx-map .m-lg, .fx-js .fx-map .m-node, .fx-js .fx-map .m-head { opacity: 1 !important; transition: none !important; }
   .fx-js .fx-map .m-corner { opacity: .75 !important; }
+}
+/* Evita doble animación conflictiva con el motor de secciones (js/visuals.js) */
+.fx-reveal, .fx-js .fx-reveal {
+  opacity: 1 !important;
+  translate: none !important;
+  scale: 1 !important;
 }

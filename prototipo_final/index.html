@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/inicio.css?v=12">
-  <script src="js/sidebar.js" defer></script><script src="js/main.js" defer></script>
-  <script src="js/inicio.js?v=9" defer></script>
-  <script src="js/visuals.js" defer></script>
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/inicio.css?v=13">
+  <script src="js/sidebar.js?v=3" defer></script><script src="js/main.js" defer></script>
+  <script src="js/inicio.js?v=10" defer></script>
+  <script src="js/visuals.js?v=3" defer></script>
 </head>
 <body data-page="inicio">
   <div class="app-shell">
@@ -33,9 +33,10 @@
 
         <div class="orbit" id="orbit"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><img src="assets/rhexa-logo-solo.webp" alt="Logo de Rhexa Technology"></div></div>
         <div class="hero-mascot-stage" aria-hidden="true">
-          <video id="hero-mascot-video" muted playsinline preload="auto">
+          <video id="hero-mascot-video" muted playsinline webkit-playsinline preload="auto">
             <source src="assets/rhexa-rex-saludo.webm" type="video/webm">
           </video>
+          <img id="hero-mascot-fallback" src="assets/rhexa-rex-saludo.webp" alt="" decoding="async" hidden>
         </div>
       </section>
 
@@ -65,9 +66,9 @@
         <div class="statement-visual" data-statement-tilt data-pillar="control">
           <div class="statement-aura" aria-hidden="true"></div>
           <div class="statement-frame">
-            <img src="assets/pilar-control-total.png" alt="Panel central de control y seguridad para software y datos" class="statement-image is-active" data-pillar-img="control">
-            <img src="assets/pilar-rendimiento-confiable.png" alt="Infraestructura de servidores de alto rendimiento para operación continua" class="statement-image" data-pillar-img="rendimiento">
-            <img src="assets/pilar-equipo-experto.png" alt="Sala de análisis y colaboración tecnológica para soporte y asesoría" class="statement-image" data-pillar-img="equipo">
+            <img src="assets/pilar-control-total.webp" alt="Panel central de control y seguridad para software y datos" class="statement-image is-active" data-pillar-img="control">
+            <img src="assets/pilar-rendimiento-confiable.webp" alt="Infraestructura de servidores de alto rendimiento para operación continua" class="statement-image" data-pillar-img="rendimiento">
+            <img src="assets/pilar-equipo-experto.webp" alt="Sala de análisis y colaboración tecnológica para soporte y asesoría" class="statement-image" data-pillar-img="equipo">
           </div>
           <div class="statement-float-badge" id="statement-float-badge">
             <span class="float-dot" aria-hidden="true"></span>
@@ -301,11 +302,11 @@
               <div class="usecase-visual" id="usecase-visual" data-case-visual="apps">
                 <div class="usecase-stage-aura" aria-hidden="true"></div>
                 <div class="usecase-media-frame">
-                  <img id="usecase-image" src="assets/caso-salud.png" alt="Rhex en sector Salud" class="usecase-photo">
+                  <img id="usecase-image" src="assets/caso-salud.webp" alt="Rhex en sector Salud" class="usecase-photo">
                   <div class="usecase-photo-placeholder" id="usecase-photo-placeholder" hidden>
                     <span class="uc-ph-badge" id="usecase-ph-badge">ESPACIO LISTO PARA IMAGEN DE RHEX</span>
                     <strong id="usecase-ph-title">Sector Salud</strong>
-                    <small id="usecase-ph-file">Sube tu imagen como assets/caso-salud.png</small>
+                    <small id="usecase-ph-file">Sube tu imagen como assets/caso-salud.webp</small>
                   </div>
                 </div>
               </div>

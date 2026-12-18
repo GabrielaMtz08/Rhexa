@@ -327,11 +327,11 @@
       ],
       action: "Ver casos de Salud",
       href: "casos-y-diagnostico.html?sector=salud#casos",
-      image: "assets/caso-salud.png",
+      image: "assets/caso-salud.webp",
       alt: "Rhex en soluciones para el sector Salud",
       label: "RHEXA / SALUD",
       phTitle: "Rhex en Sector Salud",
-      phFile: "Archivo sugerido: assets/caso-salud.png"
+      phFile: "Archivo sugerido: assets/caso-salud.webp"
     },
     data: {
       icon: "✦",
@@ -345,11 +345,11 @@
       ],
       action: "Ver casos de Hotelería",
       href: "casos-y-diagnostico.html?sector=hoteleria#casos",
-      image: "assets/caso-hoteleria.png",
+      image: "assets/caso-hoteleria.webp",
       alt: "Rhex en soluciones de Hotelería con IA",
       label: "RHEXA / HOTELERÍA IA",
       phTitle: "Rhex en Hotelería IA",
-      phFile: "Archivo sugerido: assets/caso-hoteleria.png"
+      phFile: "Archivo sugerido: assets/caso-hoteleria.webp"
     },
     continuity: {
       icon: "◈",
@@ -363,11 +363,11 @@
       ],
       action: "Ver ecosistema Cloud",
       href: "cloud-ecosistema.html",
-      image: "assets/caso-empresas.png",
+      image: "assets/caso-empresas.webp",
       alt: "Rhex en infraestructura para Empresas y PyME",
       label: "RHEXA / EMPRESAS & PYME",
       phTitle: "Rhex en Empresas & PyME",
-      phFile: "Archivo sugerido: assets/caso-empresas.png"
+      phFile: "Archivo sugerido: assets/caso-empresas.webp"
     }
   };
 
@@ -517,36 +517,86 @@
     });
   });
 
-  /* Mascota Rhexa Cloud: reproducción única por cada visita al Hero */
+  /* Mascota Rhexa Cloud: reproducción única por cada visita al Hero
+     (WebM VP9 con alfa en Chrome/Android/Windows; WebP animado con alfa en iOS/Safari) */
   const heroSection = document.querySelector(".hero");
   const mascotStage = document.querySelector(".hero-mascot-stage");
   const mascotVideo = document.querySelector("#hero-mascot-video");
+  const mascotFallback = document.querySelector("#hero-mascot-fallback");
 
-  if (heroSection && mascotVideo) {
+  if (heroSection && (mascotVideo || mascotFallback)) {
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isSafariOnly = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(ua);
+    let useFallback = isIOS || isSafariOnly || !mascotVideo;
     let hasPlayedInCurrentView = false;
+    let fallbackBaseSrc = mascotFallback ? (mascotFallback.getAttribute("src") || "assets/rhexa-rex-saludo.webp") : "";
+
+    if (mascotFallback) {
+      mascotFallback.addEventListener("error", () => {
+        if (!mascotFallback.dataset.pngTried) {
+          mascotFallback.dataset.pngTried = "1";
+          mascotFallback.src = "assets/rhexa-rex-saludo.png";
+        }
+      });
+    }
+
+    const activateFallback = (restart) => {
+      useFallback = true;
+      if (mascotVideo) {
+        mascotVideo.pause();
+        mascotVideo.hidden = true;
+      }
+      if (!mascotFallback) return;
+      if (mascotStage) mascotStage.style.display = "";
+      mascotFallback.hidden = false;
+      if (restart && fallbackBaseSrc && !mascotFallback.dataset.pngTried) {
+        mascotFallback.src = `${fallbackBaseSrc}?r=${Date.now()}`;
+      }
+    };
+
+    if (mascotVideo) {
+      mascotVideo.addEventListener("error", () => activateFallback(false));
+      const sourceEl = mascotVideo.querySelector("source");
+      if (sourceEl) sourceEl.addEventListener("error", () => activateFallback(false));
+    }
 
     const playHeroMascotOnce = () => {
       if (motionPreference.matches || hasPlayedInCurrentView) return;
       hasPlayedInCurrentView = true;
       if (mascotStage) mascotStage.style.display = "";
+      if (useFallback) {
+        activateFallback(true);
+        return;
+      }
+      if (mascotFallback) mascotFallback.hidden = true;
       mascotVideo.hidden = false;
-      mascotVideo.currentTime = 0;
+      try { mascotVideo.currentTime = 0; } catch (_) {}
       const playPromise = mascotVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {});
+        playPromise.catch(() => activateFallback(false));
       }
     };
 
     const syncMascotMotion = () => {
       if (motionPreference.matches) {
-        mascotVideo.pause();
-        mascotVideo.currentTime = 0;
-        mascotVideo.hidden = true;
+        if (mascotVideo) {
+          mascotVideo.pause();
+          try { mascotVideo.currentTime = 0; } catch (_) {}
+          mascotVideo.hidden = true;
+        }
+        if (mascotFallback) mascotFallback.hidden = true;
         if (mascotStage) mascotStage.style.display = "none";
         hasPlayedInCurrentView = false;
       } else {
         if (mascotStage) mascotStage.style.display = "";
-        mascotVideo.hidden = false;
+        if (useFallback) {
+          if (mascotVideo) mascotVideo.hidden = true;
+          if (mascotFallback) mascotFallback.hidden = false;
+        } else {
+          if (mascotFallback) mascotFallback.hidden = true;
+          if (mascotVideo) mascotVideo.hidden = false;
+        }
       }
     };
 
@@ -560,8 +610,10 @@
             playHeroMascotOnce();
           } else {
             hasPlayedInCurrentView = false;
-            mascotVideo.pause();
-            mascotVideo.currentTime = 0;
+            if (mascotVideo && !useFallback) {
+              mascotVideo.pause();
+              try { mascotVideo.currentTime = 0; } catch (_) {}
+            }
           }
         });
       }, { threshold: 0.05 });
@@ -575,21 +627,21 @@
   /* Interactividad de pilares en la primera sección (.operation-statement) */
   const statementPillars = {
     control: {
-      image: "assets/pilar-control-total.png",
+      image: "assets/pilar-control-total.webp",
       alt: "Panel central de control y seguridad para software y datos",
       kicker: "CONTROL TOTAL",
       title: "Todo tu sistema ordenado en un solo lugar",
       detail: "<strong>Visibilidad y orden completo:</strong> administra tus aplicaciones, automatizaciones y nube desde un mismo panel, sin perder el control."
     },
     rendimiento: {
-      image: "assets/pilar-rendimiento-confiable.png",
+      image: "assets/pilar-rendimiento-confiable.webp",
       alt: "Infraestructura de servidores de alto rendimiento en la nube",
       kicker: "RENDIMIENTO CONFIABLE",
       title: "Operación continua 24/7 y rápida",
       detail: "<strong>Siempre disponible:</strong> servidores estables, respaldos automáticos y recuperación rápida para que tu negocio nunca se detenga."
     },
     equipo: {
-      image: "assets/pilar-equipo-experto.png",
+      image: "assets/pilar-equipo-experto.webp",
       alt: "Mesa de arquitectura y monitoreo técnico especializado",
       kicker: "EQUIPO EXPERTO",
       title: "Acompañamiento cercano de Net Alive y Rhexa",

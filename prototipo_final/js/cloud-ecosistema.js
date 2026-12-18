@@ -254,7 +254,7 @@
   const cloudPillarData = {
     vms: {
       color: "#3b82f6",
-      image: "assets/pilar-servidores-virtuales.png",
+      image: "assets/pilar-servidores-virtuales.webp",
       kicker: "CÓMPUTO / INFRAESTRUCTURA",
       title: "Servidores Virtuales",
       description: "Máquinas virtuales Windows y Linux desplegadas bajo demanda sobre infraestructura de nube privada e híbrida, con capacidad de escalar según las necesidades de cada operación.",
@@ -262,7 +262,7 @@
     },
     escritorio: {
       color: "#a855f7",
-      image: "assets/pilar-escritorio-remoto.png",
+      image: "assets/pilar-escritorio-remoto.webp",
       kicker: "VDI Y DAAS / ACCESO",
       title: "Escritorio Remoto",
       description: "Un entorno de escritorio y aplicaciones corporativas disponible desde cualquier lugar. La gestión centralizada facilita mantener una experiencia de trabajo consistente para los equipos.",
@@ -270,7 +270,7 @@
     },
     dr: {
       color: "#ef4444",
-      image: "assets/pilar-disaster-recovery.png",
+      image: "assets/pilar-disaster-recovery.webp",
       kicker: "CONTINUIDAD / RECUPERACIÓN",
       title: "Disaster Recovery",
       description: "Replicación de entornos críticos y activación inmediata para proteger la continuidad de la operación ante incidentes.",
@@ -278,7 +278,7 @@
     },
     migraciones: {
       color: "#f59e0b",
-      image: "assets/pilar-migraciones-guiadas.png",
+      image: "assets/pilar-migraciones-guiadas.webp",
       kicker: "ONBOARDING / MIGRACIÓN",
       title: "Migraciones Guiadas",
       description: "Acompañamiento para convertir y desplegar máquinas virtuales y entornos existentes hacia Nube Net Alive / Rhexa, facilitando la transición a una infraestructura privada e híbrida.",
@@ -286,7 +286,7 @@
     },
     archivos: {
       color: "#06b6d4",
-      image: "assets/pilar-archivos-empresariales.png",
+      image: "assets/pilar-archivos-empresariales.webp",
       kicker: "NAS CLOUD / ARCHIVOS",
       title: "Archivos Empresariales",
       description: "Un servidor de archivos para la operación empresarial, con permisos granulares por usuario, respaldos incluidos y atención a requisitos de cumplimiento normativo.",
@@ -294,7 +294,7 @@
     },
     s3: {
       color: "#10b981",
-      image: "assets/pilar-almacenamiento-s3.png",
+      image: "assets/pilar-almacenamiento-s3.webp",
       kicker: "OBJETOS S3 / ALMACENAMIENTO",
       title: "Almacenamiento S3",
       description: "Repositorio compatible con S3 y de alta capacidad para conservar copias de seguridad, datos de aplicaciones y otros grandes volúmenes de información.",
@@ -307,6 +307,15 @@
   const detailArtTitle = document.querySelector("#cloud-detail-art-title");
   const detailGlyph = document.querySelector("#cloud-detail-glyph");
   const detailImg = document.querySelector("#cloud-detail-img");
+  const preloadedPillarImages = new Map();
+  Object.values(cloudPillarData).forEach((item) => {
+    if (!item.image) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = item.image;
+    if (typeof img.decode === "function") img.decode().catch(() => {});
+    preloadedPillarImages.set(item.image, img);
+  });
   const detailFeatures = document.querySelector("#cloud-detail-features");
   const detailPanel = document.querySelector("#cloud-pillar-detail");
   const detailArt = document.querySelector(".cloud-detail-art");
@@ -342,7 +351,11 @@
     if (detailArtTitle) detailArtTitle.textContent = pillar.kicker.split("/ ")[1];
     if (detailGlyph) detailGlyph.replaceChildren(tab.querySelector("svg").cloneNode(true));
     if (detailImg && pillar.image) {
-      detailImg.src = pillar.image;
+      const cached = preloadedPillarImages.get(pillar.image);
+      const nextSrc = (cached && cached.complete) ? cached.src : pillar.image;
+      if (detailImg.getAttribute("src") !== pillar.image) {
+        detailImg.src = nextSrc;
+      }
       detailImg.alt = pillar.title;
     }
     if (detailFeatures) {

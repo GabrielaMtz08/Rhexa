@@ -338,6 +338,7 @@
         ".faq-section",
         ".home-final-cta",
         ".sub-hero",
+        ".fx-map",
         ".sub-section",
         ".corp-box"
       ];
@@ -355,6 +356,7 @@
         { parent: ".faq-section", children: ".faq-intro > *, .faq-item" },
         { parent: ".home-final-cta", children: ".cta-logo, .home-final-cta > div, .cta-actions" },
         { parent: ".sub-hero", children: ".eyebrow, h1, p, .heading-status, .sub-actions" },
+        { parent: ".fx-map", children: "#fx-map, #fx-map-note" },
         { parent: ".sub-section", children: ".sub-section-head, .pill-tabs, .cloud-pillar-stack, .infra-deck-wrap, .infra-security-strip, .infra-sec-item, .rx-card, .pipe-step, .dama-area-btn, .dama-detail-box, .pillar-card, .tier-card, .alliance-chip, .kpi-chip, .poc-builder, .poc-preview, .roadmap-card, .corp-box" },
         { parent: ".corp-box", children: "div, .sub-actions" }
       ];
@@ -444,8 +446,16 @@
       const evaluateVisibleSections = () => {
         const vh = window.innerHeight || 800;
         const isMobile = window.innerWidth <= 1100;
+        const docH = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+        const atBottom = (window.scrollY + vh) >= (docH - 40);
         sections.forEach((sec) => {
           const rect = sec.getBoundingClientRect();
+          if (atBottom && rect.top < vh && rect.bottom > 0) {
+            if (!sec.classList.contains("is-inview")) {
+              showSection(sec, "down");
+            }
+            return;
+          }
           // Consideramos que salió si queda menos del 8% de la pantalla o fuera del área activa
           const activeZone = rect.bottom > vh * 0.08 && rect.top < vh * 0.92;
           if (!activeZone) {

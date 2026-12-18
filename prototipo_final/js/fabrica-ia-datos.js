@@ -310,28 +310,7 @@
   }
 
   if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('fx-js');
-
-    /* Se quita .sub-section-head para que los títulos no desaparezcan ni se reanimen */
-    $$('.fx-hero-copy,.fx-hero-art,.fx-map,.glass-grid-3 > *,.dama-layout > *,.fx-records > *,.corp-box')
-      .forEach((el) => el.classList.add('fx-reveal'));
-
-    $$('.fx-reveal').forEach((el) => {
-      const idx = Math.min([...el.parentElement.children].indexOf(el), 5);
-      el.style.setProperty('--d', `${idx * 0.12}s`);
-    });
-
-    const reveal = new IntersectionObserver((list, obs) => list.forEach((x) => {
-      const el = x.target;
-      if (x.isIntersecting) {
-        el.classList.add('is-in');
-        setTimeout(() => el.classList.add('is-done'), 1300);
-        obs.unobserve(el); /* se anima una sola vez y ya no vuelve a desaparecer */
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-
-    $$('.fx-reveal').forEach((el) => reveal.observe(el));
-
+    $$('.fx-reveal').forEach((el) => el.classList.add('is-in', 'is-done'));
     new IntersectionObserver(([x]) => {
       visible = x.isIntersecting;
       schedule();
@@ -581,34 +560,8 @@
   schedule();
   explain(root);
 
-  if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('fx-js');
-    /* Todo el contenido aparece al bajar y se desvanece al salir de la pantalla */
-    $$('.fx-hero-copy,.fx-hero-art,.fx-map,.sub-section-head,.glass-grid-3 > *,.dama-layout > *,.fx-records > *,.fx-golden,.corp-box')
-      .forEach((el) => el.classList.add('fx-reveal'));
-    $$('.fx-reveal').forEach((el) => {
-      const idx = Math.min([...el.parentElement.children].indexOf(el), 5);
-      el.style.setProperty('--d', `${idx * 0.12}s`);
-    });
-    const reveal = new IntersectionObserver((list) => list.forEach((x) => {
-      const el = x.target;
-      if (x.isIntersecting) {
-        el.classList.add('is-in');
-        setTimeout(() => { if (el.classList.contains('is-in')) el.classList.add('is-done'); }, 1300);
-      } else {
-        el.classList.remove('is-in', 'is-done');
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-
-    $$('.fx-reveal').forEach((el) => reveal.observe(el));
-    new IntersectionObserver(([x]) => {
-      visible = x.isIntersecting;
-      schedule();
-    }, { threshold: 0.3 }).observe($('#fx-flow'));
-  } else {
-    visible = true;
-    schedule();
-  }
+  /* El revelado por secciones lo gestiona js/visuals.js igual que en las demás pestañas */
+  $$('.fx-reveal').forEach((el) => el.classList.add('is-in', 'is-done'));
 
   /* BANNER */
 
@@ -721,9 +674,5 @@
     });
   }
 
-  const reveal = new IntersectionObserver((list) => {
-  list.forEach((x) => {
-    x.target.classList.toggle('is-in', x.isIntersecting);
-  });
-}, { threshold: 0.12 });
+
 })();
